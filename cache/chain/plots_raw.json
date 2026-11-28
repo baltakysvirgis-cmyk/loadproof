@@ -1,0 +1,4119 @@
+{
+ "kruuda-1": {
+  "cad": [
+   {
+    "OBJECTID": 1363859,
+    "unikalus_nr": "440014654803",
+    "kadastro_nr": "5107/0001:0377",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": "5832",
+    "seniunijos_pavad": "Kazlų Rūdos sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 95.9946,
+    "data_rk": 1473344435000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 6046.461485251522,
+    "SHAPE_Area": 959945.4139014465
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440014654803",
+    "reg": "44/1021063",
+    "state": "Y",
+    "area": 95.9946,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"573959\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 831730,
+    "Shape_Length": 1120.206902911085,
+    "Shape_Area": 44277.317390007665,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "36",
+    "skl_nr": "46",
+    "zkg": 1,
+    "skl_geo": "52040036046",
+    "VMR": "E",
+    "AMZ": 83,
+    "H": 23.41
+   }
+  ]
+ },
+ "kruuda-2": {
+  "cad": [
+   {
+    "OBJECTID": 1360479,
+    "unikalus_nr": "440040532812",
+    "kadastro_nr": "5140/0005:0057",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 758.4305,
+    "data_rk": 1450861262000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 13858.40146785571,
+    "SHAPE_Area": 7584303.929784484
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040532812",
+    "reg": "44/2026299",
+    "state": "Y",
+    "area": 758.4305,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2434423\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1683197,
+    "Shape_Length": 763.7824990346605,
+    "Shape_Area": 34816.924584018714,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "13",
+    "skl_nr": "45a",
+    "zkg": 1,
+    "skl_geo": "52040013045a",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-3": {
+  "cad": [],
+  "state": [
+   {
+    "ntr": "514400010024",
+    "reg": "58/5336",
+    "state": "Y",
+    "area": 571.7108,
+    "owner": null,
+    "use": "{\"budai\": [{\"reiksme\": \"322\", \"@attributes\": {\"id\": \"872611\"}, \"pavadinimas\": \"Teritorijos kra?to apsaugos tikslams\"}], "
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23018,
+    "mu_kod": "52",
+    "gir_kod": "2",
+    "pavadinimas": "Bagotosios",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{08BF579C-0432-4EAC-9DA0-D15C245DBD7F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5202",
+    "Shape.area": 153020503.6876216,
+    "Shape.len": 68560.57117333557
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1683018,
+    "Shape_Length": 1556.9855384012876,
+    "Shape_Area": 59159.620984463974,
+    "murp_kod": "52",
+    "gir_kod": "2",
+    "kv_nr": "64",
+    "skl_nr": "307",
+    "zkg": 1,
+    "skl_geo": "52020064307",
+    "VMR": "P",
+    "AMZ": 117,
+    "H": 28
+   }
+  ]
+ },
+ "kruuda-4": {
+  "cad": [
+   {
+    "OBJECTID": 1360479,
+    "unikalus_nr": "440040532812",
+    "kadastro_nr": "5140/0005:0057",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 758.4305,
+    "data_rk": 1450861262000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 13858.40146785571,
+    "SHAPE_Area": 7584303.929784484
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040532812",
+    "reg": "44/2026299",
+    "state": "Y",
+    "area": 758.4305,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2434423\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 829646,
+    "Shape_Length": 1531.5834438985705,
+    "Shape_Area": 52559.93362862116,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "12",
+    "skl_nr": "31",
+    "zkg": 1,
+    "skl_geo": "52040012031",
+    "VMR": "P",
+    "AMZ": 113,
+    "H": 27.21
+   }
+  ]
+ },
+ "kruuda-5": {
+  "cad": [
+   {
+    "OBJECTID": 1364280,
+    "unikalus_nr": "440040913404",
+    "kadastro_nr": "5140/0003:0015",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 808.2322,
+    "data_rk": 1492041600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 18973.701537597575,
+    "SHAPE_Area": 8082321.42676366
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040913404",
+    "reg": "44/2048838",
+    "state": "Y",
+    "area": 808.2322,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2562559\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1546904,
+    "Shape_Length": 1060.6659276526223,
+    "Shape_Area": 30763.284563057994,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "55",
+    "skl_nr": "5",
+    "zkg": 1,
+    "skl_geo": "52050055005",
+    "VMR": "P",
+    "AMZ": 103,
+    "H": 26.25
+   }
+  ]
+ },
+ "kruuda-6": {
+  "cad": [
+   {
+    "OBJECTID": 1360479,
+    "unikalus_nr": "440040532812",
+    "kadastro_nr": "5140/0005:0057",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 758.4305,
+    "data_rk": 1450861262000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 13858.40146785571,
+    "SHAPE_Area": 7584303.929784484
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040532812",
+    "reg": "44/2026299",
+    "state": "Y",
+    "area": 758.4305,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2434423\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1683864,
+    "Shape_Length": 767.8948697728478,
+    "Shape_Area": 17916.598276867087,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "13",
+    "skl_nr": "1a",
+    "zkg": 1,
+    "skl_geo": "52040013001a",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-7": {
+  "cad": [],
+  "state": [
+   {
+    "ntr": "440014810022",
+    "reg": "44/1032490",
+    "state": "Y",
+    "area": 145.5426,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"584596\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23018,
+    "mu_kod": "52",
+    "gir_kod": "2",
+    "pavadinimas": "Bagotosios",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{08BF579C-0432-4EAC-9DA0-D15C245DBD7F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5202",
+    "Shape.area": 153020503.6876216,
+    "Shape.len": 68560.57117333557
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1058563,
+    "Shape_Length": 752.9982201006844,
+    "Shape_Area": 25117.40758949925,
+    "murp_kod": "52",
+    "gir_kod": "2",
+    "kv_nr": "81",
+    "skl_nr": "2",
+    "zkg": 1,
+    "skl_geo": "52020081002",
+    "VMR": "E",
+    "AMZ": 78,
+    "H": 28.55
+   }
+  ]
+ },
+ "kruuda-8": {
+  "cad": [
+   {
+    "OBJECTID": 1366704,
+    "unikalus_nr": "440065650242",
+    "kadastro_nr": "5128/0004:0049",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": "5832",
+    "seniunijos_pavad": "Kazlų Rūdos sen.",
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 756.2613,
+    "data_rk": 1753660800000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 14915.53774068715,
+    "SHAPE_Area": 7562612.533382969
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440065650242",
+    "reg": "44/3648817",
+    "state": "Y",
+    "area": 756.2613,
+    "owner": null,
+    "use": "{\"@attributes\":{\"pokycio_unikalus_nr\":\"382332\",\"id\":\"23695446\"},\"reg_nr\":\"44/3648817\",\"reg_registravimo_data\":\"2025-06-2"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1683481,
+    "Shape_Length": 432.9061630513498,
+    "Shape_Area": 10086.910646207867,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "42",
+    "skl_nr": "96a",
+    "zkg": 1,
+    "skl_geo": "52040042096a",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-9": {
+  "cad": [
+   {
+    "OBJECTID": 1364280,
+    "unikalus_nr": "440040913404",
+    "kadastro_nr": "5140/0003:0015",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 808.2322,
+    "data_rk": 1492041600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 18973.701537597575,
+    "SHAPE_Area": 8082321.42676366
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040913404",
+    "reg": "44/2048838",
+    "state": "Y",
+    "area": 808.2322,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2562559\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1621115,
+    "Shape_Length": 770.7633935452768,
+    "Shape_Area": 19309.467834973148,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "75",
+    "skl_nr": "27",
+    "zkg": 1,
+    "skl_geo": "52050075027",
+    "VMR": "P",
+    "AMZ": 108,
+    "H": 25.22
+   }
+  ]
+ },
+ "kruuda-10": {
+  "cad": [
+   {
+    "OBJECTID": 1360479,
+    "unikalus_nr": "440040532812",
+    "kadastro_nr": "5140/0005:0057",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 758.4305,
+    "data_rk": 1450861262000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 13858.40146785571,
+    "SHAPE_Area": 7584303.929784484
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040532812",
+    "reg": "44/2026299",
+    "state": "Y",
+    "area": 758.4305,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2434423\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1684766,
+    "Shape_Length": 550.4359206800544,
+    "Shape_Area": 13837.535272158842,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "13",
+    "skl_nr": "12a",
+    "zkg": 1,
+    "skl_geo": "52040013012a",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-11": {
+  "cad": [
+   {
+    "OBJECTID": 1360479,
+    "unikalus_nr": "440040532812",
+    "kadastro_nr": "5140/0005:0057",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 758.4305,
+    "data_rk": 1450861262000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 13858.40146785571,
+    "SHAPE_Area": 7584303.929784484
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040532812",
+    "reg": "44/2026299",
+    "state": "Y",
+    "area": 758.4305,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2434423\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 884075,
+    "Shape_Length": 402.56168105920193,
+    "Shape_Area": 8112.2058644403005,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "12",
+    "skl_nr": "11",
+    "zkg": 1,
+    "skl_geo": "52040012011",
+    "VMR": "P",
+    "AMZ": 103,
+    "H": 29.28
+   }
+  ]
+ },
+ "kruuda-12": {
+  "cad": [
+   {
+    "OBJECTID": 1357812,
+    "unikalus_nr": "440015039573",
+    "kadastro_nr": "5140/0005:0035",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 517.0712,
+    "data_rk": 1454889600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 9591.272827605246,
+    "SHAPE_Area": 5170710.929016066
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440015039573",
+    "reg": "44/1047999",
+    "state": "Y",
+    "area": 517.0712,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"598914\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1549227,
+    "Shape_Length": 1017.5440811341791,
+    "Shape_Area": 34355.98839310935,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "103",
+    "skl_nr": "27",
+    "zkg": 1,
+    "skl_geo": "52050103027",
+    "VMR": "E",
+    "AMZ": 83,
+    "H": 31.5
+   }
+  ]
+ },
+ "kruuda-13": {
+  "cad": [
+   {
+    "OBJECTID": 1358690,
+    "unikalus_nr": "440041269467",
+    "kadastro_nr": "5140/0005:0060",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 61.1692,
+    "data_rk": 1457519226000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 4587.2160447001,
+    "SHAPE_Area": 611690.4092419804
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440041269467",
+    "reg": "44/2040087",
+    "state": "Y",
+    "area": 61.1692,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2453242\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1541099,
+    "Shape_Length": 864.0770711957946,
+    "Shape_Area": 37332.62085976098,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "69",
+    "skl_nr": "25",
+    "zkg": 1,
+    "skl_geo": "52050069025",
+    "VMR": "E",
+    "AMZ": 78,
+    "H": 26.52
+   }
+  ]
+ },
+ "kruuda-14": {
+  "cad": [],
+  "state": [
+   {
+    "ntr": "514400010024",
+    "reg": "58/5336",
+    "state": "Y",
+    "area": 571.7108,
+    "owner": null,
+    "use": "{\"budai\": [{\"reiksme\": \"322\", \"@attributes\": {\"id\": \"872611\"}, \"pavadinimas\": \"Teritorijos kra?to apsaugos tikslams\"}], "
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23018,
+    "mu_kod": "52",
+    "gir_kod": "2",
+    "pavadinimas": "Bagotosios",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{08BF579C-0432-4EAC-9DA0-D15C245DBD7F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5202",
+    "Shape.area": 153020503.6876216,
+    "Shape.len": 68560.57117333557
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": []
+ },
+ "kruuda-15": {
+  "cad": [
+   {
+    "OBJECTID": 1357695,
+    "unikalus_nr": "440015036870",
+    "kadastro_nr": "5128/0005:0234",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": "5832",
+    "seniunijos_pavad": "Kazlų Rūdos sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 320.5104,
+    "data_rk": 1512988190000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 9496.259164852781,
+    "SHAPE_Area": 3205103.1776679233
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440015036870",
+    "reg": "44/1047862",
+    "state": "Y",
+    "area": 320.5104,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"598751\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 882655,
+    "Shape_Length": 629.3888399104426,
+    "Shape_Area": 14556.975328364217,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "8",
+    "skl_nr": "10",
+    "zkg": 1,
+    "skl_geo": "52040008010",
+    "VMR": "B",
+    "AMZ": 68,
+    "H": 28.47
+   }
+  ]
+ },
+ "kruuda-16": {
+  "cad": [
+   {
+    "OBJECTID": 1357834,
+    "unikalus_nr": "440014655655",
+    "kadastro_nr": "5107/0005:0253",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": "5832",
+    "seniunijos_pavad": "Kazlų Rūdos sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 353.9891,
+    "data_rk": 1473344348000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 9375.11611750216,
+    "SHAPE_Area": 3539891.9683250515
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440014655655",
+    "reg": "44/1021132",
+    "state": "Y",
+    "area": 353.9891,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"573997\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1465386,
+    "Shape_Length": 1314.8952882999588,
+    "Shape_Area": 44519.493867315316,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "104",
+    "skl_nr": "23",
+    "zkg": 1,
+    "skl_geo": "52040104023",
+    "VMR": "J",
+    "AMZ": 63,
+    "H": 25.46
+   }
+  ]
+ },
+ "kruuda-17": {
+  "cad": [
+   {
+    "OBJECTID": 1364280,
+    "unikalus_nr": "440040913404",
+    "kadastro_nr": "5140/0003:0015",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 808.2322,
+    "data_rk": 1492041600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 18973.701537597575,
+    "SHAPE_Area": 8082321.42676366
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040913404",
+    "reg": "44/2048838",
+    "state": "Y",
+    "area": 808.2322,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2562559\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1683739,
+    "Shape_Length": 673.4644600776652,
+    "Shape_Area": 12819.025637449286,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "77",
+    "skl_nr": "3",
+    "zkg": 1,
+    "skl_geo": "52050077003",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-18": {
+  "cad": [
+   {
+    "OBJECTID": 1369862,
+    "unikalus_nr": "440015039395",
+    "kadastro_nr": "5140/0002:0084",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 411.5459,
+    "data_rk": 1483016423000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 9944.997626768743,
+    "SHAPE_Area": 4115474.414878866
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440015039395",
+    "reg": "44/1047986",
+    "state": "Y",
+    "area": 411.5459,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"598901\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1685712,
+    "Shape_Length": 441.7767163996844,
+    "Shape_Area": 9854.01418054905,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "81",
+    "skl_nr": "29",
+    "zkg": 1,
+    "skl_geo": "52050081029",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-19": {
+  "cad": [],
+  "state": [
+   {
+    "ntr": "514400010024",
+    "reg": "58/5336",
+    "state": "Y",
+    "area": 571.7108,
+    "owner": null,
+    "use": "{\"budai\": [{\"reiksme\": \"322\", \"@attributes\": {\"id\": \"872611\"}, \"pavadinimas\": \"Teritorijos kra?to apsaugos tikslams\"}], "
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23018,
+    "mu_kod": "52",
+    "gir_kod": "2",
+    "pavadinimas": "Bagotosios",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{08BF579C-0432-4EAC-9DA0-D15C245DBD7F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5202",
+    "Shape.area": 153020503.6876216,
+    "Shape.len": 68560.57117333557
+   }
+  ],
+  "grp": [],
+  "mkd": []
+ },
+ "kruuda-20": {
+  "cad": [
+   {
+    "OBJECTID": 1747031,
+    "unikalus_nr": "440014704782",
+    "kadastro_nr": "6950/0018:0071",
+    "sav_kodas": "69",
+    "sav_pavadinimas": "Prienų r. sav.",
+    "seniunijos_kodas": "6925",
+    "seniunijos_pavad": "Veiverių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 641.7776,
+    "data_rk": 1488931200000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 13596.714953130462,
+    "SHAPE_Area": 6417775.386198109
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440014704782",
+    "reg": "44/1024430",
+    "state": "Y",
+    "area": 641.7776,
+    "owner": null,
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"577136\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}, {\"reiksme\": \"306\""
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 49470,
+    "LRV_data": 1514419200000,
+    "LRV_Nr": 1050,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{592F5B2C-458C-45AC-A313-1547999B874F}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1514901521000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1514901567000,
+    "Shape.area": 11275605.16211016,
+    "Shape.len": 94307.06355548468
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1682523,
+    "Shape_Length": 588.8182909538624,
+    "Shape_Area": 14750.469051839078,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "32",
+    "skl_nr": "17a",
+    "zkg": 1,
+    "skl_geo": "52050032017a",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-21": {
+  "cad": [],
+  "state": [
+   {
+    "ntr": "440014810022",
+    "reg": "44/1032490",
+    "state": "Y",
+    "area": 145.5426,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"584596\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23018,
+    "mu_kod": "52",
+    "gir_kod": "2",
+    "pavadinimas": "Bagotosios",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{08BF579C-0432-4EAC-9DA0-D15C245DBD7F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5202",
+    "Shape.area": 153020503.6876216,
+    "Shape.len": 68560.57117333557
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1134435,
+    "Shape_Length": 983.2142266082114,
+    "Shape_Area": 47052.5795849835,
+    "murp_kod": "52",
+    "gir_kod": "2",
+    "kv_nr": "81",
+    "skl_nr": "24",
+    "zkg": 1,
+    "skl_geo": "52020081024",
+    "VMR": "E",
+    "AMZ": 78,
+    "H": 25.5
+   }
+  ]
+ },
+ "kruuda-22": {
+  "cad": [],
+  "state": [
+   {
+    "ntr": "514400010024",
+    "reg": "58/5336",
+    "state": "Y",
+    "area": 571.7108,
+    "owner": null,
+    "use": "{\"budai\": [{\"reiksme\": \"322\", \"@attributes\": {\"id\": \"872611\"}, \"pavadinimas\": \"Teritorijos kra?to apsaugos tikslams\"}], "
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23018,
+    "mu_kod": "52",
+    "gir_kod": "2",
+    "pavadinimas": "Bagotosios",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{08BF579C-0432-4EAC-9DA0-D15C245DBD7F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5202",
+    "Shape.area": 153020503.6876216,
+    "Shape.len": 68560.57117333557
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": []
+ },
+ "kruuda-23": {
+  "cad": [
+   {
+    "OBJECTID": 1364280,
+    "unikalus_nr": "440040913404",
+    "kadastro_nr": "5140/0003:0015",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 808.2322,
+    "data_rk": 1492041600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 18973.701537597575,
+    "SHAPE_Area": 8082321.42676366
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040913404",
+    "reg": "44/2048838",
+    "state": "Y",
+    "area": 808.2322,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2562559\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1547848,
+    "Shape_Length": 521.0234700843565,
+    "Shape_Area": 9649.859763180726,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "54",
+    "skl_nr": "13",
+    "zkg": 1,
+    "skl_geo": "52050054013",
+    "VMR": "E",
+    "AMZ": 78,
+    "H": 24.49
+   }
+  ]
+ },
+ "kruuda-24": {
+  "cad": [
+   {
+    "OBJECTID": 1360479,
+    "unikalus_nr": "440040532812",
+    "kadastro_nr": "5140/0005:0057",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 758.4305,
+    "data_rk": 1450861262000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 13858.40146785571,
+    "SHAPE_Area": 7584303.929784484
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040532812",
+    "reg": "44/2026299",
+    "state": "Y",
+    "area": 758.4305,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2434423\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1682226,
+    "Shape_Length": 416.0657043289969,
+    "Shape_Area": 7364.8411002709245,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "14",
+    "skl_nr": "1a",
+    "zkg": 1,
+    "skl_geo": "52040014001a",
+    "VMR": null,
+    "AMZ": null,
+    "H": null
+   }
+  ]
+ },
+ "kruuda-25": {
+  "cad": [
+   {
+    "OBJECTID": 1361570,
+    "unikalus_nr": "440039050134",
+    "kadastro_nr": "5107/0004:0065",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": "5832",
+    "seniunijos_pavad": "Kazlų Rūdos sen.",
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 82.8743,
+    "data_rk": 1443398400000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 4240.750546058102,
+    "SHAPE_Area": 828743.4735536785
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440039050134",
+    "reg": "44/1990835",
+    "state": "Y",
+    "area": 82.8743,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2385091\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1679645,
+    "Shape_Length": 528.6944503946725,
+    "Shape_Area": 10956.2097758745,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "96",
+    "skl_nr": "43",
+    "zkg": 1,
+    "skl_geo": "52040096043",
+    "VMR": "E",
+    "AMZ": 103,
+    "H": 30.26
+   }
+  ]
+ },
+ "kruuda-26": {
+  "cad": [
+   {
+    "OBJECTID": 1364280,
+    "unikalus_nr": "440040913404",
+    "kadastro_nr": "5140/0003:0015",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 808.2322,
+    "data_rk": 1492041600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 18973.701537597575,
+    "SHAPE_Area": 8082321.42676366
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040913404",
+    "reg": "44/2048838",
+    "state": "Y",
+    "area": 808.2322,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2562559\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1540458,
+    "Shape_Length": 1293.730746721211,
+    "Shape_Area": 41558.75243807619,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "46",
+    "skl_nr": "27",
+    "zkg": 1,
+    "skl_geo": "52050046027",
+    "VMR": "B",
+    "AMZ": 63,
+    "H": 27.56
+   }
+  ]
+ },
+ "kruuda-27": {
+  "cad": [
+   {
+    "OBJECTID": 1357812,
+    "unikalus_nr": "440015039573",
+    "kadastro_nr": "5140/0005:0035",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 517.0712,
+    "data_rk": 1454889600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 9591.272827605246,
+    "SHAPE_Area": 5170710.929016066
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440015039573",
+    "reg": "44/1047999",
+    "state": "Y",
+    "area": 517.0712,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"598914\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"teis"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1551014,
+    "Shape_Length": 441.517491930123,
+    "Shape_Area": 9277.137418224816,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "106",
+    "skl_nr": "6",
+    "zkg": 1,
+    "skl_geo": "52050106006",
+    "VMR": "E",
+    "AMZ": 73,
+    "H": 26.6
+   }
+  ]
+ },
+ "kruuda-28": {
+  "cad": [
+   {
+    "OBJECTID": 1364280,
+    "unikalus_nr": "440040913404",
+    "kadastro_nr": "5140/0003:0015",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 808.2322,
+    "data_rk": 1492041600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 18973.701537597575,
+    "SHAPE_Area": 8082321.42676366
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040913404",
+    "reg": "44/2048838",
+    "state": "Y",
+    "area": 808.2322,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2562559\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1545759,
+    "Shape_Length": 470.1456410913353,
+    "Shape_Area": 7916.057743311179,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "67",
+    "skl_nr": "2",
+    "zkg": 1,
+    "skl_geo": "52050067002",
+    "VMR": "B",
+    "AMZ": 93,
+    "H": 27.19
+   }
+  ]
+ },
+ "kruuda-29": {
+  "cad": [
+   {
+    "OBJECTID": 1364280,
+    "unikalus_nr": "440040913404",
+    "kadastro_nr": "5140/0003:0015",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 808.2322,
+    "data_rk": 1492041600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 18973.701537597575,
+    "SHAPE_Area": 8082321.42676366
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440040913404",
+    "reg": "44/2048838",
+    "state": "Y",
+    "area": 808.2322,
+    "owner": "LIETUVOS RESPUBLIKA",
+    "use": "{\"budai\": [{\"reiksme\": \"307\", \"@attributes\": {\"id\": \"2562559\"}, \"pavadinimas\": \"?kini? mi?k? sklypai\"}], \"dalys\": [{\"tei"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23021,
+    "mu_kod": "52",
+    "gir_kod": "5",
+    "pavadinimas": "Jūrės",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{3E0F8282-7F09-48D6-9A94-A6FBAB2D017F}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5205",
+    "Shape.area": 163808742.4883681,
+    "Shape.len": 69531.6067799183
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1408755,
+    "Shape_Length": 314.150967796484,
+    "Shape_Area": 4392.097176041768,
+    "murp_kod": "52",
+    "gir_kod": "5",
+    "kv_nr": "44",
+    "skl_nr": "20",
+    "zkg": 1,
+    "skl_geo": "52050044020",
+    "VMR": "E",
+    "AMZ": 73,
+    "H": 22.53
+   }
+  ]
+ },
+ "kruuda-30": {
+  "cad": [
+   {
+    "OBJECTID": 1368709,
+    "unikalus_nr": "440048423207",
+    "kadastro_nr": "5128/0005:0284",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": "5832",
+    "seniunijos_pavad": "Kazlų Rūdos sen.",
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 252.7703,
+    "data_rk": 1755129600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 8193.792504339131,
+    "SHAPE_Area": 2527695.490388284
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440048423207",
+    "reg": "44/2241906",
+    "state": "Y",
+    "area": 252.7703,
+    "owner": null,
+    "use": "{\"budai\": [{\"reiksme\": \"305\", \"@attributes\": {\"id\": \"2682123\"}, \"pavadinimas\": \"Rekreacini? mi?k? sklypai\"}, {\"reiksme\":"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1680542,
+    "Shape_Length": 512.460112198111,
+    "Shape_Area": 3932.538343819647,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "8",
+    "skl_nr": "56",
+    "zkg": 1,
+    "skl_geo": "52040008056",
+    "VMR": "E",
+    "AMZ": 108,
+    "H": 31.22
+   }
+  ]
+ },
+ "kruuda-31": {
+  "cad": [
+   {
+    "OBJECTID": 1363665,
+    "unikalus_nr": "440065598298",
+    "kadastro_nr": "5128/0003:0036",
+    "sav_kodas": "58",
+    "sav_pavadinimas": "Kazlų Rūdos sav.",
+    "seniunijos_kodas": null,
+    "seniunijos_pavad": null,
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 866.7927,
+    "data_rk": 1754438400000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 17587.70393561231,
+    "SHAPE_Area": 8667912.21804254
+   }
+  ],
+  "state": [
+   {
+    "ntr": "440065598298",
+    "reg": "44/3645428",
+    "state": "Y",
+    "area": 866.7927,
+    "owner": null,
+    "use": "{\"@attributes\":{\"pokycio_unikalus_nr\":\"385840\",\"id\":\"23693012\"},\"reg_nr\":\"44/3645428\",\"reg_registravimo_data\":\"2025-06-1"
+   }
+  ],
+  "unit": [
+   {
+    "OBJECTID": 454,
+    "murp_kod": "52",
+    "murp_pav": "Kazlų Rūdos",
+    "Shape.STArea()": 3135115371.1520996,
+    "Shape.STLength()": 382730.0044287422
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23020,
+    "mu_kod": "52",
+    "gir_kod": "4",
+    "pavadinimas": "Kazlų Rūdos",
+    "murp_kod": "52",
+    "data": 1672444800000,
+    "GlobalID": "{ADD0C936-6401-4CE4-8F9B-08EE89E268D6}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5204",
+    "Shape.area": 168220531.73129344,
+    "Shape.len": 82428.11964859575
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 47868,
+    "LRV_data": 1482451200000,
+    "LRV_Nr": 921,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{D37310CD-44A7-43F6-9C21-30B3F584AF92}",
+    "Sukure": null,
+    "Data": null,
+    "Koreguotojas": null,
+    "Data_k": null,
+    "Shape.area": 291415271.4681977,
+    "Shape.len": 1387957.1796611045
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 1719665,
+    "Shape_Length": 507.7189345064714,
+    "Shape_Area": 8054.470971831481,
+    "murp_kod": "52",
+    "gir_kod": "4",
+    "kv_nr": "65",
+    "skl_nr": "74",
+    "zkg": 1,
+    "skl_geo": "52040065074",
+    "VMR": "B",
+    "AMZ": 88,
+    "H": 28.22
+   }
+  ]
+ },
+ "dainava-1": {
+  "cad": [
+   {
+    "OBJECTID": 499144,
+    "unikalus_nr": "382500050007",
+    "kadastro_nr": "3825/0005:0007",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 13.16,
+    "data_rk": 1629417600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1856.1012618698824,
+    "SHAPE_Area": 133165.44803619676
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 4046,
+    "Shape_Length": 4637.108372940849,
+    "Shape_Area": 253437.99835694625,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "180",
+    "skl_nr": "304",
+    "zkg": 1,
+    "skl_geo": "59060180304",
+    "VMR": "P",
+    "AMZ": 120,
+    "H": 27.04
+   }
+  ]
+ },
+ "dainava-2": {
+  "cad": [
+   {
+    "OBJECTID": 452304,
+    "unikalus_nr": "440007362710",
+    "kadastro_nr": "3825/0001:0174",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 12.5,
+    "data_rk": 1765756800000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1703.4769068182297,
+    "SHAPE_Area": 124978.4081922026
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 6614,
+    "Shape_Length": 3904.2612094963847,
+    "Shape_Area": 244858.5091641299,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "222",
+    "skl_nr": "331",
+    "zkg": 1,
+    "skl_geo": "59060222331",
+    "VMR": "P",
+    "AMZ": 105,
+    "H": 27.45
+   }
+  ]
+ },
+ "dainava-3": {
+  "cad": [
+   {
+    "OBJECTID": 486136,
+    "unikalus_nr": "385500080039",
+    "kadastro_nr": "3855/0008:0039",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3826",
+    "seniunijos_pavad": "Kaniavos sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 13.4,
+    "data_rk": 1508976000000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1468.3174919223038,
+    "SHAPE_Area": 134104.7073834736
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59604,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 31,
+    "grupe": 3,
+    "GlobalID": "{46E366A5-D243-4950-9A6D-C21D876F08D6}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 60771729.64695095,
+    "Shape.len": 339936.3661039328
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 944612,
+    "Shape_Length": 546.5498530795476,
+    "Shape_Area": 7410.337249224547,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "189",
+    "skl_nr": "307",
+    "zkg": 1,
+    "skl_geo": "59060189307",
+    "VMR": "P",
+    "AMZ": 105,
+    "H": 28.49
+   }
+  ]
+ },
+ "dainava-4": {
+  "cad": [
+   {
+    "OBJECTID": 462564,
+    "unikalus_nr": "382500040004",
+    "kadastro_nr": "3825/0004:0004",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 79.2,
+    "data_rk": 1395792000000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 3635.739933743791,
+    "SHAPE_Area": 794958.8091991497
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 5336,
+    "Shape_Length": 3852.2576208808414,
+    "Shape_Area": 225794.72129880497,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "201",
+    "skl_nr": "302",
+    "zkg": 1,
+    "skl_geo": "59060201302",
+    "VMR": "P",
+    "AMZ": 115,
+    "H": 27.16
+   }
+  ]
+ },
+ "dainava-5": {
+  "cad": [
+   {
+    "OBJECTID": 495943,
+    "unikalus_nr": "440066185168",
+    "kadastro_nr": "3825/0003:0162",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 26.3104,
+    "data_rk": 1744645469000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 2243.7207016692423,
+    "SHAPE_Area": 263103.6427100239
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 10614,
+    "Shape_Length": 2393.918973767064,
+    "Shape_Area": 91837.27838686,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "242",
+    "skl_nr": "354",
+    "zkg": 1,
+    "skl_geo": "59060242354",
+    "VMR": "P",
+    "AMZ": 120,
+    "H": 27.04
+   }
+  ]
+ },
+ "dainava-6": {
+  "cad": [
+   {
+    "OBJECTID": 498267,
+    "unikalus_nr": "440004461434",
+    "kadastro_nr": "3825/0001:0151",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 12.7127,
+    "data_rk": 1765756800000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1519.7044012701133,
+    "SHAPE_Area": 127126.79104990965
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 6614,
+    "Shape_Length": 3904.2612094963847,
+    "Shape_Area": 244858.5091641299,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "222",
+    "skl_nr": "331",
+    "zkg": 1,
+    "skl_geo": "59060222331",
+    "VMR": "P",
+    "AMZ": 105,
+    "H": 27.45
+   }
+  ]
+ },
+ "dainava-7": {
+  "cad": [
+   {
+    "OBJECTID": 480630,
+    "unikalus_nr": "440005031125",
+    "kadastro_nr": "3825/0001:0153",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 26.794,
+    "data_rk": 1765756800000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 2187.2357185943424,
+    "SHAPE_Area": 267940.4612002304
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 6614,
+    "Shape_Length": 3904.2612094963847,
+    "Shape_Area": 244858.5091641299,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "222",
+    "skl_nr": "331",
+    "zkg": 1,
+    "skl_geo": "59060222331",
+    "VMR": "P",
+    "AMZ": 105,
+    "H": 27.45
+   }
+  ]
+ },
+ "dainava-8": {
+  "cad": [
+   {
+    "OBJECTID": 499144,
+    "unikalus_nr": "382500050007",
+    "kadastro_nr": "3825/0005:0007",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 13.16,
+    "data_rk": 1629417600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1856.1012618698824,
+    "SHAPE_Area": 133165.44803619676
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 4046,
+    "Shape_Length": 4637.108372940849,
+    "Shape_Area": 253437.99835694625,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "180",
+    "skl_nr": "304",
+    "zkg": 1,
+    "skl_geo": "59060180304",
+    "VMR": "P",
+    "AMZ": 120,
+    "H": 27.04
+   }
+  ]
+ },
+ "dainava-9": {
+  "cad": [
+   {
+    "OBJECTID": 469545,
+    "unikalus_nr": "440021260760",
+    "kadastro_nr": "3828/0005:0257",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 4.3635,
+    "data_rk": 1738627200000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 985.3717582510873,
+    "SHAPE_Area": 43635.050699985375
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59606,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 32,
+    "grupe": 3,
+    "GlobalID": "{8EE23569-D206-4F04-8419-A0B2A59A7102}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 11333413.17897853,
+    "Shape.len": 122190.56799895076
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 4573,
+    "Shape_Length": 684.2187008625282,
+    "Shape_Area": 23919.589469989467,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "154",
+    "skl_nr": "346",
+    "zkg": 1,
+    "skl_geo": "59060154346",
+    "VMR": "P",
+    "AMZ": 105,
+    "H": 26.41
+   }
+  ]
+ },
+ "dainava-10": {
+  "cad": [
+   {
+    "OBJECTID": 477572,
+    "unikalus_nr": "440000070662",
+    "kadastro_nr": "3825/0003:0064",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 11.3,
+    "data_rk": 1394582400000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 2276.0427060584516,
+    "SHAPE_Area": 113760.31819035196
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 10842,
+    "Shape_Length": 5453.646359095941,
+    "Shape_Area": 419522.28779169,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "227",
+    "skl_nr": "307",
+    "zkg": 1,
+    "skl_geo": "59060227307",
+    "VMR": "P",
+    "AMZ": 120,
+    "H": 27.04
+   }
+  ]
+ },
+ "dainava-11": {
+  "cad": [
+   {
+    "OBJECTID": 477572,
+    "unikalus_nr": "440000070662",
+    "kadastro_nr": "3825/0003:0064",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 11.3,
+    "data_rk": 1394582400000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 2276.0427060584516,
+    "SHAPE_Area": 113760.31819035196
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 10842,
+    "Shape_Length": 5453.646359095941,
+    "Shape_Area": 419522.28779169,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "227",
+    "skl_nr": "307",
+    "zkg": 1,
+    "skl_geo": "59060227307",
+    "VMR": "P",
+    "AMZ": 120,
+    "H": 27.04
+   }
+  ]
+ },
+ "dainava-12": {
+  "cad": [
+   {
+    "OBJECTID": 477785,
+    "unikalus_nr": "382800050029",
+    "kadastro_nr": "3828/0005:0029",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 12.13,
+    "data_rk": 1317168000000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1777.2783668439563,
+    "SHAPE_Area": 120067.29503282602
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59604,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 31,
+    "grupe": 3,
+    "GlobalID": "{46E366A5-D243-4950-9A6D-C21D876F08D6}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 60771729.64695095,
+    "Shape.len": 339936.3661039328
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 7769,
+    "Shape_Length": 655.9495083225379,
+    "Shape_Area": 14524.717755428945,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "102",
+    "skl_nr": "314",
+    "zkg": 1,
+    "skl_geo": "59060102314",
+    "VMR": "P",
+    "AMZ": 130,
+    "H": 27.92
+   }
+  ]
+ },
+ "dainava-13": {
+  "cad": [
+   {
+    "OBJECTID": 464059,
+    "unikalus_nr": "440007362730",
+    "kadastro_nr": "3825/0003:0081",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 9.1,
+    "data_rk": 1399507200000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1909.1630774618534,
+    "SHAPE_Area": 89508.81001886951
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59606,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 32,
+    "grupe": 3,
+    "GlobalID": "{8EE23569-D206-4F04-8419-A0B2A59A7102}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 11333413.17897853,
+    "Shape.len": 122190.56799895076
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 941372,
+    "Shape_Length": 956.8794981715723,
+    "Shape_Area": 25009.22104410294,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "179",
+    "skl_nr": "307",
+    "zkg": 1,
+    "skl_geo": "59060179307",
+    "VMR": "P",
+    "AMZ": 115,
+    "H": 31.25
+   }
+  ]
+ },
+ "dainava-14": {
+  "cad": [
+   {
+    "OBJECTID": 458156,
+    "unikalus_nr": "382800050004",
+    "kadastro_nr": "3828/0005:0004",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 71.2,
+    "data_rk": 1581379200000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 3672.0222208796636,
+    "SHAPE_Area": 712650.1867660969
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 3872,
+    "Shape_Length": 1491.0301638647873,
+    "Shape_Area": 97509.09843228398,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "88",
+    "skl_nr": "338",
+    "zkg": 1,
+    "skl_geo": "59060088338",
+    "VMR": "P",
+    "AMZ": 70,
+    "H": 22
+   }
+  ]
+ },
+ "dainava-15": {
+  "cad": [
+   {
+    "OBJECTID": 487026,
+    "unikalus_nr": "382500030034",
+    "kadastro_nr": "3825/0003:0034",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 11.2,
+    "data_rk": 1645401600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 2073.286419798051,
+    "SHAPE_Area": 99956.8229896181
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 140102,
+    "Shape_Length": 3279.169637515644,
+    "Shape_Area": 219616.60376388213,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "234",
+    "skl_nr": "348",
+    "zkg": 1,
+    "skl_geo": "59060234348",
+    "VMR": "P",
+    "AMZ": 115,
+    "H": 29.21
+   }
+  ]
+ },
+ "dainava-16": {
+  "cad": [
+   {
+    "OBJECTID": 484789,
+    "unikalus_nr": "382500030026",
+    "kadastro_nr": "3825/0003:0026",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 2.22,
+    "data_rk": 1701734400000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 704.6288041215246,
+    "SHAPE_Area": 23276.499836395717
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 140104,
+    "Shape_Length": 593.4566437726229,
+    "Shape_Area": 13976.031597236715,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "242",
+    "skl_nr": "302",
+    "zkg": 1,
+    "skl_geo": "59060242302",
+    "VMR": "P",
+    "AMZ": 120,
+    "H": 27.04
+   }
+  ]
+ },
+ "dainava-17": {
+  "cad": [
+   {
+    "OBJECTID": 498227,
+    "unikalus_nr": "382800050033",
+    "kadastro_nr": "3828/0005:0033",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 21,
+    "data_rk": 1744329600000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 2386.0893695802597,
+    "SHAPE_Area": 209999.85975014925
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 911723,
+    "Shape_Length": 263.64577120194554,
+    "Shape_Area": 4380.324219672814,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "123",
+    "skl_nr": "335c",
+    "zkg": 1,
+    "skl_geo": "59060123335c",
+    "VMR": "P",
+    "AMZ": 101,
+    "H": 27.09
+   }
+  ]
+ },
+ "dainava-18": {
+  "cad": [
+   {
+    "OBJECTID": 477785,
+    "unikalus_nr": "382800050029",
+    "kadastro_nr": "3828/0005:0029",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": null,
+    "skl_plotas": 12.13,
+    "data_rk": 1317168000000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 1777.2783668439563,
+    "SHAPE_Area": 120067.29503282602
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59604,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 31,
+    "grupe": 3,
+    "GlobalID": "{46E366A5-D243-4950-9A6D-C21D876F08D6}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 60771729.64695095,
+    "Shape.len": 339936.3661039328
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 7769,
+    "Shape_Length": 655.9495083225379,
+    "Shape_Area": 14524.717755428945,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "102",
+    "skl_nr": "314",
+    "zkg": 1,
+    "skl_geo": "59060102314",
+    "VMR": "P",
+    "AMZ": 130,
+    "H": 27.92
+   }
+  ]
+ },
+ "dainava-19": {
+  "cad": [
+   {
+    "OBJECTID": 495943,
+    "unikalus_nr": "440066185168",
+    "kadastro_nr": "3825/0003:0162",
+    "sav_kodas": "38",
+    "sav_pavadinimas": "Varėnos r. sav.",
+    "seniunijos_kodas": "3838",
+    "seniunijos_pavad": "Marcinkonių sen.",
+    "pask_tipas": "710",
+    "osta_statusas": "21",
+    "skl_plotas": 26.3104,
+    "data_rk": 1744645469000,
+    "formavimo_data": 1793491200000,
+    "SHAPE_Length": 2243.7207016692423,
+    "SHAPE_Area": 263103.6427100239
+   }
+  ],
+  "state": [],
+  "unit": [
+   {
+    "OBJECTID": 458,
+    "murp_kod": "59",
+    "murp_pav": "Varėnos",
+    "Shape.STArea()": 2045954509.5581055,
+    "Shape.STLength()": 350335.5352870036
+   }
+  ],
+  "gir": [
+   {
+    "OBJECTID": 23060,
+    "mu_kod": "59",
+    "gir_kod": "6",
+    "pavadinimas": "Marcinkonių",
+    "murp_kod": "59",
+    "data": 1672444800000,
+    "GlobalID": "{BFDC7ABF-0AB2-4144-82E1-A1599A2F1B53}",
+    "Sukure": null,
+    "Koreguotojas": "A.Juodis",
+    "Data_k": null,
+    "gir_id": null,
+    "gir_geo": "5906",
+    "Shape.area": 174320124.32654428,
+    "Shape.len": 94695.2214958585
+   }
+  ],
+  "grp": [
+   {
+    "OBJECTID": 59605,
+    "LRV_data": 1576713600000,
+    "LRV_Nr": 762,
+    "pogrupis": 40,
+    "grupe": 4,
+    "GlobalID": "{FBFBCBE5-D9FD-474A-B262-4AB934182D0D}",
+    "Sukure": "K.GINIUNAS",
+    "Data": 1576843823000,
+    "Koreguotojas": "K.GINIUNAS",
+    "Data_k": 1576843912000,
+    "Shape.area": 553234747.4144174,
+    "Shape.len": 2136161.5267530386
+   }
+  ],
+  "mkd": [
+   {
+    "OBJECTID": 10614,
+    "Shape_Length": 2393.918973767064,
+    "Shape_Area": 91837.27838686,
+    "murp_kod": "59",
+    "gir_kod": "6",
+    "kv_nr": "242",
+    "skl_nr": "354",
+    "zkg": 1,
+    "skl_geo": "59060242354",
+    "VMR": "P",
+    "AMZ": 120,
+    "H": 27.04
+   }
+  ]
+ }
+}

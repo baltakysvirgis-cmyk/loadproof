@@ -1,0 +1,402 @@
+{
+ "kruuda-1": {
+  "n": 145,
+  "drop": 2.57,
+  "before": "2026-04-04",
+  "after": "2026-04-05",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-2": {
+  "n": 145,
+  "drop": 2.77,
+  "before": "2025-12-18",
+  "after": "2025-12-23",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-3": {
+  "n": 145,
+  "drop": 3.05,
+  "before": "2026-06-17",
+  "after": "2026-06-20",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-4": {
+  "n": 145,
+  "drop": 3.46,
+  "before": "2026-03-24",
+  "after": "2026-03-29",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-5": {
+  "n": 145,
+  "drop": 3.25,
+  "before": "2026-04-26",
+  "after": "2026-04-28",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-6": {
+  "n": 145,
+  "drop": 2.63,
+  "before": "2025-10-10",
+  "after": "2025-10-12",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-7": {
+  "n": 145,
+  "drop": 2.99,
+  "before": "2026-02-09",
+  "after": "2026-02-13",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-8": {
+  "n": 145,
+  "drop": 2.26,
+  "before": "2025-11-12",
+  "after": "2025-11-15",
+  "confirmed": true,
+  "robust": false
+ },
+ "kruuda-9": {
+  "n": 145,
+  "drop": 3.75,
+  "before": "2026-04-05",
+  "after": "2026-04-10",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-10": {
+  "n": 145,
+  "drop": 3.15,
+  "before": "2025-12-15",
+  "after": "2025-12-17",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-11": {
+  "n": 145,
+  "drop": 3.34,
+  "before": "2026-05-10",
+  "after": "2026-05-11",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-12": {
+  "n": 145,
+  "drop": 3.32,
+  "before": "2026-02-21",
+  "after": "2026-02-25",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-13": {
+  "n": 145,
+  "drop": 3.57,
+  "before": "2026-02-16",
+  "after": "2026-02-21",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-14": {
+  "n": 145,
+  "drop": 0.8,
+  "before": "2025-12-27",
+  "after": "2025-12-29",
+  "confirmed": false,
+  "robust": false
+ },
+ "kruuda-15": {
+  "n": 145,
+  "drop": 2.49,
+  "before": "2026-01-20",
+  "after": "2026-01-22",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-16": {
+  "n": 145,
+  "drop": 2.66,
+  "before": "2026-05-20",
+  "after": "2026-05-22",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-17": {
+  "n": 145,
+  "drop": 2.96,
+  "before": "2025-10-28",
+  "after": "2025-10-30",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-18": {
+  "n": 145,
+  "drop": 2.82,
+  "before": "2025-10-24",
+  "after": "2025-10-28",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-19": {
+  "n": 145,
+  "drop": 1.29,
+  "before": "2026-03-09",
+  "after": "2026-03-11",
+  "confirmed": true,
+  "robust": false
+ },
+ "kruuda-20": {
+  "n": 145,
+  "drop": 2.62,
+  "before": "2025-12-27",
+  "after": "2025-12-29",
+  "confirmed": true,
+  "robust": false
+ },
+ "kruuda-21": {
+  "n": 145,
+  "drop": 3.41,
+  "before": "2026-01-28",
+  "after": "2026-02-01",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-22": {
+  "n": 145,
+  "drop": 0.53,
+  "before": "2026-05-17",
+  "after": "2026-05-20",
+  "confirmed": false,
+  "robust": false
+ },
+ "kruuda-23": {
+  "n": 145,
+  "drop": 2.22,
+  "before": "2026-05-20",
+  "after": "2026-05-22",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-24": {
+  "n": 145,
+  "drop": 2.85,
+  "before": "2025-12-11",
+  "after": "2025-12-15",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-25": {
+  "n": 145,
+  "drop": 3.06,
+  "before": "2026-02-27",
+  "after": "2026-03-05",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-26": {
+  "n": 145,
+  "drop": 2.08,
+  "before": "2026-01-11",
+  "after": "2026-01-16",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-27": {
+  "n": 145,
+  "drop": 2.76,
+  "before": "2026-02-21",
+  "after": "2026-02-25",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-28": {
+  "n": 145,
+  "drop": 2.12,
+  "before": "2026-01-20",
+  "after": "2026-01-22",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-29": {
+  "n": 145,
+  "drop": 2.41,
+  "before": "2026-04-04",
+  "after": "2026-04-05",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-30": {
+  "n": 145,
+  "drop": 2.36,
+  "before": "2026-06-15",
+  "after": "2026-06-17",
+  "confirmed": true,
+  "robust": true
+ },
+ "kruuda-31": {
+  "n": 145,
+  "drop": 2.81,
+  "before": "2026-01-08",
+  "after": "2026-01-10",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-1": {
+  "n": 251,
+  "drop": 2.62,
+  "before": "2026-03-16",
+  "after": "2026-03-17",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-2": {
+  "n": 251,
+  "drop": 1.83,
+  "before": "2025-12-23",
+  "after": "2025-12-24",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-3": {
+  "n": 251,
+  "drop": 1.71,
+  "before": "2025-12-23",
+  "after": "2025-12-24",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-4": {
+  "n": 251,
+  "drop": 1.44,
+  "before": "2025-11-11",
+  "after": "2025-11-12",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-5": {
+  "n": 251,
+  "drop": 1.38,
+  "before": "2025-12-28",
+  "after": "2025-12-29",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-6": {
+  "n": 251,
+  "drop": 1.73,
+  "before": "2025-12-28",
+  "after": "2025-12-29",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-7": {
+  "n": 251,
+  "drop": 1.37,
+  "before": "2025-12-29",
+  "after": "2026-01-02",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-8": {
+  "n": 251,
+  "drop": 1.66,
+  "before": "2026-03-17",
+  "after": "2026-03-18",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-9": {
+  "n": 251,
+  "drop": 0.98,
+  "before": "2025-10-12",
+  "after": "2025-10-13",
+  "confirmed": false,
+  "robust": false
+ },
+ "dainava-10": {
+  "n": 251,
+  "drop": 1.45,
+  "before": "2025-12-21",
+  "after": "2025-12-22",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-11": {
+  "n": 251,
+  "drop": 1.38,
+  "before": "2025-12-28",
+  "after": "2025-12-29",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-12": {
+  "n": 251,
+  "drop": 1.28,
+  "before": "2026-03-17",
+  "after": "2026-03-18",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-13": {
+  "n": 251,
+  "drop": 2.04,
+  "before": "2026-03-04",
+  "after": "2026-03-05",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-14": {
+  "n": 251,
+  "drop": 0.12,
+  "before": "2025-12-09",
+  "after": "2025-12-10",
+  "confirmed": false,
+  "robust": false
+ },
+ "dainava-15": {
+  "n": 251,
+  "drop": 1.28,
+  "before": "2025-12-11",
+  "after": "2025-12-12",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-16": {
+  "n": 251,
+  "drop": 1.31,
+  "before": "2025-10-23",
+  "after": "2025-10-24",
+  "confirmed": true,
+  "robust": false
+ },
+ "dainava-17": {
+  "n": 251,
+  "drop": 1.65,
+  "before": "2025-10-30",
+  "after": "2025-10-31",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-18": {
+  "n": 251,
+  "drop": 1.96,
+  "before": "2026-02-20",
+  "after": "2026-02-21",
+  "confirmed": true,
+  "robust": true
+ },
+ "dainava-19": {
+  "n": 251,
+  "drop": 1.53,
+  "before": "2025-10-19",
+  "after": "2025-10-22",
+  "confirmed": true,
+  "robust": false
+ }
+}

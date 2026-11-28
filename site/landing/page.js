@@ -448,6 +448,57 @@
   modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
 
+
+  // ---------- 03b · find who did it: 5-step responsibility chain for the selected clearing
+  const CH = window.CHAIN;
+  const chainSel = $('#chainsel'), chainSteps = $('#chainsteps');
+  const range = (a, b) => {
+    const [ya, ma, da] = a.split('-').map(Number), [yb, mb, db] = b.split('-').map(Number);
+    const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    if (ya === yb && ma === mb) return `${da}–${db} ${M[ma-1]} ${ya}`;
+    if (ya === yb) return `${da} ${M[ma-1]} – ${db} ${M[mb-1]} ${ya}`;
+    return `${fmtDate(a)} – ${fmtDate(b)}`;
+  };
+  const cstep = (n, k, ok, v, d, src) => `<li class="st ${typeof ok === 'string' ? ok : ok ? 'ok' : 'todo'}"><i class="dot" aria-hidden="true">${n}</i>
+      <div class="st-k">${k}</div><div class="st-v">${v}</div><div class="st-d">${d}</div><div class="st-s">${src}</div></li>`;
+  const renderChain = (c, reg) => {
+    if (!CH || !chainSteps || !c) return;
+    const x = CH.clearings[c.id]; if (!x) return;
+    const L1 = x.lt1, ha = L1 ? L1.ha : c.ha, haS = ha.toFixed(2);
+    const where = [x.forestry && `${x.forestry} forestry`, x.block && `block ${x.block}`, x.stand && `stand ${x.stand}`].filter(Boolean).join(', ');
+    // 1 · land plot -> owner
+    const plotV = x.plot ? `Plot ${x.plot}` : x.uniq ? `Plot no. ${x.uniq}` : 'Plot not resolved';
+    let own;
+    if (x.owner === 'state' && x.use === 'forest') own = `State forest. Check with the state forest enterprise’s ${x.unit} unit: it holds the felling and contractor records.`;
+    else if (x.owner === 'state' && x.use === 'defence') own = 'State land for national defence. The trustee is listed in the Real Estate Register.';
+    else if (x.owner === 'state') own = 'State land. The trustee is listed in the Real Estate Register.';
+    else if (x.owner === 'private') own = 'Not state land. Owner via a Real Estate Register lookup (inspectors).';
+    else own = 'Owner via a Real Estate Register lookup (inspectors).';
+    // 3 · when
+    const s2 = L1 ? L1.s2 : x.s2, s1 = L1 ? L1.s1 : x.s1;
+    const whenV = s1 ? range(s1[0], s1[1]) : range(s2[0], s2[1]);
+    const whenD = s1 ? `Radar shows the canopy gone between these passes. Optical: ${L1 ? 'intact' : 'forest'} ${fmtDate(s2[0])}, ${L1 ? 'cut seen' : 'cleared'} ${fmtDate(s2[1])}.`
+                     : 'Between two clear Sentinel-2 scenes. Radar shows no single clear drop here.';
+    const whenS = s1 ? `Sentinel-1 radar, ${s1[2].toFixed(1)} dB drop vs the forest around it · Sentinel-2` : 'Sentinel-2 L2A';
+    // 4 · timber trail
+    const trail = L1
+      ? cstep(4, 'Timber trail', 'ex', `${L1.loads} loads`, `${L1.trucks} trucks, delivered to ${L1.buyers.join(' and ')}.`, 'Example waybills, not real companies')
+      : cstep(4, 'Timber trail', false, 'Not connected', 'Transport documents for loads leaving this plot in that window would name the truck, carrier and buyer.', 'Waybills (State Tax Inspectorate i.VAZ) are not public: integration');
+    // 5 · volume
+    const est = L1 ? L1.est : x.est;
+    const vol = L1
+      ? cstep(5, 'Volume check', true, `${minus(fmt(est[1] - L1.claimed))} m³`, `This cut can yield at most ${fmt(est[1])} m³; the example waybills claim ${fmt(L1.claimed)} m³.`, `${haS} ha × ${CH.yield[0]}–${CH.yield[1]} m³/ha, VMT forest inventory 2024`)
+      : cstep(5, 'Volume check', true, `${fmt(est[0])}–${fmt(est[1])} m³`, 'Estimated wood removed. Compared with the paperwork once transport records are connected.', `${haS} ha × ${CH.yield[0]}–${CH.yield[1]} m³/ha, VMT forest inventory 2024`);
+    chainSteps.innerHTML =
+      cstep(1, 'Land plot → owner', true, plotV, own, 'Registrų centras cadastre · state-land register layer') +
+      cstep(2, 'Permit check', false, 'Not connected', `Compare ${haS} ha with State Forest Service permits for ${where || 'this plot'}.`, 'VMT permit map has no open data feed: integration') +
+      cstep(3, 'When', true, whenV, whenD, whenS) + trail + vol;
+    if (chainSel) chainSel.textContent = `${L1 ? 'LT1' : 'Clearing'} · ${haS} ha · ${shortName(reg)}`;
+    const box = $('#chain');
+    if (box && !RM) { box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap'); }
+  };
+  const chainDefault = reg => reg && (reg.clearings.find(c => c.lt1) || reg.clearings.slice().sort((a, b) => b.ha - a.ha)[0]);
+
   const CL = window.CLEARINGS;
   const capEl = $('#tourcap');
   const swipe = $('#swipe');
@@ -467,7 +518,8 @@
 
   const showCaption = c => {
     if (!capEl || !region || !c) { if (capEl) capEl.hidden = true; return; }
-    const ha = c.ha >= 10 ? c.ha.toFixed(1) : c.ha.toFixed(2);
+    const lt1ha = c.lt1 && window.CHAIN && window.CHAIN.clearings[c.id] && window.CHAIN.clearings[c.id].lt1 ? window.CHAIN.clearings[c.id].lt1.ha : null;
+    const ha = lt1ha ? lt1ha.toFixed(2) : c.ha >= 10 ? c.ha.toFixed(1) : c.ha.toFixed(2);
     const dates = `${fmtDate(region.dates[0])} – ${fmtDate(region.dates[1])}`;
     const lt1 = c.lt1 ? `<div class="lt1line">LT1: paperwork claims 2,144 m³, satellite shows 990 m³</div>` : '';
     capEl.innerHTML = `<b>${ha} ha</b><div class="subc">${shortName(region)} · ${dates}</div>${lt1}`;
@@ -488,6 +540,7 @@
     selected = c;
     if (polyLayer) polyLayer.eachLayer(l => stylePoly(l, l._clearing, l._clearing === c));
     showCaption(c);
+    renderChain(c, region);
     if (cmap && fly !== false) {
       programmatic = true;
       const z = c.ha >= 3 ? 14 : 15;
@@ -497,23 +550,9 @@
   };
 
   const tourOrder = list => {
-    if (!list.length) return [];
-    const left = list.slice();
-    const start = left.find(c => c.lt1) || left.slice().sort((a,b) => b.ha - a.ha)[0];
-    const out = [];
-    let cur = start;
-    while (left.length) {
-      const i = left.indexOf(cur);
-      if (i >= 0) left.splice(i, 1);
-      out.push(cur);
-      if (!left.length) break;
-      cur = left.reduce((best, c) => {
-        const d = (c.lat - cur.lat) ** 2 + (c.lon - cur.lon) ** 2;
-        const bd = (best.lat - cur.lat) ** 2 + (best.lon - cur.lon) ** 2;
-        return d < bd ? c : best;
-      });
-    }
-    return out;
+    // LT1 first, then the largest clearings first.
+    const lt1 = list.filter(c => c.lt1);
+    return lt1.concat(list.filter(c => !c.lt1).sort((a, b) => b.ha - a.ha));
   };
 
   const frameRegion = (animate) => {
@@ -545,7 +584,7 @@
       if (!touring) return;
       visit(order[i], true);
       i = (i + 1) % order.length;
-      tourTimer = setTimeout(step, 4000 + 1600);
+      tourTimer = setTimeout(step, 7000);
     };
     tourTimer = setTimeout(step, 2800);
   };
@@ -582,6 +621,7 @@
     });
     polyLayer.addTo(cmap);
     setSwipe(50);
+    renderChain(chainDefault(region), region);
     if (restartTour) startTour();
     else {
       programmatic = true;

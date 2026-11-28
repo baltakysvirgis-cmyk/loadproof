@@ -412,6 +412,23 @@ function evidenceBody(p, a, inline) {
         <label class="flex items-center gap-3 cursor-pointer select-none ml-auto"><div class="switch" data-tamper="${p.id}"></div><span class="text-[14px] text-slate-200">Tamper with a waybill</span></label></div>
       <div class="text-[12.5px] text-slate-500 mt-2.5" data-chainmsg>${CHAIN_OK}</div></div>`;
 }
+// "Find who did it": the 5-step responsibility chain for LT1 (same data as the landing page)
+function whoChainLT1() {
+  const C = window.CHAIN && window.CHAIN.clearings, x = C && Object.values(C).find(v => v.lt1);
+  if (!x) return '';
+  const l = x.lt1, M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const d = s => { const [y, m, dd] = s.split('-').map(Number); return `${dd} ${M[m - 1]} ${y}`; };
+  const row = (n, st, k, v, sub) => `<div class="flex gap-3 py-2.5 ${n > 1 ? 'border-t border-white/5' : ''}">
+      <div class="w-6 h-6 shrink-0 rounded-full grid place-items-center text-[11px] font-semibold ${st === 'ok' ? 'bg-emerald-400 text-ink-900' : st === 'ex' ? 'border border-amber-300/60 text-amber-300' : 'border border-dashed border-white/30 text-slate-400'}">${n}</div>
+      <div class="min-w-0"><div class="text-[11px] uppercase tracking-wider text-slate-500">${k}</div><div class="text-[14px] ${st === 'todo' ? 'text-slate-400' : 'text-white'}">${v}</div><div class="text-[12px] text-slate-500 mt-0.5">${sub}</div></div></div>`;
+  return `<div class="card p-4 mt-3"><div class="section-title mb-1">Find who did it</div>
+    ${row(1, 'ok', 'Land plot → owner', `Plot ${x.plot}`, `State forest, ${x.forestry} forestry, block ${x.block}, stand ${x.stand}. Felling and contractor records: state forest enterprise, ${x.unit} unit. Source: Registrų centras cadastre.`)}
+    ${row(2, 'todo', 'Permit check', 'Not connected', 'State Forest Service (VMT) permit register: integration.')}
+    ${row(3, 'ok', 'When', (l.s1[0].slice(0, 7) === l.s1[1].slice(0, 7) ? `${+l.s1[0].slice(8)}–${d(l.s1[1])}` : `${d(l.s1[0])} – ${d(l.s1[1])}`), `Sentinel-1 radar. Sentinel-2: intact ${d(l.s2[0])}, cut seen ${d(l.s2[1])}.`)}
+    ${row(4, 'ex', 'Timber trail', `${l.loads} loads, ${l.trucks} trucks`, `Buyers: ${l.buyers.join(', ')}. Example waybills, not real companies.`)}
+    ${row(5, 'ok', 'Volume check', `${fmt(l.est[1])} vs ${fmt(l.claimed)} m³`, `Gap ${sgn(Math.round(l.est[1] - l.claimed))} m³ against the example waybills. ${l.ha} ha × 200–350 m³/ha (VMT inventory 2024).`)}
+  </div>`;
+}
 function detailsLT1(p, a) {
   const r = D.lt1.radar, wb = a.waybill ? D.waybills.find(w => w.waybill === a.waybill) : null, entry = a.waybill ? p.entries.find(e => e.waybill === a.waybill) : null;
   return `${wb ? `<div class="card p-4 mb-3 text-[13px] text-slate-300">${wb.waybill} · ${dshort(wb.date)} · ${wb.m3} m³ ${esc(wb.species)} · truck ${esc(wb.truck)}<div class="text-slate-500 mt-1">Buyer: ${esc(wb.buyer)}${entry && entry.note ? ` · ${esc(entry.note)}` : ''}</div></div>` : ''}
@@ -428,7 +445,7 @@ function detailHTML(a) {
   const p = P[a.plot];
   if (a.kind === 'lt1') {
     const wb = a.waybill ? D.waybills.find(w => w.waybill === a.waybill) : null;
-    body = (wb ? `<div class="card p-4 mb-5 flex items-center gap-4"><div class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-[20px] font-extrabold tracking-wide">RED</div><div class="text-[14px] text-slate-300 leading-snug"><b class="text-white">${wb.waybill}</b> · ${wb.m3} m³ ${esc(wb.species)} · ${dshort(wb.date)}<br><span class="text-slate-400">Do not accept this load.</span></div></div>` : '') + evidenceBody(p, a);
+    body = (wb ? `<div class="card p-4 mb-5 flex items-center gap-4"><div class="px-3.5 py-2 rounded-xl bg-red-600 text-white text-[20px] font-extrabold tracking-wide">RED</div><div class="text-[14px] text-slate-300 leading-snug"><b class="text-white">${wb.waybill}</b> · ${wb.m3} m³ ${esc(wb.species)} · ${dshort(wb.date)}<br><span class="text-slate-400">Do not accept this load.</span></div></div>` : '') + evidenceBody(p, a) + whoChainLT1();
     det = detailsLT1(p, a);
   } else if (a.kind === 'harvest') {
     body = `<div class="card p-5"><div class="text-white font-bold text-[20px] leading-snug">${esc(D.lt1.harvest.recommendation)}</div>${harvestStrip(false)}</div>`;
