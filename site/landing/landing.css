@@ -412,8 +412,9 @@ body { background:transparent; }
 #map .flow-label { font:500 11px Inter, sans-serif; color:#9fb0a6; white-space:nowrap; }
 #map .flow-label::before, #map .flow-best-label::before { display:none; }
 #map .flow-best-label { width:0 !important; height:0 !important; overflow:visible; }
-#map .flow-best-label .best-box { position:absolute; right:12px; top:8px; width:max-content; font:600 12px Inter, sans-serif; color:#fde68a; text-align:right; line-height:1.3; text-shadow:0 1px 6px rgba(0,0,0,.85); white-space:nowrap; }
+#map .flow-best-label .best-box { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); width:max-content; padding:6px 10px 5px; border-radius:10px; background:rgba(5,12,10,.88); border:1px solid rgba(253,230,138,.38); font:600 12px Inter, sans-serif; color:#fde68a; text-align:center; line-height:1.3; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.45); }
 #map .flow-best-label .best-sub { font-weight:400; color:#cbb878; font-size:11px; }
+#map path.flow-best-leader { fill:none; stroke-linecap:round; pointer-events:none; }
 
 .legend .hint { color:#6b7a72; }
 @media (max-width: 860px) {

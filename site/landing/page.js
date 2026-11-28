@@ -49,14 +49,20 @@
   // Planned sensor network: ~24 nationwide points in real forest, one per large block.
   const netEl = $('#netmap');
   if (window.L && netEl && window.SENSORS) {
-    const nm = window.L.map(netEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !matchMedia('(pointer: coarse)').matches });
+    const nm = window.L.map(netEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !matchMedia('(pointer: coarse)').matches, zoomSnap: 0.25 });
     window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 12,
       attribution: 'Tiles © Esri · forest mask: Hansen GFC treecover2000' }).addTo(nm);
-    nm.fitBounds([[53.88, 21.05], [56.45, 26.85]], { padding: [12, 12] });
-    (window.SENSORS.points || []).forEach(s => {
-      window.L.circleMarker([s[0], s[1]], { radius: 4, color: '#7ef0a6', weight: 1, fillColor: '#7ef0a6', fillOpacity: .6, opacity: .9 }).addTo(nm);
+    const netPts = (window.SENSORS.points || []).map(s => [s[0], s[1]]);
+    const fitNet = () => {
+      if (netPts.length) nm.fitBounds(netPts, { padding: [18, 18], maxZoom: 8 });
+      else nm.fitBounds([[53.96, 21.7], [56.42, 26.5]], { padding: [12, 12] });
+    };
+    fitNet();
+    netPts.forEach(s => {
+      window.L.circleMarker(s, { radius: 4, color: '#7ef0a6', weight: 1, fillColor: '#7ef0a6', fillOpacity: .6, opacity: .9 }).addTo(nm);
     });
-    new ResizeObserver(() => nm.invalidateSize()).observe(netEl);
+    window._netMap = nm;
+    new ResizeObserver(() => { nm.invalidateSize(); fitNet(); }).observe(netEl);
   }
 
   // ---------- 02 · Europe timber map
@@ -338,7 +344,7 @@
             for (let k = 0; k < nPkt; k++) {
               particles.push({
                 pts, cum,
-                speed: 28 + (i % 8) * 5,
+                speed: (28 + (i % 8) * 5) * (f.mode === 'sea' ? 1 : 0.5),
                 off: (cum[cum.length - 1] / nPkt) * k + i * 17,
                 r: f.lt ? 2.6 : 2.2,
                 glow: col.glow,
@@ -371,9 +377,14 @@
       });
       const B = E.best;
       if (B) {
+        // Label sits in emptier North-Sea space, joined by a thin leader, so it does not cover the routes.
+        const lx = B.x - 78, ly = B.y - 96;
         LL.circleMarker([B.y, B.x], { radius: 9, color: '#fcd34d', weight: 1.5, fill: false, className: 'flow-best-ring', interactive: false }).addTo(uiGroup);
         LL.circleMarker([B.y, B.x], { radius: 5, color: '#fcd34d', weight: 0, fillColor: '#fcd34d', fillOpacity: 1, interactive: false }).addTo(uiGroup);
-        LL.marker([B.y, B.x], {
+        LL.polyline([[B.y, B.x], [ly, lx]], {
+          color: '#fcd34d', weight: 1.15, opacity: 0.85, interactive: false, className: 'flow-best-leader'
+        }).addTo(uiGroup);
+        LL.marker([ly, lx], {
           interactive: false,
           icon: LL.divIcon({ className: 'flow-best-label', html: `<div class="best-box">Least-haul point<div class="best-sub">~${B.lon}° E, ${B.lat}° N</div></div>`, iconSize: [1, 1], iconAnchor: [0, 0] })
         }).addTo(uiGroup);
@@ -511,11 +522,6 @@
     if (pane) pane.style.clipPath = `inset(0 0 0 ${x}%)`;
   };
 
-  const stopTour = () => {
-    touring = false;
-    if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
-  };
-
   const showCaption = c => {
     if (!capEl || !region || !c) { if (capEl) capEl.hidden = true; return; }
     const lt1ha = c.lt1 && window.CHAIN && window.CHAIN.clearings[c.id] && window.CHAIN.clearings[c.id].lt1 ? window.CHAIN.clearings[c.id].lt1.ha : null;
@@ -536,64 +542,68 @@
     });
   };
 
-  const visit = (c, fly) => {
-    selected = c;
-    if (polyLayer) polyLayer.eachLayer(l => stylePoly(l, l._clearing, l._clearing === c));
-    showCaption(c);
-    renderChain(c, region);
-    if (cmap && fly !== false) {
-      programmatic = true;
-      const z = c.ha >= 3 ? 14 : 15;
-      cmap.flyTo([c.lat, c.lon], z, { duration: RM ? 0 : 1.6 });
-      cmap.once('moveend', () => { programmatic = false; });
-    }
+  const regionOf = c => CL.regions.find(r => r.clearings.some(x => x.id === c.id));
+  const zoomFor = c => (c.ha >= 2.5 ? 15 : 16);
+
+  let sweepId = 0;
+  const stopSweep = () => { if (sweepId) { cancelAnimationFrame(sweepId); sweepId = 0; } };
+  const startSweep = () => {
+    stopSweep();
+    if (RM) return;
+    const t0 = performance.now();
+    const tick = now => {
+      setSwipe(50 + 16 * Math.sin((now - t0) / 8000 * 2 * Math.PI));
+      sweepId = requestAnimationFrame(tick);
+    };
+    sweepId = requestAnimationFrame(tick);
+  };
+
+  const stopTour = () => {
+    touring = false;
+    if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
+    stopSweep();
+  };
+
+  const notable = (list, n = 6) => {
+    const ranked = list.slice().sort((a, b) => b.ha - a.ha);
+    const out = ranked.filter(c => c.ha >= 1 || c.lt1).slice(0, n);
+    const lt1 = list.find(c => c.lt1);
+    if (lt1 && !out.some(c => c.id === lt1.id)) out.splice(Math.min(1, out.length), 0, lt1);
+    return out;
   };
 
   const tourOrder = list => {
-    // LT1 first, then the largest clearings first.
-    const lt1 = list.filter(c => c.lt1);
-    return lt1.concat(list.filter(c => !c.lt1).sort((a, b) => b.ha - a.ha));
+    const q = notable(list, 8);
+    const lt1 = q.find(c => c.lt1);
+    return lt1 ? [lt1, ...q.filter(c => c !== lt1)] : q;
   };
 
-  const frameRegion = (animate) => {
-    if (!cmap || !region) return;
-    const [w,s,e,n] = region.bbox;
-    programmatic = true;
-    cmap.invalidateSize();
-    cmap.fitBounds([[s, w],[n, e]], { padding: [28, 28], animate: !!animate, duration: 1.1 });
-    cmap.once('moveend', () => { programmatic = false; });
+  const mixedOrder = () => {
+    const queues = CL.regions.map(r => {
+      const q = notable(r.clearings, 6);
+      const lt1 = q.find(c => c.lt1);
+      return lt1 ? [lt1, ...q.filter(c => c !== lt1)] : q;
+    });
+    const heads = queues.map((q, i) => q[0] && [q[0].ha, i]).filter(Boolean).sort((a, b) => b[0] - a[0]);
+    if (!heads.length) return [];
+    let next = heads[0][1];
+    const idx = queues.map(() => 0), order = [];
+    for (let guard = 0; order.length < 12 && guard < 40; guard++) {
+      if (idx[next] < queues[next].length) order.push(queues[next][idx[next]++]);
+      const other = queues.findIndex((q, i) => i !== next && idx[i] < q.length);
+      if (other >= 0) next = other;
+      else {
+        const any = queues.findIndex((q, i) => idx[i] < q.length);
+        if (any < 0) break;
+        next = any;
+      }
+    }
+    return order;
   };
 
-  const overviewCap = () => {
-    if (!capEl || !region) return;
-    capEl.innerHTML = `<b>${region.ha} ha</b><div class="subc">${region.n} clearings · ${shortName(region)} · ${fmtDate(region.dates[0])} – ${fmtDate(region.dates[1])}</div>`;
-    capEl.hidden = false;
-  };
-
-  const startTour = () => {
-    stopTour();
-    if (!region || !cmap) return;
-    frameRegion(!RM);
-    overviewCap();
-    if (RM || userStopped) return;
-    const order = tourOrder(region.clearings);
-    if (!order.length) return;
-    touring = true;
-    let i = 0;
-    const step = () => {
-      if (!touring) return;
-      visit(order[i], true);
-      i = (i + 1) % order.length;
-      tourTimer = setTimeout(step, 7000);
-    };
-    tourTimer = setTimeout(step, 2800);
-  };
-
-  const loadRegion = (id, opts = {}) => {
-    if (!CL || !CL.regions) return;
+  const applyRegion = id => {
+    if (!CL || !CL.regions || !cmap) return;
     const next = CL.regions.find(r => r.id === id) || CL.regions[0];
-    const restartTour = !opts.keepTourState;
-    if (restartTour) userStopped = false;
     region = next;
     document.querySelectorAll('#regions button').forEach(b => b.classList.toggle('on', b.dataset.region === region.id));
     $('#blB').textContent = fmtDate(region.dates[0]);
@@ -601,7 +611,6 @@
     const allN = CL.regions.reduce((s, r) => s + r.n, 0);
     const allHa = CL.regions.reduce((s, r) => s + r.ha, 0);
     $('#pgstats').innerHTML = `<b>${allN}</b> clearings · <b>${allHa.toFixed(1)} ha</b> across ${CL.regions.map(r => r.name.split(',')[0]).join(' and ')}`;
-
     const [w,s,e,n] = region.bbox;
     const bounds = window.L.latLngBounds([[s, w],[n, e]]);
     if (beforeLayer) cmap.removeLayer(beforeLayer);
@@ -621,19 +630,73 @@
     });
     polyLayer.addTo(cmap);
     setSwipe(50);
-    renderChain(chainDefault(region), region);
-    if (restartTour) startTour();
-    else {
-      programmatic = true;
-      cmap.fitBounds(bounds, { padding: [28, 28], animate: !RM });
-      cmap.once('moveend', () => { programmatic = false; });
+  };
+
+  const visit = (c, fly) => {
+    const dest = regionOf(c);
+    if (dest && (!region || dest.id !== region.id)) {
+      applyRegion(dest.id);
+      fly = 'cut';
     }
+    selected = c;
+    if (polyLayer) polyLayer.eachLayer(l => stylePoly(l, l._clearing, l._clearing === c));
+    showCaption(c);
+    renderChain(c, region);
+    setSwipe(50);
+    if (cmap && fly !== false) {
+      programmatic = true;
+      const z = zoomFor(c);
+      if (fly === 'cut' || RM) {
+        cmap.setView([c.lat, c.lon], z, { animate: false });
+        programmatic = false;
+      } else {
+        cmap.flyTo([c.lat, c.lon], z, { duration: 1.35 });
+        cmap.once('moveend', () => { programmatic = false; });
+      }
+    }
+    if (!RM && touring) startSweep();
+    else if (RM) setSwipe(50);
+  };
+
+  const startTour = (order) => {
+    stopTour();
+    if (!cmap || !CL) return;
+    const seq = (order && order.length) ? order : mixedOrder();
+    if (!seq.length) return;
+    if (RM || userStopped) { visit(seq[0], 'cut'); return; }
+    touring = true;
+    let i = 0;
+    const step = () => {
+      if (!touring) return;
+      visit(seq[i], true);
+      i = (i + 1) % seq.length;
+      tourTimer = setTimeout(step, 7000);
+    };
+    step();
+  };
+
+  const loadRegion = (id, opts = {}) => {
+    const restartTour = !opts.keepTourState;
+    if (restartTour) userStopped = false;
+    applyRegion(id);
+    renderChain(chainDefault(region), region);
+    if (restartTour) startTour(tourOrder(region.clearings));
   };
 
   const el = $('#clearmap');
   if (window.L && el && CL && CL.regions) {
-    cmap = window.L.map(el, { zoomControl: false, scrollWheelZoom: true, attributionControl: true, zoomSnap: 0.25 });
-    window.L.control.zoom({ position: 'topright' }).addTo(cmap);
+    cmap = window.L.map(el, {
+      zoomControl: false,
+      scrollWheelZoom: false,
+      touchZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false,
+      dragging: true,
+      zoomSnap: 0.25,
+      minZoom: 15,
+      maxZoom: 16
+    });
     window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 18, attribution: 'Tiles © Esri · clearings from Sentinel-2'
     }).addTo(cmap);
@@ -680,11 +743,23 @@
     new ResizeObserver(() => { cmap.invalidateSize(); setSwipe(parseFloat(getComputedStyle(swipe).getPropertyValue('--x')) || 50); }).observe(el);
 
     // Frame the map when it first has a real size / enters view (Leaflet tiles stay blank if inited at 0×0).
+    window._clearMap = cmap;
+    window._showProtectShot = () => {
+      userStopped = true;
+      stopTour();
+      const seq = mixedOrder();
+      if (!seq.length) return;
+      visit(seq[0], 'cut');
+      setSwipe(50);
+    };
     let booted = false;
     const boot = () => {
-      if (booted) { frameRegion(false); return; }
+      if (booted) { cmap.invalidateSize(); return; }
       booted = true;
-      loadRegion(CL.regions[0].id);
+      cmap.invalidateSize();
+      userStopped = false;
+      applyRegion(CL.regions[0].id);
+      startTour();
     };
     const root = $('#protect');
     const ioStart = new IntersectionObserver(es => {
