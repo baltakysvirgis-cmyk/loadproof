@@ -32,6 +32,9 @@ def load_plots():
     for p in plots:
         if "satellite_cache" in p:  # real plot: result written by satellite.py
             p["satellite"] = json.loads((ROOT / p["satellite_cache"]).read_text(encoding="utf-8"))
+        s1 = CACHE / f"{p['id']}_s1.json"
+        if s1.exists():  # Sentinel-1 radar: supporting evidence only, verdict rules use optical dates
+            p["radar"] = json.loads(s1.read_text(encoding="utf-8"))
     return plots
 
 

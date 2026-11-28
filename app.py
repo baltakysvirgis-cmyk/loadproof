@@ -80,6 +80,14 @@ def satellite_lines(plot):
                        f"{sat['date_range'][0]} to {sat['date_range'][1]}. Plot polygon {sat['polygon_area_ha']} ha.")
     else:
         st.markdown("**No cutting detected** on this plot.")
+    radar = plot.get("radar")
+    if radar and radar.get("confirmed"):
+        st.markdown(f"**Radar check** (Sentinel-1, sees through clouds): canopy loss between "
+                    f"**{radar['last_radar_before']}** and **{radar['first_radar_after']}** "
+                    f"(VH −{radar['vh_drop_db']} dB vs surrounding forest)")
+        chart = ROOT / "cache" / f"{plot['id']}_s1.png"
+        if chart.exists():
+            st.image(str(chart), use_container_width=True)
 
 
 def before_after(plot):

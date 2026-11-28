@@ -1,0 +1,13 @@
+{
+  "source": "Copernicus Sentinel-1 RTC (Microsoft Planetary Computer), VH plot vs forest ring",
+  "n_scenes": 160,
+  "optical_window": [
+    "2025-11-04",
+    "2026-03-11"
+  ],
+  "confirmed": true,
+  "vh_drop_db": 2.33,
+  "vv_drop_db": 1.28,
+  "last_radar_before": "2025-12-18",
+  "first_radar_after": "2025-12-21"
+}

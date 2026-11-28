@@ -39,6 +39,8 @@ python -m venv .venv
 | `ledger.py` | verdict engine (`python ledger.py` prints all verdicts) |
 | `app.py` | Streamlit dashboard and phone page |
 | `satellite.py` | Sentinel-2 cut detection for a real polygon → `cache/<id>_cut.json`, `_ndvi.csv`, `_before_after.png` |
+| `sentinel1.py` | Sentinel-1 radar check through clouds → `cache/<id>_s1.json`, `_s1.png` |
+| `scout.py` | finds candidate clear-cuts in a forest box |
 | `make_waybills_pdf.py` | printable waybills with QR codes → `out/waybills.pdf` |
 
 ## Real plot LT1 (Kazlų Rūda forest)
@@ -50,6 +52,10 @@ intact 2025-11-04 and seen cut 2026-03-11** (75 cloud-free scenes, Apr 2025 – 
 
 Its 64 waybills (W-1001 to W-1064) are **synthetic**. They describe a fictional laundering scenario: about 2,100 m³
 is claimed against a capacity of 566–990 m³, and two loads are dated before the cut. The result is RED.
+
+Sentinel-1 radar (Copernicus, free via Microsoft Planetary Computer, no key) fills the cloudy winter gap.
+VH backscatter on the plot, compared with the surrounding forest, drops by about 2.3 dB between **2025-12-18 and
+2025-12-21**. This is shown as supporting evidence. The RED rules still use the more cautious optical dates.
 
 ## Data honesty
 
