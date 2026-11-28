@@ -96,13 +96,77 @@ def satellite_lines(plot):
                     f"(VH −{radar['vh_drop_db']} dB vs surrounding forest)")
         chart = ROOT / "cache" / f"{plot['id']}_s1.png"
         if chart.exists():
-            st.image(str(chart), use_container_width=True)
+            st.image(str(chart), width="stretch")
 
 
 def before_after(plot):
     img = ROOT / "cache" / f"{plot['id']}_before_after.png"
     if img.exists():
-        st.image(str(img), caption="Sentinel-2 before / after (Copernicus)", use_container_width=True)
+        st.image(str(img), caption="Sentinel-2 before / after (Copernicus)", width="stretch")
+
+
+def wallet_card(plot, wb, waybill_id=None):
+    """Bank-style summary of the plot's wood wallet; highlights one waybill when given."""
+    import wallet
+    entries = wallet.build_wallet(plot, wb)
+    dep = entries[0]["m3"]
+    withdrawn = sum(e["m3"] for e in entries[1:])
+    bal = entries[-1]["balance"]
+    bal_col = COLORS["RED"] if bal < 0 else COLORS["GREEN"]
+    intact = wallet.verify(entries) is None
+    st.markdown(
+        f"""<div style='border:2px solid #ddd;border-radius:14px;padding:14px;margin:10px 0'>
+<div style='font-size:15px;font-weight:700'>💳 Wood wallet: plot {plot['id']}</div>
+<div style='display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap'>
+ <div><div style='font-size:12px;color:#777'>Deposited by satellite</div><div style='font-size:22px;font-weight:700'>{dep:,.0f} m³</div></div>
+ <div><div style='font-size:12px;color:#777'>Withdrawn by waybills</div><div style='font-size:22px;font-weight:700'>{withdrawn:,.0f} m³</div></div>
+ <div><div style='font-size:12px;color:#777'>Balance</div><div style='font-size:22px;font-weight:800;color:{bal_col}'>{bal:,.0f} m³</div></div>
+</div>
+<div style='font-size:12px;color:#777;margin-top:6px'>{'🔗 Ledger chain intact' if intact else '⛔ Ledger chain BROKEN'} ·
+head {entries[-1]['hash'][:12]}… · deposit = {entries[0]['basis']}</div></div>""",
+        unsafe_allow_html=True)
+    if waybill_id:
+        idx = next((i for i, e in enumerate(entries) if e.get("waybill") == waybill_id), None)
+        if idx:
+            e = entries[idx]
+            col = COLORS.get(e["status"], COLORS["GREEN"]) if e["status"] != "OK" else COLORS["GREEN"]
+            st.markdown(
+                f"<div style='font-size:17px;border-left:6px solid {col};padding:6px 10px'>"
+                f"This load is withdrawal #{idx}: −{e['m3']} m³ → balance after <b>{e['balance']:,.0f} m³</b>"
+                f"{'<br><b>' + e['note'] + '</b>' if e['note'] else ''}"
+                f"<div style='font-size:11px;color:#777'>entry hash {e['hash'][:16]}…</div></div>",
+                unsafe_allow_html=True)
+    return entries
+
+
+def wallet_statement(plot, wb):
+    import wallet
+    st.subheader("💳 Wood wallet statement")
+    st.caption("The satellite deposits the most wood this plot can ever yield. Every waybill withdraws from it. "
+               "Entries are hash-chained: editing any old line breaks every line after it.")
+    entries = wallet_card(plot, wb)
+    bal = pd.DataFrame({"entry": range(len(entries)), "balance m³": [e["balance"] for e in entries],
+                        "zero": 0.0}).set_index("entry")
+    st.line_chart(bal, color=["#1d4e89", "#d62828"], height=220)
+
+    forged = st.toggle("🧪 Simulate a forgery: quietly lower one old waybill by 10 m³", key=f"forge_{plot['id']}")
+    if forged and len(entries) > 3:
+        entries = [dict(e) for e in entries]
+        k = min(5, len(entries) - 1)
+        entries[k]["m3"] = round(entries[k]["m3"] - 10, 1)
+        broken = wallet.verify(entries)
+        st.error(f"Chain check failed at entry #{broken} ({entries[broken].get('waybill', 'deposit')}): its hash no "
+                 f"longer matches its content, so every later entry is invalid too. A changed document is detected.")
+    elif len(entries) > 1:
+        st.success("Chain check passed: every entry matches its hash and the previous one.")
+
+    table = pd.DataFrame([{"#": i, "date": e["date"], "entry": e.get("waybill", "DEPOSIT (satellite)"),
+                           "m³": e["m3"] if i == 0 else -e["m3"], "balance": e["balance"],
+                           "status": e["status"] if e["status"] != "OK" else "", "why": e["note"],
+                           "hash": e["hash"][:10] + "…"} for i, e in enumerate(entries)])
+    st.dataframe(table.style.format({"m³": "{:+,.1f}", "balance": "{:,.1f}"}).map(
+        lambda v: f"background-color:{COLORS[v]};color:white" if v in COLORS else "", subset=["status"]),
+        hide_index=True, width="stretch", height=280)
 
 
 # ---------------------------------------------------------------- phone page
@@ -127,6 +191,7 @@ def phone_page(waybill_id):
     if flags:
         st.markdown(f"<div style='font-size:18px;margin-top:10px'><b>This load:</b> {', '.join(flags)}</div>",
                     unsafe_allow_html=True)
+    wallet_card(plot, wb, waybill_id)
     capacity_bar(r)
     satellite_lines(plot)
     before_after(plot)
@@ -198,7 +263,7 @@ def country_tab():
                     "Plywood made m³", "Plywood exported m³", "Plywood imported m³"]
     st.dataframe(show.style.format({c: "{:,.0f}" for c in show.columns[2:]}).map(
         lambda v: f"background-color:{COLORS[v]};color:white" if v in COLORS else "", subset=["Verdict"]),
-        hide_index=True, use_container_width=True)
+        hide_index=True, width="stretch")
     st.caption(f"Yield ranges: plywood {trade.PRODUCTS['plywood'][2][0]}–{trade.PRODUCTS['plywood'][2][1]}, "
                f"sawnwood {trade.PRODUCTS['sawnwood'][2][0]}–{trade.PRODUCTS['sawnwood'][2][1]} m³ per m³ of logs. "
                "Country statistics can contain estimates (FAOSTAT flags); treat a RED here as a lead to "
@@ -206,7 +271,6 @@ def country_tab():
 
 
 def flows_tab():
-    import streamlit.components.v1 as components
     if not (ROOT / "static" / "flows_data.json").exists():
         st.info("No flow data cached yet. Run once while online: `python flows.py --refresh`")
         return
@@ -214,7 +278,7 @@ def flows_tab():
                 "Eurostat Comext trade statistics. Paths are modelled road or sea routes between one hub per country. "
                 "[Open full screen](/app/static/flows.html)")
     v = int(max((ROOT / "static" / f).stat().st_mtime for f in ("flows.html", "flows_data.json")))
-    components.iframe(f"/app/static/flows.html?v={v}", height=760)
+    st.iframe(f"/app/static/flows.html?v={v}", height=760)
 
 
 def dashboard():
@@ -230,7 +294,7 @@ def dashboard():
     top_l.caption("Banks audit money. We audit wood. Satellite ledger (Copernicus Sentinel-2 + Sentinel-1) "
                   "vs paperwork ledger (waybills).")
     top_r.write("")
-    if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", use_container_width=True):
+    if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", width="stretch"):
         st.session_state.plot = demo["name"]
 
     tab_plots, tab_country, tab_flows = st.tabs(
@@ -255,7 +319,7 @@ def plots_tab(plots, wb, results, names):
     } for p in plots])
     st.dataframe(table.style.map(lambda v: f"background-color:{COLORS[v]};color:white"
                                  if v in COLORS else "", subset=["Verdict"]),
-                 hide_index=True, use_container_width=True)
+                 hide_index=True, width="stretch")
 
     plot = names[st.selectbox("Plot", list(names), key="plot")]
     r = results[plot["id"]]
@@ -277,6 +341,7 @@ def plots_tab(plots, wb, results, names):
             st.image(qr_image(url), width=180)
             st.caption(f"Scan to check waybill {wid} on your phone · {url}")
     before_after(plot)
+    wallet_statement(plot, wb)
 
     st.subheader("Paperwork ledger")
     if not is_synthetic(plot):
@@ -284,7 +349,7 @@ def plots_tab(plots, wb, results, names):
                    "laundering scenario made for this demo, not real documents or companies.")
     pw = wb[wb["plot_id"] == plot["id"]].sort_values("date").copy()
     pw["flags"] = pw["waybill_id"].map(lambda w: ", ".join(r["waybill_flags"].get(w, [])))
-    st.dataframe(pw, hide_index=True, use_container_width=True)
+    st.dataframe(pw, hide_index=True, width="stretch")
 
 
 if waybill:

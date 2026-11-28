@@ -89,7 +89,7 @@ def main():
     wb = ledger.load_waybills()
     if a.demo:
         # LT1 real plot (backdated + over capacity), then one per synthetic scenario
-        a.ids = ["W-1001", "W-1030", "W-1064", "W-0001", "W-0022", "W-0026", "W-0046", "W-0062"]
+        a.ids = ["W-1001", "W-1030", "W-1065", "W-1064", "W-0001", "W-0022", "W-0046", "W-0062"]
         if a.out == str(OUT / "waybills.pdf"):
             a.out = str(OUT / "waybills_demo.pdf")
     if a.ids:

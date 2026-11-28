@@ -75,6 +75,11 @@ def judge_plot(plot, waybills):
             reasons.append(
                 f"{len(early)} load(s) dated before {intact} - the forest was still standing then.")
 
+    dup = wb[wb.duplicated(["truck", "date", "volume_m3"], keep="first")]
+    if len(dup):
+        verdict = RED
+        reasons.append(f"{len(dup)} waybill(s) reuse the paperwork of an earlier load (same truck, date and volume).")
+
     implied = claimed / cut_ha if cut_ha else None
     if verdict == GREEN and implied and implied > YIELD_WARN:
         verdict = YELLOW
@@ -96,6 +101,8 @@ def judge_plot(plot, waybills):
             f.append("no cutting visible on this plot")
         elif total > cap_max:
             f.append("over plot capacity (running total)")
+        if row["waybill_id"] in set(dup["waybill_id"]):
+            f.append("duplicate of an earlier load")
         flags[row["waybill_id"]] = f
 
     return {

@@ -76,12 +76,33 @@ intact 2025-11-04 and seen cut 2026-03-11** (75 cloud-free scenes, Apr 2025 – 
 `cache/LT1_*`, so the demo runs offline. Re-run detection without downloading anything:
 `python satellite.py --id LT1 --geojson plots/LT1.geojson --from-cache`.
 
-Its 64 waybills (W-1001 to W-1064) are **synthetic**. They describe a fictional laundering scenario: about 2,100 m³
-is claimed against a capacity of 566–990 m³, and two loads are dated before the cut. The result is RED.
+Its 65 waybills (W-1001 to W-1065) are **synthetic**. They describe a fictional laundering scenario: about 2,100 m³
+is claimed against a capacity of 566–990 m³, two loads are dated before the cut, and W-1065 reuses the paperwork of
+W-1030 (a double spend). The result is RED.
 
 Sentinel-1 radar (Copernicus, free via Microsoft Planetary Computer, no key) fills the cloudy winter gap.
 VH backscatter on the plot, compared with the surrounding forest, drops by about 2.3 dB between **2025-12-18 and
 2025-12-21**. This is shown as supporting evidence. The RED rules still use the more cautious optical dates.
+
+## Wood wallet (the innovation)
+
+"Banks audit money. We audit wood." Here that is literal: every plot is a **bank account funded by the satellite**.
+
+- **Deposit:** the satellite-measured cut × 350 m³/ha, the most wood the plot can ever yield (the generous end of the range).
+  It is dated when the cut window opens, and its hash covers the satellite evidence file.
+- **Withdrawals:** each waybill takes its volume out of the balance.
+- **Bank-style rules:** overdraft (more wood than the forest held), withdrawal before deposit (backdated), double spend
+  (the same load's paperwork presented twice), and low balance (YELLOW).
+- **Tamper evidence:** entries are SHA-256 hash-chained, so editing one old waybill breaks every later entry. The dashboard
+  has a "Simulate a forgery" toggle to show this live.
+- On the phone, a scanned waybill shows the plot's balance and the balance after this load.
+
+Why it's new: deforestation tools check whether a plot was cleared. The wallet checks whether the paperwork can add up,
+across every document that ever claimed the plot, in real time.
+
+```powershell
+.\.venv\Scripts\python.exe wallet.py   # print every plot's balance and chain status
+```
 
 ## Country origin check (free trade databases)
 

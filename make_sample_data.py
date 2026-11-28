@@ -126,6 +126,10 @@ def make_real_plot_demo():
                 "buyer": rng.choice(["Export Terminal Gamma (synthetic)", "Sawmill Alfa (synthetic)"]),
                 "synthetic": True,
             })
+        # Double spend: the paperwork of load #30 is presented a second time under a new number.
+        dup = dict(next(w for w in waybills if w["waybill_id"] == "W-1030" and w["plot_id"] == pid))
+        dup["waybill_id"] = f"W-{1000 + n_loads + 1:04d}"
+        waybills.append(dup)
     if real:
         (DATA / "real_plots.json").write_text(json.dumps(real, indent=2, ensure_ascii=False), encoding="utf-8")
         with open(DATA / "real_waybills.csv", "w", newline="", encoding="utf-8") as f:
