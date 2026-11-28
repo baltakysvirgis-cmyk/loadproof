@@ -168,10 +168,10 @@ def wallet_statement(plot, wb):
     try:
         import eudr_export
         name, blob = eudr_export.bundle_for(plot, wb)
-        st.download_button("⬇️ EUDR due-diligence bundle (GeoJSON + SHA-256 chain)", blob, file_name=name,
+        st.download_button("⬇️ Demo bundle in EUDR shape (GeoJSON + SHA-256 chain)", blob, file_name=name,
                            mime="application/zip", key=f"eudr_{plot['id']}")
-        st.caption("EUDR-shaped export (Reg. (EU) 2023/1115 Art. 9: geolocation polygon, production dates, "
-                   "volumes) + the hash chain and anchor check. Format is our draft, not the official TRACES schema.")
+        st.caption("DEMO bundle shaped after EUDR (Reg. (EU) 2023/1115 Art. 9: geolocation polygon, production dates, "
+                   "volumes) + the hash chain and anchor check. NOT an official due-diligence statement or TRACES filing.")
     except Exception as e:  # never break the wallet demo
         st.caption(f"EUDR export unavailable: {type(e).__name__}: {e}")
 

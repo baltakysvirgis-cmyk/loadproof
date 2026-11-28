@@ -1,4 +1,4 @@
-"""EUDR-shaped due-diligence bundle per plot: one click, one zip.
+"""DEMO bundle in EUDR shape, per plot: one click, one zip. NOT an official due-diligence statement or TRACES filing.
 
 Contents
   <plot>_eudr.geojson   FeatureCollection: the production-place polygon (WGS84, as EUDR Art. 9(1)(d) asks for
@@ -7,7 +7,7 @@ Contents
   <plot>_chain.json     the wood-wallet statement: every entry with prev hash and SHA-256, plus the anchor check.
   manifest.json         SHA-256 of each file above, so the bundle itself is tamper evident.
 
-This is OUR draft shape for a due-diligence statement, not the official TRACES/EUDR information-system schema.
+This is a DEMO in EUDR shape: NOT an official due-diligence statement, NOT a TRACES filing, not the official schema.
 """
 import datetime as dt
 import hashlib
@@ -43,7 +43,8 @@ def build_geojson(plot, waybills, entries):
         "loadproof_verdict": verdict, "loads": loads,
         "data_labels": "satellite REAL" if not plot.get("synthetic", True) in (True, "True", "true") else "SYNTHETIC",
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "disclaimer": "Leads for due diligence, not proof of illegality. Draft format, not the official schema.",
+        "document_type": "LoadProof DEMO bundle in EUDR shape",
+        "disclaimer": "DEMO only: NOT an official EUDR due-diligence statement or TRACES filing. Leads, not proof of illegality.",
     }
     return {"type": "FeatureCollection",
             "features": [{"type": "Feature", "geometry": plot["geometry"], "properties": props}]}
