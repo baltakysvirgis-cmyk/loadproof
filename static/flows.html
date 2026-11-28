@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timber Flows Europe</title>
+<style>
+  :root {
+    --bg: #0b1016; --card: rgba(16, 24, 32, 0.82); --line: rgba(255,255,255,0.10);
+    --text: #e8eef2; --muted: #8fa1ad; --accent: #7ee2b8; --warm: #ffb454;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #map { position: absolute; inset: 0; }
+  .card { position: absolute; background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    backdrop-filter: blur(8px); padding: 14px 16px; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+  #panel { top: 14px; left: 14px; width: 330px; }
+  #stats { top: 14px; right: 14px; width: 300px; }
+  #legend { bottom: 14px; left: 14px; width: 330px; font-size: 12px; color: var(--muted); }
+  h1 { font-size: 18px; margin: 0 0 2px; letter-spacing: .2px; }
+  .sub { color: var(--muted); font-size: 12px; margin-bottom: 10px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 999px;
+    padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  .chip.on { background: var(--accent); color: #062018; border-color: var(--accent); font-weight: 600; }
+  .month { font-size: 30px; font-weight: 700; letter-spacing: .5px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  button.play { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--accent);
+    color: #062018; font-size: 16px; cursor: pointer; flex: none; }
+  input[type=range] { width: 100%; accent-color: var(--accent); }
+  .big { font-size: 22px; font-weight: 700; }
+  .kv { display: flex; justify-content: space-between; gap: 12px; margin: 2px 0; }
+  .kv span:first-child { color: var(--muted); }
+  ol { padding-left: 18px; margin: 6px 0 0; }
+  li { margin: 3px 0; font-size: 13px; }
+  li .v { color: var(--muted); }
+  .grad { height: 8px; border-radius: 4px; margin: 4px 0 2px;
+    background: linear-gradient(90deg, #4cc9f0, #7b8cff, #c77dff, #ff8fab, #ffb454); }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  svg text { fill: var(--muted); font-size: 10px; }
+  .note { font-size: 11px; color: var(--muted); margin-top: 8px; }
+  @media (max-width: 760px) {
+    #panel, #stats, #legend { position: static; width: auto; margin: 8px; }
+    body { overflow: auto; } #map { position: fixed; z-index: -1; }
+  }
+</style>
+</head>
+<body>
+<div id="map"></div>
+
+<div id="panel" class="card">
+  <h1>🌲 Timber flows in Europe</h1>
+  <div class="sub">Monthly trade between countries: real official statistics, animated</div>
+  <div class="chips" id="chips"></div>
+  <div class="row">
+    <button class="play" id="play" title="Play / pause">❚❚</button>
+    <div style="flex:1">
+      <div class="month" id="month">–</div>
+      <input type="range" id="slider" min="0" max="0" value="0">
+    </div>
+  </div>
+  <div class="note">Each moving dot ≈ <b id="dotT">–</b> t of wood. Drag the map, scroll to zoom, hover a route.</div>
+</div>
+
+<div id="stats" class="card">
+  <div class="kv"><span>Moved this month</span><span class="big" id="tot">–</span></div>
+  <div class="kv"><span>Average price</span><span class="big" id="price">–</span></div>
+  <div style="margin-top:10px;color:var(--muted);font-size:12px">Season: tonnes per month (bars) and €/t (line)</div>
+  <svg id="spark" width="268" height="86"></svg>
+  <div style="margin-top:6px;color:var(--muted);font-size:12px">Busiest routes this month</div>
+  <ol id="top"></ol>
+</div>
+
+<div id="legend" class="card">
+  <div>Route colour = price, €/t (cheap → expensive)</div>
+  <div class="grad"></div>
+  <div class="kv"><span id="pmin">–</span><span id="pmax">–</span></div>
+  <div style="margin-top:6px"><span class="sw" style="background:#2a9d8f"></span>net exporter (wood source)
+    &nbsp; <span class="sw" style="background:#e9a23b"></span>net importer (wood sink)</div>
+  <div style="margin-top:4px">◯ circle size = annual harvest (roundwood removals)</div>
+  <div class="note" id="sources"></div>
+</div>
+
+<script src="vendor/deck.gl.min.js"></script>
+<script>
+const FLAGS = c => "";
+const fmtT = t => t >= 1e6 ? (t / 1e6).toFixed(2) + ' Mt' : t >= 1e3 ? Math.round(t / 1e3).toLocaleString() + ' kt' : Math.round(t) + ' t';
+const PRICE_STOPS = [[76,201,240],[123,140,255],[199,125,255],[255,143,171],[255,180,84]];
+const LOOP = 10;           // seconds per animation loop
+const MONTH_SECONDS = 2.6; // autoplay speed
+
+let DATA, WORLD, product = '4403', mi = 0, playing = true, trips = [], pRange = [0, 1], hover = null;
+let lastMonthSwitch = performance.now();
+
+function priceColor(p, a = 255) {
+  if (p == null) return [140, 150, 160, a];
+  let x = (p - pRange[0]) / (pRange[1] - pRange[0] || 1);
+  x = Math.max(0, Math.min(1, x)) * (PRICE_STOPS.length - 1);
+  const i = Math.min(Math.floor(x), PRICE_STOPS.length - 2), f = x - i;
+  const c = PRICE_STOPS[i].map((v, k) => v + (PRICE_STOPS[i + 1][k] - v) * f);
+  return [...c, a];
+}
+
+function quantile(arr, q) {
+  const s = arr.filter(v => v != null).sort((a, b) => a - b);
+  return s.length ? s[Math.floor(q * (s.length - 1))] : 0;
+}
+
+function pathLengths(path) {
+  const d = [0];
+  for (let i = 1; i < path.length; i++) {
+    const [x0, y0] = path[i - 1], [x1, y1] = path[i];
+    const kx = Math.cos((y0 + y1) / 2 * Math.PI / 180);
+    d.push(d[i - 1] + Math.hypot((x1 - x0) * kx, y1 - y0));
+  }
+  return d;
+}
+
+function buildTrips() {
+  const P = DATA.products[product];
+  const maxT = Math.max(1, ...P.routes.map(r => r.t[mi] || 0));
+  const perDot = Math.max(1, maxT / 34);
+  document.getElementById('dotT').textContent = fmtT(perDot);
+  trips = [];
+  for (const r of P.routes) {
+    const t = r.t[mi] || 0;
+    const n = Math.min(40, Math.round(t / perDot));
+    if (!n) continue;
+    if (!r._len) r._len = pathLengths(r.path);
+    const total = r._len[r._len.length - 1];
+    const dur = Math.max(2.2, Math.min(7, r.km / 260));
+    const color = priceColor(r.eur_t[mi]);
+    for (let i = 0; i < n; i++) {
+      const off = (i / n) * LOOP + Math.random() * 0.4;
+      for (const shift of [0, -LOOP]) {
+        trips.push({ path: r.path, ts: r._len.map(d => off + shift + dur * d / total), color, r });
+      }
+    }
+  }
+}
+
+function countryFill(f) {
+  const c = DATA.countries[f.properties.iso];
+  if (!c) return [24, 32, 40, 255];
+  const net = c.exports_t - c.imports_t;
+  const k = Math.min(1, Math.abs(net) / 6e6) * 0.75 + 0.15;
+  const base = net >= 0 ? [42, 157, 143] : [233, 162, 59];
+  const dark = [24, 32, 40];
+  return base.map((v, i) => Math.round(dark[i] + (v - dark[i]) * k * 0.55)).concat(255);
+}
+
+function layers(time) {
+  const P = DATA.products[product];
+  const maxT = Math.max(1, ...P.routes.map(r => r.t[mi] || 0));
+  const hubs = Object.entries(DATA.countries).filter(([k, c]) => c.removals_1000m3)
+    .map(([k, c]) => ({ k, c, h: DATA.hubs[k] }));
+  return [
+    new deck.GeoJsonLayer({ id: 'countries', data: WORLD, filled: true, stroked: true,
+      getFillColor: countryFill, getLineColor: [70, 86, 98, 255], lineWidthMinPixels: 0.6,
+      updateTriggers: { getFillColor: product } }),
+    new deck.ScatterplotLayer({ id: 'harvest', data: hubs, getPosition: d => [d.h.lon, d.h.lat],
+      getRadius: d => Math.sqrt(d.c.removals_1000m3) * 650, radiusMinPixels: 2,
+      getFillColor: [126, 226, 184, 28], stroked: true, getLineColor: [126, 226, 184, 110], lineWidthMinPixels: 1,
+      pickable: true }),
+    new deck.PathLayer({ id: 'routes', data: P.routes.filter(r => (r.t[mi] || 0) > 0), getPath: r => r.path,
+      getColor: r => priceColor(r.eur_t[mi], hover === r ? 230 : 70),
+      getWidth: r => 1 + 9 * Math.sqrt((r.t[mi] || 0) / maxT), widthUnits: 'pixels', capRounded: true, jointRounded: true,
+      pickable: true, onHover: info => { hover = info.object || null; },
+      updateTriggers: { getColor: [mi, product, hover], getWidth: [mi, product] } }),
+    new deck.TripsLayer({ id: 'trips', data: trips, getPath: d => d.path, getTimestamps: d => d.ts,
+      getColor: d => d.color, widthMinPixels: 3.2, capRounded: true, jointRounded: true,
+      trailLength: 0.9, currentTime: time, fadeTrail: true }),
+    new deck.TextLayer({ id: 'labels', data: hubs.filter(d => d.c.removals_1000m3 > 8000),
+      getPosition: d => [d.h.lon, d.h.lat], getText: d => d.k, getSize: 11, getColor: [220, 230, 236, 170],
+      getPixelOffset: [0, -14], fontWeight: 600 }),
+  ];
+}
+
+function tooltip({ object, layer }) {
+  if (!object) return null;
+  if (layer.id === 'harvest') {
+    const c = object.c;
+    return { html: `<b>${object.k}</b> · ${object.h.name}<br>Harvest ${Math.round(c.removals_1000m3).toLocaleString()} thousand m³ (${c.removals_year})<br>Exports ${fmtT(c.exports_t)} · Imports ${fmtT(c.imports_t)} (all products, since ${DATA.months[0]})`,
+      style: tipStyle };
+  }
+  const r = object.r || object;
+  if (!r.from) return null;
+  const p = r.eur_t[mi];
+  return { html: `<b>${r.from} → ${r.to}</b><br>${DATA.products[product].name} · ${DATA.months[mi]}<br><b>${fmtT(r.t[mi] || 0)}</b>${p ? ` · <b>${Math.round(p)} €/t</b>` : ''}<br>≈${r.km.toLocaleString()} km · ${r.mode}${r.geom === 'sea' ? ' (sea arc)' : ' (modelled road path)'}`,
+    style: tipStyle };
+}
+const tipStyle = { background: 'rgba(12,18,24,.95)', color: '#e8eef2', border: '1px solid rgba(255,255,255,.12)',
+  borderRadius: '10px', fontSize: '12px', padding: '8px 10px' };
+
+function updatePanel() {
+  const P = DATA.products[product];
+  document.getElementById('month').textContent = DATA.months[mi];
+  document.getElementById('slider').value = mi;
+  document.getElementById('tot').textContent = fmtT(P.monthly_t[mi] || 0);
+  const pr = P.monthly_eur_t[mi];
+  document.getElementById('price').textContent = pr ? Math.round(pr) + ' €/t' : '–';
+  const top = P.routes.map(r => ({ r, t: r.t[mi] || 0 })).sort((a, b) => b.t - a.t).slice(0, 6);
+  document.getElementById('top').innerHTML = top.map(({ r, t }) =>
+    `<li>${r.from} → ${r.to} <span class="v">${fmtT(t)}${r.eur_t[mi] ? ' · ' + Math.round(r.eur_t[mi]) + ' €/t' : ''}</span></li>`).join('');
+  drawSpark();
+}
+
+function drawSpark() {
+  const P = DATA.products[product], svg = document.getElementById('spark');
+  const W = 268, H = 86, n = DATA.months.length, bw = W / n;
+  const maxT = Math.max(...P.monthly_t), prices = P.monthly_eur_t.filter(v => v);
+  const pmin = Math.min(...prices), pmax = Math.max(...prices);
+  let s = '';
+  P.monthly_t.forEach((t, i) => {
+    const h = (H - 16) * t / maxT;
+    s += `<rect x="${i * bw + 1}" y="${H - 12 - h}" width="${bw - 2}" height="${h}" rx="1.5" fill="${i === mi ? '#7ee2b8' : 'rgba(126,226,184,.28)'}" style="cursor:pointer" data-i="${i}"/>`;
+  });
+  const pts = P.monthly_eur_t.map((p, i) => p ? `${i * bw + bw / 2},${H - 14 - (H - 22) * (p - pmin) / ((pmax - pmin) || 1)}` : null).filter(Boolean);
+  s += `<polyline points="${pts.join(' ')}" fill="none" stroke="#ffb454" stroke-width="1.6"/>`;
+  s += `<text x="0" y="${H - 1}">${DATA.months[0]}</text><text x="${W}" y="${H - 1}" text-anchor="end">${DATA.months[n - 1]}</text>`;
+  s += `<text x="${W}" y="9" text-anchor="end" style="fill:#ffb454">${Math.round(pmin)}–${Math.round(pmax)} €/t</text>`;
+  svg.innerHTML = s;
+  svg.querySelectorAll('rect').forEach(r => r.onclick = () => setMonth(+r.dataset.i));
+}
+
+function setProduct(hs) {
+  product = hs;
+  const P = DATA.products[hs];
+  const all = P.routes.flatMap(r => r.eur_t);
+  pRange = [quantile(all, 0.05), quantile(all, 0.95)];
+  document.getElementById('pmin').textContent = Math.round(pRange[0]) + ' €/t';
+  document.getElementById('pmax').textContent = Math.round(pRange[1]) + ' €/t';
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.hs === hs));
+  buildTrips(); updatePanel();
+}
+
+function setMonth(i) { mi = (i + DATA.months.length) % DATA.months.length; lastMonthSwitch = performance.now(); buildTrips(); updatePanel(); }
+
+Promise.all([fetch('flows_data.json').then(r => r.json()), fetch('europe.geojson').then(r => r.json())]).then(([d, w]) => {
+  DATA = d; WORLD = w;
+  mi = DATA.months.length - 1;
+  const slider = document.getElementById('slider');
+  slider.max = DATA.months.length - 1;
+  slider.oninput = e => { setMonth(+e.target.value); };
+  document.getElementById('chips').innerHTML = Object.entries(DATA.products)
+    .map(([hs, p]) => `<button class="chip" data-hs="${hs}">${p.name}</button>`).join('');
+  document.querySelectorAll('.chip').forEach(c => c.onclick = () => setProduct(c.dataset.hs));
+  document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? '❚❚' : '▶'; lastMonthSwitch = performance.now(); };
+  document.getElementById('sources').innerHTML = 'Sources: ' + Object.values(DATA.sources).join(' · ') +
+    '. Volumes and prices are official statistics. Paths are modelled between one hub per country.';
+  setProduct(product);
+  mi = 0; setMonth(0);
+
+  const deckgl = new deck.DeckGL({
+    container: 'map', controller: true, getTooltip: tooltip,
+    initialViewState: { longitude: 16, latitude: 53.5, zoom: window.innerWidth < 760 ? 2.6 : 3.55, pitch: 25, bearing: 0 },
+    parameters: { clearColor: [11 / 255, 16 / 255, 22 / 255, 1] },
+    layers: layers(0),
+  });
+  const t0 = performance.now();
+  (function frame(now) {
+    if (playing && now - lastMonthSwitch > MONTH_SECONDS * 1000) setMonth(mi + 1);
+    deckgl.setProps({ layers: layers(((now - t0) / 1000) % LOOP) });
+    requestAnimationFrame(frame);
+  })(t0);
+});
+</script>
+</body>
+</html>

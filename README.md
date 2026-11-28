@@ -104,6 +104,29 @@ while its plywood exports to the EU went from about 0 to 101,555 t after the 202
 Not connected: the Lithuanian forest cadastre (State Forest Service) refused automated access, and the official EU
 sanctions list needs a registered account.
 
+## Timber flows in Europe (animated map)
+
+The **🚛 Timber flows** tab, or `static/flows.html` full screen, animates how wood moves between countries month by month.
+Each moving dot is a fixed number of tonnes. Route colour shows the average price (€/t). Countries are tinted as net wood
+sources or sinks, and circles show the annual harvest. A seasonal chart and the busiest routes update with the timeline.
+
+| Data | Source (free, no key) |
+|---|---|
+| Monthly tonnes and € per country pair (logs 4403, sawn 4407, fuel/chips/pellets 4401, plywood 4412) | Eurostat Comext DS-045409 |
+| Price €/t | Comext value ÷ quantity (customs unit value) |
+| Sea / rail / road split (extra-EU imports) | Eurostat Comext DS-059334 |
+| Harvest per country | Eurostat `for_remov` |
+| Road paths between national timber hubs | OSRM demo router (OpenStreetMap), cached |
+| Offline basemap | Natural Earth 1:50m, simplified |
+
+```powershell
+.\.venv\Scripts\python.exe flows.py --refresh   # online, about 10 minutes
+.\.venv\Scripts\python.exe flows.py             # rebuild from cache
+```
+
+Limits: trade statistics are per country, not per truck, so the paths are **modelled** (one hub per country).
+Volumes, prices and months are official. Intra-EU trade has no transport mode, so it is shown as road.
+
 ## Data honesty
 
 - Plots A–D and all waybills are **synthetic** and are labelled that way on screen and in print.

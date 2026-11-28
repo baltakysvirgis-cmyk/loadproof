@@ -2,6 +2,7 @@
 headless = true
 address = "0.0.0.0"   # reachable from phones on the same Wi-Fi
 port = 8501
+enableStaticServing = true  # serves ./static at /app/static (animated flow map, offline)
 
 [browser]
 gatherUsageStats = false   # no outbound calls during the pitch

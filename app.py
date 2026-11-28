@@ -205,6 +205,18 @@ def country_tab():
                "investigate, not as proof.")
 
 
+def flows_tab():
+    import streamlit.components.v1 as components
+    if not (ROOT / "static" / "flows_data.json").exists():
+        st.info("No flow data cached yet. Run once while online: `python flows.py --refresh`")
+        return
+    st.markdown("How wood moves between European countries, month by month. Volumes and €/t are official "
+                "Eurostat Comext trade statistics. Paths are modelled road or sea routes between one hub per country. "
+                "[Open full screen](/app/static/flows.html)")
+    v = int(max((ROOT / "static" / f).stat().st_mtime for f in ("flows.html", "flows_data.json")))
+    components.iframe(f"/app/static/flows.html?v={v}", height=760)
+
+
 def dashboard():
     plots, wb, results = get_data()
     names = {p["name"]: p for p in plots}
@@ -221,9 +233,12 @@ def dashboard():
     if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", use_container_width=True):
         st.session_state.plot = demo["name"]
 
-    tab_plots, tab_country = st.tabs(["🛰️ Plots (satellite)", "🌍 Country origin (trade data)"])
+    tab_plots, tab_country, tab_flows = st.tabs(
+        ["🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)"])
     with tab_country:
         country_tab()
+    with tab_flows:
+        flows_tab()
     with tab_plots:
         plots_tab(plots, wb, results, names)
 
