@@ -1,0 +1,72 @@
+waybill_id,plot_id,date,volume_m3,species,truck,buyer,synthetic
+W-0001,A,2026-03-06,31.1,pine,SYN-859,Pellet Plant Beta (synthetic),True
+W-0002,A,2026-03-07,28.0,pine,SYN-854,Sawmill Alfa (synthetic),True
+W-0003,A,2026-03-08,31.4,birch,SYN-189,Export Terminal Gamma (synthetic),True
+W-0004,A,2026-03-09,29.4,pine,SYN-195,Sawmill Alfa (synthetic),True
+W-0005,A,2026-03-10,27.9,birch,SYN-127,Export Terminal Gamma (synthetic),True
+W-0006,A,2026-03-11,27.6,birch,SYN-818,Export Terminal Gamma (synthetic),True
+W-0007,A,2026-03-12,29.4,spruce,SYN-703,Pellet Plant Beta (synthetic),True
+W-0008,A,2026-03-13,32.5,pine,SYN-877,Sawmill Alfa (synthetic),True
+W-0009,A,2026-03-14,31.6,spruce,SYN-384,Sawmill Alfa (synthetic),True
+W-0010,A,2026-03-15,27.7,spruce,SYN-204,Sawmill Alfa (synthetic),True
+W-0011,A,2026-03-16,29.0,spruce,SYN-967,Pellet Plant Beta (synthetic),True
+W-0012,A,2026-03-17,30.8,pine,SYN-847,Pellet Plant Beta (synthetic),True
+W-0013,A,2026-03-18,30.3,spruce,SYN-180,Export Terminal Gamma (synthetic),True
+W-0014,A,2026-03-19,28.3,birch,SYN-733,Pellet Plant Beta (synthetic),True
+W-0015,A,2026-03-20,30.6,birch,SYN-171,Sawmill Alfa (synthetic),True
+W-0016,A,2026-03-21,31.3,spruce,SYN-181,Sawmill Alfa (synthetic),True
+W-0017,A,2026-03-22,32.9,spruce,SYN-384,Pellet Plant Beta (synthetic),True
+W-0018,A,2026-03-23,31.1,spruce,SYN-266,Pellet Plant Beta (synthetic),True
+W-0019,A,2026-03-24,28.8,birch,SYN-373,Export Terminal Gamma (synthetic),True
+W-0020,A,2026-03-25,33.5,birch,SYN-173,Export Terminal Gamma (synthetic),True
+W-0021,C,2026-04-20,31.1,birch,SYN-846,Sawmill Alfa (synthetic),True
+W-0022,C,2026-04-21,27.3,spruce,SYN-376,Export Terminal Gamma (synthetic),True
+W-0023,C,2026-04-22,31.5,pine,SYN-801,Pellet Plant Beta (synthetic),True
+W-0024,C,2026-05-17,32.7,pine,SYN-334,Sawmill Alfa (synthetic),True
+W-0025,C,2026-05-18,32.4,spruce,SYN-374,Sawmill Alfa (synthetic),True
+W-0026,C,2026-05-19,27.7,birch,SYN-997,Export Terminal Gamma (synthetic),True
+W-0027,C,2026-05-20,28.5,birch,SYN-611,Pellet Plant Beta (synthetic),True
+W-0028,C,2026-05-21,33.1,birch,SYN-569,Sawmill Alfa (synthetic),True
+W-0029,C,2026-05-22,28.1,pine,SYN-862,Export Terminal Gamma (synthetic),True
+W-0030,C,2026-05-23,30.3,birch,SYN-698,Pellet Plant Beta (synthetic),True
+W-0031,C,2026-05-24,33.2,spruce,SYN-470,Sawmill Alfa (synthetic),True
+W-0032,C,2026-05-25,34.0,pine,SYN-621,Pellet Plant Beta (synthetic),True
+W-0033,C,2026-05-26,26.7,pine,SYN-981,Sawmill Alfa (synthetic),True
+W-0034,C,2026-05-27,27.2,pine,SYN-911,Export Terminal Gamma (synthetic),True
+W-0035,C,2026-05-28,29.4,pine,SYN-494,Pellet Plant Beta (synthetic),True
+W-0036,C,2026-05-29,30.8,spruce,SYN-641,Pellet Plant Beta (synthetic),True
+W-0037,C,2026-05-30,33.8,pine,SYN-796,Export Terminal Gamma (synthetic),True
+W-0038,C,2026-05-31,26.9,birch,SYN-868,Pellet Plant Beta (synthetic),True
+W-0039,C,2026-06-01,32.1,spruce,SYN-214,Pellet Plant Beta (synthetic),True
+W-0040,C,2026-06-02,29.5,spruce,SYN-103,Export Terminal Gamma (synthetic),True
+W-0041,C,2026-06-03,33.0,spruce,SYN-612,Sawmill Alfa (synthetic),True
+W-0042,C,2026-06-04,30.1,pine,SYN-991,Export Terminal Gamma (synthetic),True
+W-0043,C,2026-06-05,28.4,birch,SYN-619,Export Terminal Gamma (synthetic),True
+W-0044,C,2026-06-06,27.6,spruce,SYN-880,Sawmill Alfa (synthetic),True
+W-0045,C,2026-06-07,30.3,birch,SYN-100,Export Terminal Gamma (synthetic),True
+W-0046,B,2026-02-11,29.6,pine,SYN-214,Pellet Plant Beta (synthetic),True
+W-0047,B,2026-02-12,34.0,spruce,SYN-345,Sawmill Alfa (synthetic),True
+W-0048,B,2026-02-13,28.9,birch,SYN-180,Sawmill Alfa (synthetic),True
+W-0049,B,2026-02-14,32.9,pine,SYN-878,Export Terminal Gamma (synthetic),True
+W-0050,B,2026-02-15,33.1,pine,SYN-775,Pellet Plant Beta (synthetic),True
+W-0051,B,2026-02-16,34.6,pine,SYN-371,Export Terminal Gamma (synthetic),True
+W-0052,B,2026-02-17,34.0,spruce,SYN-316,Export Terminal Gamma (synthetic),True
+W-0053,B,2026-02-18,33.0,birch,SYN-305,Export Terminal Gamma (synthetic),True
+W-0054,B,2026-02-19,29.5,birch,SYN-765,Pellet Plant Beta (synthetic),True
+W-0055,B,2026-02-20,30.5,birch,SYN-562,Sawmill Alfa (synthetic),True
+W-0056,B,2026-02-21,29.0,pine,SYN-446,Sawmill Alfa (synthetic),True
+W-0057,B,2026-02-22,31.7,pine,SYN-702,Sawmill Alfa (synthetic),True
+W-0058,B,2026-02-23,27.1,birch,SYN-746,Sawmill Alfa (synthetic),True
+W-0059,B,2026-02-24,28.8,pine,SYN-980,Pellet Plant Beta (synthetic),True
+W-0060,B,2026-02-25,27.6,pine,SYN-385,Export Terminal Gamma (synthetic),True
+W-0061,B,2026-02-26,30.9,birch,SYN-235,Export Terminal Gamma (synthetic),True
+W-0062,D,2026-04-03,33.5,birch,SYN-690,Pellet Plant Beta (synthetic),True
+W-0063,D,2026-04-04,27.9,spruce,SYN-926,Pellet Plant Beta (synthetic),True
+W-0064,D,2026-04-05,27.5,pine,SYN-774,Pellet Plant Beta (synthetic),True
+W-0065,D,2026-04-06,28.8,spruce,SYN-578,Export Terminal Gamma (synthetic),True
+W-0066,D,2026-04-07,26.4,birch,SYN-761,Sawmill Alfa (synthetic),True
+W-0067,D,2026-04-08,26.5,birch,SYN-447,Sawmill Alfa (synthetic),True
+W-0068,D,2026-04-09,28.0,pine,SYN-649,Pellet Plant Beta (synthetic),True
+W-0069,D,2026-04-10,27.1,pine,SYN-385,Pellet Plant Beta (synthetic),True
+W-0070,D,2026-04-11,28.0,pine,SYN-553,Export Terminal Gamma (synthetic),True
+W-0071,D,2026-04-12,26.8,birch,SYN-653,Sawmill Alfa (synthetic),True

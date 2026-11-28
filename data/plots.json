@@ -1,0 +1,162 @@
+[
+  {
+    "id": "A",
+    "name": "Plot A (synthetic)",
+    "synthetic": true,
+    "area_ha": 2.8,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            23.95,
+            54.95
+          ],
+          [
+            23.954,
+            54.95
+          ],
+          [
+            23.954,
+            54.9525
+          ],
+          [
+            23.95,
+            54.9525
+          ],
+          [
+            23.95,
+            54.95
+          ]
+        ]
+      ]
+    },
+    "satellite": {
+      "source": "SYNTHETIC (no satellite data, demo values)",
+      "cut_detected": true,
+      "cut_ha": 2.5,
+      "last_intact_date": "2026-02-18",
+      "cut_date": "2026-03-04"
+    }
+  },
+  {
+    "id": "C",
+    "name": "Plot C (synthetic)",
+    "synthetic": true,
+    "area_ha": 1.4,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            24.1,
+            54.85
+          ],
+          [
+            24.104000000000003,
+            54.85
+          ],
+          [
+            24.104000000000003,
+            54.8525
+          ],
+          [
+            24.1,
+            54.8525
+          ],
+          [
+            24.1,
+            54.85
+          ]
+        ]
+      ]
+    },
+    "satellite": {
+      "source": "SYNTHETIC (no satellite data, demo values)",
+      "cut_detected": true,
+      "cut_ha": 1.2,
+      "last_intact_date": "2026-05-02",
+      "cut_date": "2026-05-12"
+    }
+  },
+  {
+    "id": "B",
+    "name": "Plot B (synthetic)",
+    "synthetic": true,
+    "area_ha": 1.8,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            24.02,
+            55.05
+          ],
+          [
+            24.024,
+            55.05
+          ],
+          [
+            24.024,
+            55.052499999999995
+          ],
+          [
+            24.02,
+            55.052499999999995
+          ],
+          [
+            24.02,
+            55.05
+          ]
+        ]
+      ]
+    },
+    "satellite": {
+      "source": "SYNTHETIC (no satellite data, demo values)",
+      "cut_detected": true,
+      "cut_ha": 1.6,
+      "last_intact_date": "2026-01-20",
+      "cut_date": "2026-02-09"
+    }
+  },
+  {
+    "id": "D",
+    "name": "Plot D (synthetic)",
+    "synthetic": true,
+    "area_ha": 2.0,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            23.85,
+            54.8
+          ],
+          [
+            23.854000000000003,
+            54.8
+          ],
+          [
+            23.854000000000003,
+            54.802499999999995
+          ],
+          [
+            23.85,
+            54.802499999999995
+          ],
+          [
+            23.85,
+            54.8
+          ]
+        ]
+      ]
+    },
+    "satellite": {
+      "source": "SYNTHETIC (no satellite data, demo values)",
+      "cut_detected": false,
+      "cut_ha": 0.0,
+      "last_intact_date": null,
+      "cut_date": null
+    }
+  }
+]
