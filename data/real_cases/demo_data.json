@@ -1,0 +1,428 @@
+{
+ "generated": "2026-11-28 (Europe/Vilnius)",
+ "method": {
+  "summary": "Declared harvest polygon (official) + approved/moved volumes (official) vs satellite canopy change inside the polygon and in a 100-1000 m ring around it (local background).",
+  "index": "NBR=(NIR-SWIR2)/(NIR+SWIR2); pixel flagged canopy-loss if NBR_after-NBR_before < -0.10; clouds/shadows masked (Sentinel-2 SCL classes 4-5 kept; Landsat QA_PIXEL cloud/shadow/dilated/cirrus bits rejected). NDVI change also reported.",
+  "decision_rule_demo": "VISIBLE HARVEST if inside canopy-loss % is clearly above ring % with a road/skid pattern; NO VISIBLE HARVEST if inside <= ring and no linear pattern while volume was moved on the permit's papers.",
+  "limits": [
+   "Selective logging removes a few trees/ha; 10-30 m imagery sees roads, log landings and gaps, not single stems. Absence of change is strong evidence when tens to thousands of m3 were moved, weak for a handful of trees.",
+   "Canopy gaps close within ~1-2 years; after-image must be within ~1 year of the harvest season.",
+   "Polygons are as filed in OSINFOR's public layer; some are schematic rectangles (Atahualpa is exactly 1,000.0 ha)."
+  ],
+  "imagery_catalogs": [
+   "https://earth-search.aws.element84.com/v1 (sentinel-2-l2a, no key)",
+   "https://planetarycomputer.microsoft.com/api/stac/v1 (landsat-c2-l2, anonymous SAS signing)"
+  ]
+ },
+ "regulation": {
+  "eudr": "Reg (EU) 2023/1115 as amended by Reg (EU) 2025/2650: applies from 30 Dec 2026 (large/medium) and 30 Jun 2027 (micro/small); geolocation of every plot, polygon for plots >4 ha.",
+  "source": "https://eur-lex.europa.eu/eli/reg/2025/2650/oj/eng"
+ },
+ "screening_batch": {
+  "what": "16 randomly sampled OSINFOR plots (8 red-list, 8 green-list; plans approved 2018-22; 150-2,500 ha) run through the same pipeline",
+  "honest_read": "Small sample; red/green status alone does not separate cleanly (canopy recovers in ~1 yr and some red-list plots were logged but over-declared). Use as a triage list, not a classifier claim."
+ },
+ "cases": [
+  {
+   "id": "peru-vq-arco-iris",
+   "rank": 1,
+   "verdict": "PAPERS SAY HARVESTED - SATELLITE SHOWS NO LOGGING",
+   "country": "Peru (Loreto, Mariscal Ramón Castilla, Yavarí)",
+   "official_status": "OSINFOR RED LIST (sanctioned)",
+   "permit": {
+    "holder": "INVERSIONES VQ ARCO IRIS E.I.R.L.",
+    "title": "16-MAY/C-D-009-14",
+    "plan": "POA 1",
+    "approval_resolution": "325-2015-GRL-GGR-PRMRFFS-DER-SDPM",
+    "plan_valid_from": "2015-08-01",
+    "harvest_season": "2015-2016",
+    "plan_volume_m3": 2610.88,
+    "source": "https://observatorio.osinfor.gob.pe/Home/descargaPDFrojo?idRegistro=1064"
+   },
+   "polygon": {
+    "what": "POA 1 plan polygon as filed (OSINFOR layer PLAN_MANEJO_SUPERVISADO, OBJECTID 4400)",
+    "area_ha_computed": 380.8,
+    "source": "https://sisfor.osinfor.gob.pe/osinfor/rest/services/PLAN_MANEJO_SUPERVISADO/MapServer/0/query?where=OBJECTID%3D4400&outFields=*&outSR=4326&f=geojson",
+    "geojson_file": "data/real_cases/plots.geojson",
+    "parent_unit": {
+     "what": "SERFOR Unidad de Aprovechamiento lote 474, 6,205 ha approved",
+     "source": "https://geo.serfor.gob.pe/geoservicios/rest/services/Visor/Modalidad_Acceso/MapServer/2/query?where=CONTRA+LIKE+%27%25C-D-009-14%25%27&outFields=*&outSR=4326&f=geojson"
+    }
+   },
+   "claim_vs_field": {
+    "field_supervision": "2016-06-24 to 2016-06-27 (OSINFOR)",
+    "moved_without_authorisation_m3": {
+     "Cedrela odorata (cedro)": 161.201,
+     "Cedrelinga catenaeformis (tornillo)": 281.596,
+     "Chorisia integrifolia (lupuna)": 205.311,
+     "Virola sp. (cumala)": 95.489,
+     "total": 743.597
+    },
+    "pct_of_moved_volume_unauthorised": {
+     "cedro": 66.2,
+     "tornillo": 100,
+     "lupuna": 100,
+     "cumala": 96.1
+    },
+    "non_existent_trees": {
+     "tornillo": "8 of 17 (47.1%)",
+     "lupuna": "10 of 17 (58.8%)",
+     "cumala": "51 of 94 (54.3%)"
+    },
+    "non_existent_definition": "tree not found within 50 m of declared UTM coordinates (OSINFOR)",
+    "fine_UIT": 10.95,
+    "resolutions": [
+     "168-2017-OSINFOR-SDFCFFS",
+     "419-2017-OSINFOR-DFFFS"
+    ],
+    "source": "https://observatorio.osinfor.gob.pe/Home/descargaPDFrojo?idRegistro=1064"
+   },
+   "satellite": {
+    "before": {
+     "src": "pc-ls",
+     "id": "LC08_L2SP_005063_20150912_02_T1",
+     "date": "2015-09-12",
+     "cloud": 0.06,
+     "stac_item": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_005063_20150912_02_T1"
+    },
+    "after": {
+     "src": "es-s2",
+     "id": "S2B_19MBR_20170801_0_L2A",
+     "date": "2017-08-01",
+     "cloud": 0.024874,
+     "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_19MBR_20170801_0_L2A"
+    },
+    "pixel_m": 10.0,
+    "polygon_area_ha": 380.8,
+    "clear_fraction_inside": 1.0,
+    "pct_pixels_canopy_loss_inside": 20.74,
+    "pct_pixels_canopy_loss_ring_1km": 24.81,
+    "pct_pixels_ndvi_drop_inside": 4.78,
+    "pct_pixels_ndvi_drop_ring_1km": 8.5,
+    "median_dNBR_inside": -0.068,
+    "median_dNBR_ring": -0.071,
+    "median_dNDVI_inside": -0.014,
+    "median_dNDVI_ring": -0.015,
+    "scattered_small_disturbance_ha_inside": 35.5,
+    "connected_disturbance_ge5ha_inside_ha": 33.9,
+    "largest_patches": [
+     {
+      "inside_ha": 30.9,
+      "total_ha": 138.9,
+      "extends_outside_polygon": true
+     },
+     {
+      "inside_ha": 3.2,
+      "total_ha": 3.2,
+      "extends_outside_polygon": false
+     },
+     {
+      "inside_ha": 3.0,
+      "total_ha": 3.0,
+      "extends_outside_polygon": false
+     }
+    ],
+    "source": "computed by LoadProof tools/plotcheck.py from the STAC items above (this file's repo)",
+    "grid": "Sentinel-2 10 m, EPSG:32719; Landsat 8 (EPSG:32619, 30 m) reprojected onto that grid",
+    "why_landsat_before": "No usable Sentinel-2 L2A before 2016: Earth Search returned 0 scenes 2015-06-23 to 2016-12-31 (cloud <80%); Planetary Computer's 2016 scenes over the plot are all >45% cloud and fall after harvest start (2015-08-01). Pre-harvest Landsat 8 scenes in 2014–Jul 2015 are all ≥24% cloud. 2015-09-12 (0.06% cloud) is the first clear Landsat 8; it is 6 weeks after the plan start date.",
+    "mixed_sensor_note": "Median dNBR is -0.068 inside and -0.071 in the ring: a sensor/index offset between Landsat 8 NBR and Sentinel-2 NBR, not harvest. Read inside vs ring, not the raw 20.7% figure. NDVI is more stable across sensors (median dNDVI -0.014 inside vs -0.015 ring). Scattered 35.5 ha at 10 m is mixed-sensor texture; prefer the same-sensor Landsat pair for small-patch area.",
+    "same_sensor_landsat_pair": {
+     "before": {
+      "src": "pc-ls",
+      "id": "LC08_L2SP_005063_20150912_02_T1",
+      "date": "2015-09-12",
+      "cloud": 0.06,
+      "stac_item": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_005063_20150912_02_T1"
+     },
+     "after": {
+      "src": "pc-ls",
+      "id": "LC08_L2SP_005063_20160813_02_T1",
+      "date": "2016-08-13",
+      "cloud": 0.17,
+      "stac_item": "https://planetarycomputer.microsoft.com/api/stac/v1/collections/landsat-c2-l2/items/LC08_L2SP_005063_20160813_02_T1"
+     },
+     "pixel_m": 30.2,
+     "polygon_area_ha": 380.8,
+     "clear_fraction_inside": 1.0,
+     "pct_pixels_canopy_loss_inside": 7.83,
+     "pct_pixels_canopy_loss_ring_1km": 8.56,
+     "pct_pixels_ndvi_drop_inside": 7.21,
+     "pct_pixels_ndvi_drop_ring_1km": 7.09,
+     "median_dNBR_inside": 0.003,
+     "median_dNBR_ring": 0.001,
+     "median_dNDVI_inside": -0.011,
+     "median_dNDVI_ring": -0.011,
+     "scattered_small_disturbance_ha_inside": 1.2,
+     "connected_disturbance_ge5ha_inside_ha": 28.7,
+     "largest_patches": [
+      {
+       "inside_ha": 23.9,
+       "total_ha": 93.5,
+       "extends_outside_polygon": true
+      },
+      {
+       "inside_ha": 4.8,
+       "total_ha": 5.4,
+       "extends_outside_polygon": true
+      },
+      {
+       "inside_ha": 0.9,
+       "total_ha": 1.1,
+       "extends_outside_polygon": true
+      }
+     ],
+     "source": "computed by LoadProof tools/plotcheck.py from the STAC items above (this file's repo)",
+     "note": "Earlier same-sensor pair, closer to the harvest year (supervision 24–27 Jun 2016)."
+    }
+   },
+   "satellite_reading": "381 ha parcel, Landsat 8 12 Sep 2015 (30 m) vs Sentinel-2 1 Aug 2017 (10 m, 0% cloud). Change inside is no higher than the surrounding forest: dNBR-loss pixels 20.7% inside vs 24.8% in the 1 km ring (median dNBR -0.068 vs -0.071, a mixed-sensor offset); NDVI-loss pixels 4.8% vs 8.5% (median dNDVI -0.014 vs -0.015). The plot itself is closed-canopy forest. The only real clearing is 30.9 ha on the eastern edge of a 138.9 ha agricultural block that lies mostly outside the parcel, not a selective-logging road network. The same-sensor Landsat pair (12 Sep 2015 → 13 Aug 2016) gives the same reading with less sensor noise: 7.8% inside vs 8.6% ring, 1.2 ha scattered.",
+   "trade_link": {
+    "text": "Same region, same era, same red-list mechanism as the 2015 Yacu Kallpa shipments from Iquitos (Loreto): OSINFOR found 91.3% of the verified Yacu Kallpa volume illegal (32,015.58 m3 over three voyages; 72 containers stopped in Houston, Sept 2015). This specific permit is NOT confirmed as a Yacu Kallpa source.",
+    "source": "https://eia.org/wp-content/uploads/2018/02/MomentofTruth.pdf"
+   },
+   "images": {
+    "before": "vq_before.jpg",
+    "after": "vq_after.jpg",
+    "change": "vq_change.jpg"
+   },
+   "map_center": [
+    -71.1955,
+    -4.3566
+   ]
+  },
+  {
+   "id": "peru-atahualpa",
+   "rank": 2,
+   "verdict": "PAPERS SAY HARVESTED - SATELLITE SHOWS NO LOGGING",
+   "country": "Peru (Loreto, Datem del Marañón, Manseriche)",
+   "official_status": "OSINFOR RED LIST (sanctioned, permit revoked)",
+   "permit": {
+    "holder": "COMUNIDAD NATIVA ATAHUALPA Y ANEXOS",
+    "title": "16-LOR-SL/PER-FMC-2016-003",
+    "plan": "Reingreso del PO 1",
+    "approval_resolution": "004-2018-GRL-GGR-ARA-ODDM",
+    "plan_valid_from": "2018-03-26",
+    "harvest_season_label": "2016-2017",
+    "plan_volume_m3": 13720.35,
+    "source": "https://observatorio.osinfor.gob.pe/Home/descargaPDFrojo?idRegistro=1159"
+   },
+   "polygon": {
+    "what": "Plan polygon as filed (OSINFOR PLAN_MANEJO_SUPERVISADO OBJECTID 3276); schematic 1,000 ha rectangle",
+    "area_ha_computed": 1000.0,
+    "source": "https://sisfor.osinfor.gob.pe/osinfor/rest/services/PLAN_MANEJO_SUPERVISADO/MapServer/0/query?where=OBJECTID%3D3276&outFields=*&outSR=4326&f=geojson",
+    "geojson_file": "data/real_cases/plots.geojson"
+   },
+   "claim_vs_field": {
+    "field_supervision": "2018-11-10 to 2018-11-13 (OSINFOR, during harvest)",
+    "moved_without_authorisation_m3": {
+     "Cariniana decandra (papelillo)": 473.215,
+     "Ceiba pentandra (lupuna)": 120.626,
+     "Ormosia amazonica (huayruro)": 439.932,
+     "Virola albidiflora (cumala)": 700.081,
+     "Vochysia densiflora (quillosisa)": 150.006,
+     "total": 1883.86
+    },
+    "pct_of_moved_volume_unauthorised": "100% for all five species",
+    "approved_m3_these_species": 5619.652,
+    "fine_UIT": 99.749,
+    "outcome": "Sanción y Caducidad (PAU 304-2019-OSINFOR-DFFFS)",
+    "infractions": "DS 021-2015-MINAGRI art. 137.3 e) cut without authorisation; l) used official documents to cover timber extracted without authorisation",
+    "source": "https://observatorio.osinfor.gob.pe/Home/descargaPDFrojo?idRegistro=1159"
+   },
+   "satellite": {
+    "before": {
+     "src": "es-s2",
+     "id": "S2A_18MTV_20170723_0_L2A",
+     "date": "2017-07-23",
+     "cloud": 1.266446,
+     "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18MTV_20170723_0_L2A"
+    },
+    "after": {
+     "src": "es-s2",
+     "id": "S2B_18MTV_20190926_0_L2A",
+     "date": "2019-09-26",
+     "cloud": 2.250186,
+     "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18MTV_20190926_0_L2A"
+    },
+    "pixel_m": 10.0,
+    "polygon_area_ha": 1000.0,
+    "clear_fraction_inside": 1.0,
+    "pct_pixels_canopy_loss_inside": 1.74,
+    "pct_pixels_canopy_loss_ring_1km": 2.84,
+    "median_dNBR_inside": -0.035,
+    "median_dNDVI_inside": -0.024,
+    "median_dNDVI_ring": -0.024,
+    "scattered_small_disturbance_ha_inside": 12.2,
+    "connected_disturbance_ge5ha_inside_ha": 0,
+    "largest_patches": [
+     {
+      "inside_ha": 0.8,
+      "total_ha": 0.8,
+      "extends_outside_polygon": false
+     },
+     {
+      "inside_ha": 0.6,
+      "total_ha": 0.6,
+      "extends_outside_polygon": false
+     },
+     {
+      "inside_ha": 0.4,
+      "total_ha": 0.4,
+      "extends_outside_polygon": false
+     }
+    ],
+    "source": "computed by LoadProof tools/plotcheck.py from the STAC items above (this file's repo)"
+   },
+   "satellite_reading": "1,000 ha plan area: canopy-loss pixels 1.7% inside vs 2.8% in the surrounding ring; no road or skid network; 12.2 ha of scattered specks, nothing connected >=5 ha.",
+   "images": {
+    "before": "atahualpa_before.jpg",
+    "after": "atahualpa_after.jpg",
+    "change": "atahualpa_change.jpg"
+   }
+  },
+  {
+   "id": "peru-control-logged",
+   "rank": "control",
+   "verdict": "PAPERS SAY HARVESTED - SATELLITE CONFIRMS LOGGING",
+   "country": "Peru (Ucayali)",
+   "official_status": "OSINFOR GREEN LIST (supervised, volumes justified)",
+   "permit": {
+    "title": "25-PUC/C-DE-CPC/002-12",
+    "plan": "Reformulación del PO 9",
+    "parcel": "PC 16",
+    "parcel_area_ha": 3467.523,
+    "plan_period": "2024-09-20 to 2027-06-27",
+    "approved_m3": 54135.603,
+    "moved_m3": 20116.056,
+    "supervised_m3": 5473.536,
+    "justified_m3": 5407.063,
+    "unjustified_m3": 0,
+    "pct_justified_of_supervised": 98.8,
+    "holder_note": "TITULAR field appears letter-scrambled in the OSINFOR service; not shown",
+    "source": "https://sisfor.osinfor.gob.pe/osinfor/rest/services/PLAN_MANEJO_SUPERVISADO/MapServer/0/query?where=OBJECTID%3D15564&outFields=*&outSR=4326&f=geojson"
+   },
+   "satellite": {
+    "before": {
+     "src": "es-s2",
+     "id": "S2B_18LXR_20230912_0_L2A",
+     "date": "2023-09-12",
+     "cloud": 0.274329,
+     "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2B_18LXR_20230912_0_L2A"
+    },
+    "after": {
+     "src": "es-s2",
+     "id": "S2A_18LXR_20240911_0_L2A",
+     "date": "2024-09-11",
+     "cloud": 4.3e-05,
+     "stac_item": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-l2a/items/S2A_18LXR_20240911_0_L2A"
+    },
+    "pixel_m": 10.0,
+    "polygon_area_ha": 3368.8,
+    "clear_fraction_inside": 1.0,
+    "pct_pixels_canopy_loss_inside": 14.88,
+    "pct_pixels_canopy_loss_ring_1km": 3.27,
+    "median_dNBR_inside": -0.039,
+    "median_dNDVI_inside": -0.071,
+    "median_dNDVI_ring": -0.064,
+    "scattered_small_disturbance_ha_inside": 307.7,
+    "connected_disturbance_ge5ha_inside_ha": 181.7,
+    "largest_patches": [
+     {
+      "inside_ha": 145.9,
+      "total_ha": 147.2,
+      "extends_outside_polygon": true
+     },
+     {
+      "inside_ha": 14.2,
+      "total_ha": 14.2,
+      "extends_outside_polygon": true
+     },
+     {
+      "inside_ha": 12.0,
+      "total_ha": 12.0,
+      "extends_outside_polygon": false
+     }
+    ],
+    "source": "computed by LoadProof tools/plotcheck.py from the STAC items above (this file's repo)"
+   },
+   "satellite_reading": "Logging road and skid network plus felling gaps appear between Sep 2023 and Sep 2024: 14.9% of pixels inside vs 3.3% in the ring (4.5x). Roads were already open on 2024-09-11, i.e. pre-harvest road building just before the plan start date of 2024-09-20.",
+   "images": {
+    "before": "control_before.jpg",
+    "after": "control_after.jpg",
+    "change": "control_change.jpg"
+   }
+  },
+  {
+   "id": "brazil-para-eia",
+   "rank": 3,
+   "verdict": "PUBLISHED: NO LOGGING SEEN, VOLUME STILL SHIPPED TO EU (polygon not yet obtained)",
+   "country": "Brazil (Pará)",
+   "sites": [
+    {
+     "name": "Sitio Santo Antonio (Anapu)",
+     "autef": "273886",
+     "authorised_m3": 1042,
+     "moved_m3": 1039,
+     "moved_when": "Feb 2022",
+     "satellite": "Planet + NDFI Nov 2021-May 2022: no road, no stockyard, no logging",
+     "eu_importer": "Playmade Comércio de Madeiras (Portugal), ipê decking, Mar 2022 (verify pairing in PDF table)"
+    },
+    {
+     "name": "Fazenda California (Uruará)",
+     "authorised_m3": 1226.8,
+     "moved_m3": 1225.4,
+     "satellite": "Feb-Mar 2024: no logging"
+    },
+    {
+     "name": "APAGRIFORT (Placas)",
+     "area_ha": 881,
+     "authorised_m3": 24076.7,
+     "moved_m3_approx": 23000,
+     "satellite": "logging visible on only 14% of area"
+    },
+    {
+     "name": "Fazenda Odila (Óbidos), Jan 2026 follow-up",
+     "autef": "273727",
+     "authorised_m3": 16921,
+     "moved_m3": 16373,
+     "satellite": "no industrial logging"
+    }
+   ],
+   "source": "https://eia.org/wp-content/uploads/2025/04/EIA_US_Brazil_Timber_Report_0325_FINAL_SINGLES.pdf",
+   "source_followup": "https://eia.org/wp-content/uploads/2026/01/EIA_US_Bootleggers-Brokers-and-Buyers-v19.pdf",
+   "polygon_status": "Not obtained: SEMAS Portal da Transparência/geoserver return HTTP 403 to the box; SIMLAM Público (monitoramento.semas.pa.gov.br/simlam) only searches protocol documents. EIA footnote cites AUTEF273886AMF.zip from SIMLAM PA - Público. Try from a normal browser.",
+   "images": {
+    "eia_figure": "eia_santo_antonio_fig3.jpg",
+    "eia_figure_label": "EIA imagery",
+    "eia_figure_caption": "Figure 3. Planet satellite imagery of Sitio Santo Antonio harvest area as of November 2021, left, to May 2022, right. Source: Planet images, EIA. From EIA / CCCA, Tricks, Traders and Trees (Apr 2025)."
+   }
+  },
+  {
+   "id": "russia-vilis-earthsight",
+   "rank": "method precedent",
+   "verdict": "DECLARED 9,400 ha LOGGED - SATELLITE SAW ~6,300 ha",
+   "numbers": {
+    "declared_ha": 9400,
+    "satellite_ha": 6300,
+    "unexplained_m3": 535000,
+    "declared_m3": 1539057,
+    "control_lease_error_pct": 6
+   },
+   "buyer": "IKEA via PT Karya Sutarindo (Indonesia)",
+   "source": "https://www.earthsight.org.uk/news/investigations/ikea-house-of-horrors"
+  },
+  {
+   "id": "kazakhstan-qazaq-veneer",
+   "rank": "sanctions angle (new application)",
+   "verdict": "VOLUME IMPOSSIBLE FOR DECLARED SOURCE - no public satellite check exists yet",
+   "numbers": {
+    "plot_ha": 0.8,
+    "volume_m3_approx": 5000
+   },
+   "source": "https://borsen.dk/nyheder/virksomheder/saadan-havnede-tonsvis-af-mistaenkeligt-trae-paa-en-fabrik-paa-falster",
+   "context_source": "https://www.lecommercedubois.org/files/upload/actualites/Commission_Europeenne/240301_Birch_plywood_AC_investigation_Disclosure_-_Key_findings.pdf",
+   "note": "See plot_hunt.md for Tokushi/SFK coordinates and Sentinel-2 scenes; label as LoadProof applying the Peru/Brazil method to a sanctions route, not as a published satellite finding."
+  }
+ ],
+ "features_geojson": "data/real_cases/plots.geojson"
+}

@@ -297,14 +297,17 @@ def dashboard():
     if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", width="stretch"):
         st.session_state.plot = demo["name"]
 
-    tab_plots, tab_country, tab_flows = st.tabs(
-        ["🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)"])
+    tab_plots, tab_country, tab_flows, tab_real = st.tabs(
+        ["🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)", "✅ Verified real cases"])
     with tab_country:
         country_tab()
     with tab_flows:
         flows_tab()
     with tab_plots:
         plots_tab(plots, wb, results, names)
+    with tab_real:
+        import real_cases
+        real_cases.render()
 
 
 def plots_tab(plots, wb, results, names):
