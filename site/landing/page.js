@@ -133,12 +133,64 @@
       keyboard: true
     });
     LL.control.zoom({ position: 'topright' }).addTo(fmap);
-    fmap.fitBounds([[0, 0], [H, W]], { padding: [8, 8], animate: false });
-    const zFit = fmap.getZoom();
-    fmap.setMinZoom(zFit - 0.15);
-    fmap.setMaxZoom(zFit + 5);
+    // Default view: hubs covering the densest ~90% of ≥100 kt volume (central /
+    // northern Europe and the Baltic). Iberia, the south-east and empty ocean
+    // stay on the map and can be reached by zooming out.
+    const denseBounds = (() => {
+      const raw = E.flows.filter(f => f.t >= THRESH_HI);
+      const merged = new Map();
+      raw.forEach(f => {
+        const k = f.from + '-' + f.to, cur = merged.get(k);
+        if (!cur) merged.set(k, { ...f });
+        else cur.t += f.t;
+      });
+      const list = [...merged.values()];
+      const total = list.reduce((s, f) => s + f.t, 0) || 1;
+      let cx = 0, cy = 0, ww = 0;
+      list.forEach(f => {
+        [f.from, f.to].forEach(k => {
+          const c = C[k]; if (!c) return;
+          cx += c[0] * f.t; cy += c[1] * f.t; ww += f.t;
+        });
+      });
+      if (ww) { cx /= ww; cy /= ww; }
+      const ranked = list.map(f => {
+        const a = C[f.from], b = C[f.to];
+        const mx = a && b ? (a[0] + b[0]) / 2 : cx, my = a && b ? (a[1] + b[1]) / 2 : cy;
+        return { f, d: Math.hypot(mx - cx, my - cy) };
+      }).sort((A, B) => A.d - B.d);
+      let acc = 0, xs = [], ys = [];
+      for (const { f } of ranked) {
+        acc += f.t;
+        [f.from, f.to].forEach(k => { if (C[k]) { xs.push(C[k][0]); ys.push(C[k][1]); } });
+        if (acc / total >= 0.9 && xs.length) break;
+      }
+      if (!xs.length) return [[0, 0], [H, W]];
+      const padX = Math.max(16, (Math.max(...xs) - Math.min(...xs)) * 0.05);
+      const padY = Math.max(16, (Math.max(...ys) - Math.min(...ys)) * 0.05);
+      return [[Math.min(...ys) - padY, Math.min(...xs) - padX], [Math.max(...ys) + padY, Math.max(...xs) + padX]];
+    })();
+    const fullBounds = [[0, 0], [H, W]];
+    const edgePad = matchMedia('(max-width: 860px)').matches ? [12, 10] : [12, 12];
+    fmap.fitBounds(fullBounds, { padding: [8, 8], animate: false });
+    fmap.setMinZoom(fmap.getZoom() - 0.15);
+    fmap.fitBounds(denseBounds, { padding: edgePad, animate: false });
+    // A wide map frame would otherwise letterbox Iberia back in; nudge in so the default stays on the dense belt.
+    const trim = ['ES','PT','GR','BG','TR'];
+    const z0 = fmap.getZoom();
+    let z = z0;
+    const stillShowing = () => {
+      const b = fmap.getBounds();
+      return trim.some(k => C[k] && b.contains([C[k][1], C[k][0]]));
+    };
+    while (stillShowing() && z < z0 + 1) {
+      z += 0.25;
+      fmap.setZoom(z, { animate: false });
+    }
+    fmap.setMaxZoom(fmap.getZoom() + 5);
     mapEl._flowMap = fmap;
     window._flowMap = fmap;
+    window._flowDenseBounds = denseBounds;
 
     let armed = false;
     const arm = (on) => {
