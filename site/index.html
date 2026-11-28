@@ -9,10 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="landing/landing.css?v=6">
+<link rel="stylesheet" href="landing/landing.css?v=7">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
+<div class="sky" aria-hidden="true"></div>
 <nav class="nav">
   <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></span>Forest OS</a>
   <div class="links"><a href="#sense">Sense</a><a href="#flow">Flow</a><a href="#protect">Protect</a></div>
@@ -49,13 +50,13 @@
         <div id="iotmap"></div>
         <svg id="beam" class="beam"></svg>
         <div class="map-cap"><span class="live"></span><b>Uplink</b><span class="muted">Kaunas to a passing Kinéis satellite</span></div>
-        <div class="map-key"><span><i class="k-dev"></i>our kit</span><span><i class="k-lt1"></i>LT1 cut</span></div>
+        <div class="map-key"><span><i class="k-dev"></i>our kit</span></div>
       </div>
       <div class="glass mapwrap reveal d2 netwrap">
         <div id="netmap"></div>
         <div class="map-cap"><b>Planned sensor network</b></div>
-        <div class="map-key"><span><i class="k-grid"></i>sensor</span><span><i class="k-lt1"></i>LT1 cut</span></div>
-        <div class="map-note">Planned network (illustrative), sensors placed in mapped forest areas</div>
+        <div class="map-key"><span><i class="k-grid"></i>sensor</span></div>
+        <div class="map-note">One sensor per forest block calibrates satellite data for the whole area.</div>
       </div>
     </div>
     <div class="glass packet-strip reveal d2">
@@ -71,13 +72,17 @@
         <div class="eyebrow"><i>02</i> Timber flows</div>
         <h2>Follow the <em>wood.</em></h2>
         <p id="flowLead"></p>
-        <div id="flowprod"></div>
+        <div class="flow-tools">
+          <div id="flowprod"></div>
+          <div id="flowth"></div>
+        </div>
       </div>
       <div class="visual reveal d1">
-        <div class="glass mapcard"><svg id="map" role="img" aria-label="Map of the largest roundwood flows between EU countries in 2024"></svg>
+        <div class="glass mapcard"><svg id="map" role="img" aria-label="Map of the largest timber flows between European countries in 2024"></svg>
           <div class="legend"><span><i class="ln"></i>2024 flow, width = tonnes · colour = product</span><span><i class="dot"></i>least-haul point</span></div></div>
       </div>
     </div>
+    <p class="flownote reveal" id="flownote"></p>
     <div class="stats reveal d2" id="stats"></div>
     <div class="howto reveal" id="howto"></div>
     <div class="source reveal" id="fsrc"></div>
@@ -88,26 +93,25 @@
     <div class="sec-head reveal">
       <div class="eyebrow"><i>03</i> For governments</div>
       <h2>Catch clearance <em>from space.</em></h2>
-      <p id="pcopy">We compare two clear summer scenes and mark every new clearing in the forest — not just the plot we already knew. Click a clearing to compare before and after.</p>
-      <div class="regions" id="regions" role="tablist"></div>
+      <p>We compare two clear summer scenes and mark every new clearing in the forest — not just the plot we already knew.</p>
     </div>
-    <div class="pg reveal d1">
-      <div class="glass pg-map"><div id="clearmap"></div><div class="pg-stats" id="pgstats"></div></div>
-      <div class="glass pg-slide">
-        <div class="ba sqr" id="ba" style="--x:50%"><img id="baB" alt=""><img id="baA" class="after" alt="">
-          <svg id="baPoly" class="bapoly" viewBox="0 0 1400 1400" preserveAspectRatio="none"></svg>
-          <div class="handle"></div>
-          <span class="bl" id="blB" style="left:12px"></span><span class="bl" id="blA" style="right:12px"></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
-        <div class="verdict"><div class="vbadge" id="vb"></div><div><div class="vt" id="vt"></div><div class="muted" id="vs"></div></div></div>
-        <div class="src" id="psrc"></div>
+    <div class="clearstage reveal d1">
+      <div class="glass clearmain">
+        <div id="clearmap"></div>
+        <div class="cmap-ui">
+          <div class="seg" id="regions" role="tablist"></div>
+        </div>
+        <div class="tour-cap" id="tourcap" hidden></div>
+        <div class="swipe" id="swipe" style="--x:50%">
+          <div class="swipe-line" aria-hidden="true"></div>
+          <div class="swipe-hit" id="swipehit"></div>
+        </div>
+        <div class="cmap-dates"><span id="blB"></span><span id="blA"></span></div>
       </div>
-    </div>
-    <div class="clist reveal d2" id="clist"></div>
-    <div class="intl reveal">
-      <h3>How inspectors catch laundering</h3>
-      <p>Sometimes the cut is not the problem — the paperwork is. A permit claims a harvest from a forest that was never cut, and the wood is laundered from a forest that had no permit. These are real OSINFOR cases from Peru.</p>
-      <div class="cases" id="cases" role="tablist"></div>
+      <div class="clear-foot">
+        <p class="quiet" id="pgstats"></p>
+        <button type="button" class="howlink" id="howlink">How inspectors catch laundering</button>
+      </div>
     </div>
   </section>
 
@@ -122,13 +126,22 @@
   <div class="muted">Imagery: Copernicus Sentinel-2 (clearing detection) and Sentinel-1, Landsat 8, Hansen GFC v1.12. Trade: Eurostat Comext DS-045409, 2024. Peru cases: OSINFOR. Waybills, the permit check, the planned sensor network and the satellite pass are illustrative.</div>
 </footer>
 
+<div class="modal" id="launder" role="dialog" aria-modal="true" aria-labelledby="launderTitle" hidden>
+  <div class="modal-card">
+    <button type="button" class="modal-x" id="launderx" aria-label="Close">×</button>
+    <h3 id="launderTitle">How inspectors catch laundering</h3>
+    <p>Sometimes the cut is not the problem — the paperwork is. A permit claims a harvest from a forest that was never cut, and the wood is laundered from a forest that had no permit. These are real OSINFOR cases from Peru.</p>
+    <div class="peru" id="peru"></div>
+  </div>
+</div>
+
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="landing/landing.js?v=6"></script>
-<script src="landing/sensors.js?v=6"></script>
-<script src="landing/europe.js?v=6"></script>
-<script src="landing/clearings.js?v=6"></script>
-<script src="landing/page.js?v=6"></script>
-<script type="module" src="landing/globe.js?v=6"></script>
-<script type="module" src="landing/kit.js?v=6"></script>
+<script src="landing/landing.js?v=7"></script>
+<script src="landing/sensors.js?v=7"></script>
+<script src="landing/europe.js?v=7"></script>
+<script src="landing/clearings.js?v=7"></script>
+<script src="landing/page.js?v=7"></script>
+<script type="module" src="landing/globe.js?v=7"></script>
+<script type="module" src="landing/kit.js?v=7"></script>
 </body>
 </html>

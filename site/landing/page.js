@@ -1,12 +1,16 @@
-// Forest OS landing: content, maps, case switcher and scroll reveals. Plain JS, no build step.
+// Forest OS landing: content, maps, clearance tour and scroll reveals. Plain JS, no build step.
 (() => {
   const L = window.LANDING, $ = s => document.querySelector(s);
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('t') !== null;
   const fmt = n => Math.round(n).toLocaleString('en-GB');
   const mt = t => (t / 1e6).toFixed(1).replace(/\.0$/, '');
   const minus = v => String(v).replace('-', '\u2212');
+  const fmtDate = s => {
+    const [y, m, d] = String(s).split('-').map(Number);
+    return `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`;
+  };
+  const shortName = r => (r.name || '').split(',')[0].replace(/ forest$/i, '');
 
-  // ---------- hero chips: never cover the headline
   function placeChips() {
     document.querySelectorAll('.chip').forEach(c => { c.style.visibility = 'visible'; });
   }
@@ -17,18 +21,14 @@
   $('#tiles').innerHTML = [['Temperature', minus(I.temp_c), '°C', 'cold'], ['Humidity', I.humidity_pct, '%'], ['Pressure', I.pressure_hpa, 'hPa']]
     .map(([k, v, u, c]) => `<div class="tile ${c || ''}"><div class="k">${k}</div><div class="v">${v}<small>${u}</small></div></div>`).join('');
   const DEV = [54.8998, 23.9616];                 // Santakos slėnis, K. Baršausko g. 59, Kaunas (OSM Nominatim), approximate
-  const LT1 = [54.7313, 23.5751];
-  const im = L.map ? window.L : null;
   const mapEl = $('#iotmap');
   if (window.L && mapEl) {
     const m = window.L.map(mapEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !matchMedia('(pointer: coarse)').matches });
     window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', { maxZoom: 16,
       attribution: 'Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors' }).addTo(m);
     m.fitBounds([[54.5, 23.15], [55.15, 24.6]], { padding: [10, 10] });
-    window.L.circleMarker(LT1, { radius: 6, color: '#ef4444', weight: 2, fillColor: '#ef4444', fillOpacity: .5 }).bindTooltip('Kazlų Rūda · 2.83 ha cut').addTo(m);
     const dev = window.L.marker(DEV, { icon: window.L.divIcon({ className: '', html: '<div class="devpin"><span></span></div>', iconSize: [0, 0] }) }).addTo(m);
     dev.bindTooltip('Our kit · Kaunas', { permanent: true, direction: 'top', offset: [0, -14], className: 'devtip' });
-    // illustrative satellite pass, roughly along a near-polar ground track (NNE -> SSW)
     const sat = window.L.marker([0, 0], { icon: window.L.divIcon({ className: '', html: '<div class="satpin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l3-3 4 4-3 3-4-4ZM13 13l4 4-3 3-4-4 3-3ZM4 20l3-3M16.5 7.5l3.5-3.5M9 9l6 6"/></svg></div>', iconSize: [0, 0] }) }).addTo(m);
     const A = [55.35, 24.55], B = [54.45, 23.35];
     window.L.polyline([A, B], { color: '#7fe3f0', weight: 1, opacity: .35, dashArray: '4 6' }).addTo(m);
@@ -46,7 +46,7 @@
     new ResizeObserver(() => m.invalidateSize()).observe(mapEl);
   }
 
-  // Planned sensor network: points sit in real forest (Hansen GFC treecover2000 ≥ 30 %), nationwide with a denser cluster near LT1.
+  // Planned sensor network: ~24 nationwide points in real forest, one per large block.
   const netEl = $('#netmap');
   if (window.L && netEl && window.SENSORS) {
     const nm = window.L.map(netEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !matchMedia('(pointer: coarse)').matches });
@@ -54,9 +54,8 @@
       attribution: 'Tiles © Esri · forest mask: Hansen GFC treecover2000' }).addTo(nm);
     nm.fitBounds([[53.88, 21.05], [56.45, 26.85]], { padding: [12, 12] });
     (window.SENSORS.points || []).forEach(s => {
-      window.L.circleMarker([s[0], s[1]], { radius: s[2] === 'cluster' ? 4.5 : 4, color: '#7ef0a6', weight: 1, fillColor: '#7ef0a6', fillOpacity: s[2] === 'cluster' ? .85 : .55, opacity: .9 }).addTo(nm);
+      window.L.circleMarker([s[0], s[1]], { radius: 4, color: '#7ef0a6', weight: 1, fillColor: '#7ef0a6', fillOpacity: .6, opacity: .9 }).addTo(nm);
     });
-    window.L.circleMarker(LT1, { radius: 6, color: '#ef4444', weight: 2, fillColor: '#ef4444', fillOpacity: .55 }).bindTooltip('LT1 Kazlų Rūda').addTo(nm);
     new ResizeObserver(() => nm.invalidateSize()).observe(netEl);
   }
 
@@ -67,193 +66,327 @@
   const fmtMt = t => (t / 1e6).toFixed(1).replace(/\.0$/, '');
   if (useE) {
     const N = E.names, C = E.cent;
-    $('#flowLead').textContent = `${fmtMt(S.total_t)} million tonnes of roundwood crossed borders inside the EU in 2024. This map also follows sawnwood and wood chips, and trade with Norway, Britain, Switzerland, Ukraine and the western Balkans. Every line is a flow of at least 100,000 tonnes.`;
-    const howto = $('#howto');
-    if (howto) howto.innerHTML = `<h3>How to read this</h3>
-      <p>Line thickness is tonnes traded in 2024, as reported by the importing country (Eurostat Comext DS-045409). We draw every flow of at least 100,000 tonnes in roundwood (HS 4403), sawnwood (HS 4407) and fuelwood or chips (HS 4401) — ${E.n_drawn} flows among ${Object.keys(E.cent).length} European countries. Use the buttons to view one product at a time. Paths follow real roads (OSRM on OpenStreetMap); sea legs are drawn crossings. The gold point is the shortest-haul location for these flows, a simple calculation. The yellow lines from LT1 are example routes to Kaunas (37 km) and Klaipėda (249 km).</p>`;
-    const top = E.flows.slice().sort((a,b)=>b.t-a.t)[0];
-    $('#stats').innerHTML = [
-      [`${fmtMt(S.total_t)} Mt`, 'roundwood traded between EU countries, 2024'],
-      [`${fmtMt(E.drawn_t)} Mt`, 'drawn here: every European flow of 100,000 tonnes or more, three products'],
-      [`${fmtMt(top.t)} Mt`, `largest line: ${N[top.from] || top.from} → ${N[top.to] || top.to} (${top.prod})`]
-    ].map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
-    $('#fsrc').textContent = E.sources.join(' ');
-    const prodBox = $('#flowprod');
-    const PRODS = [['all','All products'],['roundwood','Roundwood'],['sawnwood','Sawnwood'],['chips','Chips & fuelwood']];
-    let prod = 'all';
-    const sv = (lon, lat) => {
-      const L0 = 10*Math.PI/180, P0 = 52*Math.PI/180, l = lon*Math.PI/180, p = lat*Math.PI/180;
-      const k = Math.sqrt(2 / (1 + Math.sin(P0)*Math.sin(p) + Math.cos(P0)*Math.cos(p)*Math.cos(l-L0)));
-      const x = k*Math.cos(p)*Math.sin(l-L0), y = k*(Math.cos(P0)*Math.sin(p) - Math.sin(P0)*Math.cos(p)*Math.cos(l-L0));
-      return [(x+0.42)/(0.48+0.42)*E.w, (0.38-y)/(0.38+0.34)*E.h];
+    const THRESH_HI = E.threshold_hi || 100000;
+    const THRESH_LO = E.threshold_lo || 10000;
+    let prod = 'all', thresh = THRESH_HI;
+    const kt = t => t >= 100000 ? `${Math.round(t/1000).toLocaleString('en-GB')} kt` : `${fmt(t)} t`;
+    const setCopy = () => {
+      const n = E.flows.filter(f => f.t >= thresh).length;
+      const countries = new Set();
+      E.flows.filter(f => f.t >= thresh).forEach(f => { countries.add(f.from); countries.add(f.to); });
+      const drawn = E.flows.filter(f => f.t >= thresh).reduce((s, f) => s + f.t, 0);
+      $('#flowLead').textContent = `${fmtMt(S.total_t)} million tonnes of roundwood crossed borders inside the EU in 2024. This map also follows sawnwood and wood chips, and trade with Norway, Britain, Switzerland, Ukraine and the western Balkans. Every line is a flow of at least ${fmt(thresh)} tonnes.`;
+      const howto = $('#howto');
+      if (howto) howto.innerHTML = `<h3>How to read this</h3>
+        <p>Line thickness is tonnes traded in 2024, as reported by the EU side (Eurostat Comext DS-045409). We draw every flow of at least ${fmt(thresh)} tonnes in roundwood (HS 4403), sawnwood (HS 4407) and fuelwood or chips (HS 4401) — ${n} flows among ${countries.size} European countries. Use the buttons to view one product at a time, or to lower the threshold. Paths follow real roads (OSRM on OpenStreetMap); sea legs follow the maritime network between real ports, so the line stays on water. The gold point is the shortest-haul location for the large flows, a simple calculation.</p>`;
+      const top = E.flows.filter(f => f.t >= thresh).slice().sort((a,b)=>b.t-a.t)[0];
+      $('#stats').innerHTML = [
+        [`${fmtMt(S.total_t)} Mt`, 'roundwood traded between EU countries, 2024'],
+        [`${fmtMt(drawn)} Mt`, `drawn here: every European flow of ${fmt(thresh)} tonnes or more, three products`],
+        top ? [`${fmtMt(top.t)} Mt`, `largest line: ${N[top.from] || top.from} → ${N[top.to] || top.to} (${top.prod})`] : ['', '']
+      ].filter(x => x[0]).map(([b,s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
+      const note = $('#flownote');
+      if (note) note.textContent = `Each line is a single product meeting the ${fmt(thresh)}-tonne threshold. Each country is drawn from one timber hub, so southern Italy, southern Spain and northern Norway can look empty even when national totals are large. Greece and Bulgaria have no flow of 100,000 tonnes; they appear when the threshold is 10,000.`;
     };
     const drawFlows = () => {
+      const raw = E.flows.filter(f => f.t >= thresh && (prod === 'all' || f.prod === prod));
       const list = prod === 'all' ? (() => {
         const m = new Map();
-        E.flows.forEach(f => {
+        raw.forEach(f => {
           const k = f.from+'-'+f.to;
           const cur = m.get(k);
-          if (!cur) m.set(k, { ...f });
-          else { cur.t += f.t; if (f.t > (cur._dom||0)) { cur.prod = f.prod; cur._dom = f.t; } }
+          if (!cur) m.set(k, { ...f, _dom: f.t });
+          else {
+            cur.t += f.t;
+            if (f.t > (cur._dom || 0)) { cur.prod = f.prod; cur._dom = f.t; cur.d = f.d; cur.mode = f.mode; }
+          }
         });
         return [...m.values()].sort((a,b)=>b.t-a.t);
-      })() : E.flows.filter(f => f.prod === prod).sort((a,b)=>b.t-a.t);
+      })() : raw.slice().sort((a,b)=>b.t-a.t);
+      if (!list.length) { $('#map').innerHTML = ''; return; }
       const maxT = list[0].t;
       const eu = new Set(E.eu);
       const arcs = list.map((f, i) => {
         const w = (0.8 + 5.6 * Math.sqrt(f.t / maxT)).toFixed(1), id = `r${i}`;
-        return `<path class="arc ${f.prod} ${f.lt ? 'lt' : ''} ${f.mode}" id="${id}" d="${f.d}" pathLength="1000" stroke-width="${w}" style="--dl:${(i*.03).toFixed(2)}s"><title>${N[f.from]||f.from} → ${N[f.to]||f.to}: ${fmt(f.t)} t of ${f.prod} in 2024</title></path>`;
+        return `<path class="arc ${f.prod} ${f.lt ? 'lt' : ''} ${f.mode}" id="${id}" d="${f.d}" pathLength="1000" stroke-width="${w}" style="--dl:${(i*.02).toFixed(2)}s"><title>${N[f.from]||f.from} → ${N[f.to]||f.to}: ${fmt(f.t)} t of ${f.prod} in 2024</title></path>`;
       }).join('');
       const nodes = [...new Set(list.flatMap(f => [f.from, f.to]))];
       const B = E.best;
-      const labels = ['NO','SE','GB','FI','LV','LT','PL','DE','AT','FR','ES','PT','IT','RO','UA','CH','IE','NL','CZ'].filter(k => C[k]);
-      let lt1p = '';
-      if (E.lt1) {
-        const paths = Object.entries(E.lt1).map(([name, r]) => {
-          const d = 'M' + r.path.map(([lo,la]) => sv(lo,la).map(x=>x.toFixed(1)).join(',')).join('L');
-          return `<path class="lt1r" d="${d}"/>`;
-        }).join('');
-        const P = sv(23.57517, 54.73131);
-        lt1p = `${paths}<g class="lt1"><circle cx="${P[0]}" cy="${P[1]}" r="4.5"/><text x="${P[0]-8}" y="${P[1]+16}" text-anchor="end">LT1 Kazlų Rūda</text></g>`;
-      }
+      const labels = ['NO','SE','GB','FI','LV','LT','PL','DE','AT','FR','ES','PT','IT','RO','UA','CH','IE','NL','CZ','GR','BG','DK','EE','HU','SK','SI','HR'].filter(k => C[k] && nodes.includes(k));
       const map = $('#map'); map.setAttribute('viewBox', `0 0 ${E.w} ${E.h}`);
       map.innerHTML = `${E.countries.map(c => `<path class="land ${eu.has(c.iso) ? 'eu' : ''} ${c.iso==='LT'?'ltc':''}" d="${c.d}"/>`).join('')}
         ${arcs}
-        ${lt1p}
         ${nodes.map(k => C[k] ? `<circle class="node ${k==='LT'?'lt':''}" cx="${C[k][0]}" cy="${C[k][1]}" r="${k==='LT'?4:3}"/>` : '').join('')}
         ${labels.map(k => `<text class="cname" x="${C[k][0]+6}" y="${C[k][1]-6}">${N[k]}</text>`).join('')}
         <g class="best"><circle class="ring" cx="${B.x}" cy="${B.y}" r="9"/><circle cx="${B.x}" cy="${B.y}" r="5" fill="#fcd34d"/>
           <text x="${B.x-10}" y="${B.y+22}" text-anchor="end">Least-haul point</text>
           <text x="${B.x-10}" y="${B.y+36}" text-anchor="end" style="font-weight:400;fill:#cbb878">~${B.lon}° E, ${B.lat}° N</text></g>`;
     };
+    const prodBox = $('#flowprod');
+    const PRODS = [['all','All products'],['roundwood','Roundwood'],['sawnwood','Sawnwood'],['chips','Chips & fuelwood']];
     if (prodBox) {
       prodBox.innerHTML = PRODS.map(([id,l]) => `<button type="button" data-prod="${id}" class="${id==='all'?'on':''}">${l}</button>`).join('');
       prodBox.addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
         prod = b.dataset.prod;
         prodBox.querySelectorAll('button').forEach(x => x.classList.toggle('on', x===b));
-        drawFlows();
+        setCopy(); drawFlows();
       });
     }
+    const thBox = $('#flowth');
+    if (thBox) {
+      thBox.innerHTML = `<button type="button" data-th="${THRESH_HI}" class="on">≥ ${Math.round(THRESH_HI/1000)} kt</button><button type="button" data-th="${THRESH_LO}">≥ ${Math.round(THRESH_LO/1000)} kt</button>`;
+      thBox.addEventListener('click', e => {
+        const b = e.target.closest('button'); if (!b) return;
+        thresh = +b.dataset.th;
+        thBox.querySelectorAll('button').forEach(x => x.classList.toggle('on', x===b));
+        setCopy(); drawFlows();
+      });
+    }
+    setCopy();
     drawFlows();
+    $('#fsrc').textContent = E.sources.join(' ');
   } else {
     $('#flowLead').textContent = `${mt(S.total_t)} million tonnes of roundwood crossed EU borders in 2024.`;
     $('#stats').innerHTML = '';
   }
 
-  // ---------- 03 · clearance gallery
+  // ---------- 03 · one zoomable clearance map, swipe + auto-tour
   const PERU = [
-    { id: 'ata', tab: 'Atahualpa, Peru', thumb: 'assets/atahualpa_after.jpg', b: 'assets/atahualpa_before.jpg', a: 'assets/atahualpa_after.jpg',
-      bl: '23 Jul 2017', al: '26 Sep 2019', badge: 'RED', vt: 'Papers say harvested. The forest is still there.',
+    { id: 'ata', tab: 'Atahualpa, Peru', thumb: 'assets/atahualpa_after.jpg',
+      vt: 'Papers say harvested. The forest is still there.',
       vs: 'Permit revoked by OSINFOR. 1,884 m³ moved without authorisation.',
-      copy: 'This is timber laundering. A permit in Loreto said a volume had been harvested from this forest. The satellite shows the trees still standing, so the wood that travelled on that paperwork came from somewhere else — a forest cut without a permit.',
+      copy: 'A permit in Loreto said a volume had been harvested from this forest. The satellite shows the trees still standing, so the wood that travelled on that paperwork came from somewhere else — a forest cut without a permit.',
       src: 'Sentinel-2, 23 Jul 2017 / 26 Sep 2019 · OSINFOR, permit 16-LOR-SL/PER-FMC-2016-003' },
-    { id: 'vq', tab: 'Arco Iris, Peru', thumb: 'assets/vq_after.jpg', b: 'assets/vq_before.jpg', a: 'assets/vq_after.jpg',
-      bl: '12 Sep 2015', al: '1 Aug 2017', badge: 'RED', vt: 'Papers say harvested. No logging seen.',
+    { id: 'vq', tab: 'Arco Iris, Peru', thumb: 'assets/vq_after.jpg',
+      vt: 'Papers say harvested. No logging seen.',
       vs: 'Sanctioned by OSINFOR. 744 m³ moved without authorisation.',
-      copy: 'Same pattern, a second permit: the paperwork claimed a harvest, inspectors found the trees still standing, and the satellite agrees. The declared volume was laundered from a forest that was never authorised.',
+      copy: 'Same pattern, a second permit: the paperwork claimed a harvest, inspectors found the trees still standing, and the satellite agrees.',
       src: 'Landsat 8, 12 Sep 2015 / 1 Aug 2017 · OSINFOR, permit 16-MAY/C-D-009-14' },
-    { id: 'ctl', tab: 'Ucayali, Peru', thumb: 'assets/control_after.jpg', b: 'assets/control_before.jpg', a: 'assets/control_after.jpg',
-      bl: '12 Sep 2023', al: '11 Sep 2024', badge: 'OK', vt: 'Papers say harvested. Space agrees.',
+    { id: 'ctl', tab: 'Ucayali, Peru', thumb: 'assets/control_after.jpg',
+      vt: 'Papers say harvested. Space agrees.',
       vs: 'OSINFOR found the volumes justified. This is what honest looks like.',
       copy: 'In Ucayali the permit says logging and the satellite shows logging. Nothing to flag.',
       src: 'Sentinel-2, 12 Sep 2023 / 11 Sep 2024 · OSINFOR, permit 25-PUC/C-DE-CPC/002-12' },
   ];
-  $('#cases').innerHTML = PERU.map((c, i) => `<button class="case" role="tab" data-case="${c.id}"><img src="${c.thumb}" alt=""><span>${c.tab}</span></button>`).join('');
+  const peruBox = $('#peru');
+  if (peruBox) peruBox.innerHTML = PERU.map(c => `<article><img src="${c.thumb}" alt=""><div><h4>${c.tab}</h4><p><b>${c.vt}</b> ${c.vs} ${c.copy}</p><div class="src">${c.src}</div></div></article>`).join('');
 
-  const setSlider = (b, a, bl, al, pix, sqr) => {
-    const ba = $('#ba');
-    ba.classList.toggle('pix', !!pix); ba.classList.toggle('sqr', sqr !== false);
-    $('#baB').src = b; $('#baA').src = a; $('#baB').alt = bl; $('#baA').alt = al;
-    $('#blB').textContent = bl; $('#blA').textContent = al;
-  };
-  const drawPolys = (region, selected) => {
-    const svg = $('#baPoly'); if (!svg || !region) { if (svg) svg.innerHTML = ''; return; }
-    const [w, h] = region.img || [1400, 1400];
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    svg.innerHTML = region.clearings.map(c => {
-      const d = 'M' + c.ring.map(p => p.join(',')).join('L') + 'Z';
-      const on = selected && selected.id === c.id;
-      const col = c.lt1 ? '#ff6b6b' : on ? '#fff' : '#00e8e8';
-      const sw = c.lt1 || on ? 4 : 2.2;
-      return `<path data-id="${c.id}" d="${d}" fill="${on ? 'rgba(255,255,255,.12)' : 'none'}" stroke="${col}" stroke-width="${sw}" vector-effect="non-scaling-stroke"/>`;
-    }).join('');
-  };
+  const modal = $('#launder');
+  const openModal = () => { if (!modal) return; modal.hidden = false; $('#launderx')?.focus(); };
+  const closeModal = () => { if (!modal) return; modal.hidden = true; };
+  $('#howlink')?.addEventListener('click', openModal);
+  $('#launderx')?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
 
-  let cmap, region, selected;
   const CL = window.CLEARINGS;
-  const showClearing = (c) => {
+  const capEl = $('#tourcap');
+  const swipe = $('#swipe');
+  let cmap, region, selected, beforeLayer, afterLayer, polyLayer, tourTimer, touring = false, userStopped = false, programmatic = false;
+
+  const setSwipe = pct => {
+    const x = Math.max(0, Math.min(100, pct));
+    if (swipe) swipe.style.setProperty('--x', x + '%');
+    const pane = cmap && cmap.getPane('afterPane');
+    if (pane) pane.style.clipPath = `inset(0 0 0 ${x}%)`;
+  };
+
+  const stopTour = () => {
+    touring = false;
+    if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
+  };
+
+  const showCaption = c => {
+    if (!capEl || !region || !c) { if (capEl) capEl.hidden = true; return; }
+    const ha = c.ha >= 10 ? c.ha.toFixed(1) : c.ha.toFixed(2);
+    const dates = `${fmtDate(region.dates[0])} – ${fmtDate(region.dates[1])}`;
+    const lt1 = c.lt1 ? `<div class="lt1line">LT1: paperwork claims 2,144 m³, satellite shows 990 m³</div>` : '';
+    capEl.innerHTML = `<b>${ha} ha</b><div class="subc">${shortName(region)} · ${dates}</div>${lt1}`;
+    capEl.hidden = false;
+  };
+
+  const stylePoly = (layer, c, on) => {
+    layer.setStyle({
+      color: c.lt1 ? '#ff6b6b' : on ? '#fff' : '#00e8e8',
+      weight: c.lt1 || on ? 2.6 : 1.6,
+      fillColor: c.lt1 ? '#ff6b6b' : '#00e8e8',
+      fillOpacity: on ? 0.16 : 0.06,
+      opacity: 0.95
+    });
+  };
+
+  const visit = (c, fly) => {
     selected = c;
-    if (!region) return;
-    drawPolys(region, c);
-    const ha = c.ha.toFixed(c.ha >= 10 ? 1 : 2);
-    $('#vt').textContent = c.lt1 ? `LT1 · ${ha} ha. This is our case.` : `${ha} ha clearing`;
-    const hans = c.hansen ? ` Hansen also recorded loss here in ${c.hansen}.` : ' This cut is after the latest Hansen map (loss through 2024).';
-    $('#vs').textContent = `Detected by Sentinel-2 NDVI/NBR change.${hans} Permit: not checked.`;
-    $('#psrc').textContent = `Sentinel-2, ${fmtDate(region.dates[0])} / ${fmtDate(region.dates[1])} · ${region.width_km} × ${region.width_km} km · ${region.name}`;
-    $('#vb').className = 'vbadge';
-    document.querySelectorAll('.citem').forEach(el => el.classList.toggle('on', el.dataset.id === c.id));
-    if (cmap && c.lat) cmap.setView([c.lat, c.lon], Math.max(cmap.getZoom(), 13), { animate: true });
-  };
-  const fmtDate = s => {
-    const [y,m,d] = s.split('-').map(Number);
-    return `${d} ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${y}`;
-  };
-  const loadRegion = (id) => {
-    if (!CL || !CL.regions) return;
-    region = CL.regions.find(r => r.id === id) || CL.regions[0];
-    document.querySelectorAll('#regions .case, #regions .region').forEach(b => b.classList.toggle('on', b.dataset.region === region.id));
-    setSlider(region.before, region.after, fmtDate(region.dates[0]), fmtDate(region.dates[1]), false, false);
-    const [iw, ih] = region.img || [1400,1400];
-    $('#ba').style.setProperty('--ar', iw+' / '+ih);
-    $('#pcopy').textContent = `${region.n} clearings, ${region.ha} ha, in a ${region.width_km} km view of ${region.name}, ${fmtDate(region.dates[0])} to ${fmtDate(region.dates[1])}.`;
-    $('#pgstats').innerHTML = `<b>${region.n}</b> clearings · <b>${region.ha} ha</b> · ${region.name} · ${fmtDate(region.dates[0])} – ${fmtDate(region.dates[1])}`;
-    $('#clist').innerHTML = region.clearings.map(c => `<button class="citem" data-id="${c.id}"><span class="cha">${c.ha.toFixed(c.ha>=10?1:2)} ha</span><span>${c.lt1 ? 'LT1 · our case' : (c.hansen ? 'Hansen '+c.hansen : 'new since 2024')}</span></button>`).join('');
-    const lt1 = region.clearings.find(c => c.lt1) || region.clearings[0];
-    showClearing(lt1);
-    // map
-    const el = $('#clearmap');
-    if (window.L && el) {
-      if (cmap) { cmap.remove(); cmap = null; }
-      const [w,s,e,n] = region.bbox;
-      cmap = window.L.map(el, { zoomControl: false, scrollWheelZoom: false, attributionControl: true });
-      window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-        maxZoom: 17, attribution: 'Tiles © Esri · imagery for context; clearings from Sentinel-2'
-      }).addTo(cmap);
-      const layers = [];
-      region.clearings.forEach(c => {
-        const latlngs = c.ll.map(([lo,la]) => [la, lo]);
-        const poly = window.L.polygon(latlngs, { color: c.lt1 ? '#ff6b6b' : '#00e8e8', weight: 2, fillOpacity: 0.08 });
-        poly.on('click', () => showClearing(c));
-        poly.addTo(cmap); layers.push(poly);
-      });
-      cmap.fitBounds([[s,w],[n,e]], { padding: [16,16] });
-      new ResizeObserver(() => cmap && cmap.invalidateSize()).observe(el);
+    if (polyLayer) polyLayer.eachLayer(l => stylePoly(l, l._clearing, l._clearing === c));
+    showCaption(c);
+    if (cmap && fly !== false) {
+      programmatic = true;
+      const z = c.ha >= 3 ? 14 : 15;
+      cmap.flyTo([c.lat, c.lon], z, { duration: RM ? 0 : 1.6 });
+      cmap.once('moveend', () => { programmatic = false; });
     }
   };
-  if (CL && CL.regions && CL.regions.length) {
-    $('#regions').innerHTML = CL.regions.map((r,i) => `<button class="region ${i?'':'on'}" data-region="${r.id}">${r.name}</button>`).join('');
-    $('#regions').addEventListener('click', e => { const b = e.target.closest('[data-region]'); if (b) loadRegion(b.dataset.region); });
-    $('#clist').addEventListener('click', e => { const b = e.target.closest('[data-id]'); if (b && region) { const c = region.clearings.find(x => x.id === b.dataset.id); if (c) showClearing(c); } });
-    loadRegion(CL.regions[0].id);
-  } else {
-    // fallback: the 4 km LT1 slider, until clearings.js is ready
-    setSlider('assets/lt1_wide_after.jpg','assets/lt1_wide_after.jpg','7 Sep 2025','29 Jun 2026', false, true);
-    $('#baB').src = 'assets/lt1_wide_before.jpg';
-  }
-  $('#cases').addEventListener('click', e => {
-    const b = e.target.closest('.case'); if (!b) return;
-    const c = PERU.find(x => x.id === b.dataset.case); if (!c) return;
-    document.querySelectorAll('#cases .case').forEach(x => x.classList.toggle('on', x===b));
-    setSlider(c.b, c.a, c.bl, c.al, false, true);
-    drawPolys(null);
-    $('#vt').textContent = c.vt; $('#vs').textContent = c.vs; $('#psrc').textContent = c.src;
-    $('#vb').className = 'vbadge ' + (c.badge === 'OK' ? 'ok' : '');
-    $('#pcopy').textContent = c.copy;
-  });
 
-  // ---------- reveals + slider
+  const tourOrder = list => {
+    if (!list.length) return [];
+    const left = list.slice();
+    const start = left.find(c => c.lt1) || left.slice().sort((a,b) => b.ha - a.ha)[0];
+    const out = [];
+    let cur = start;
+    while (left.length) {
+      const i = left.indexOf(cur);
+      if (i >= 0) left.splice(i, 1);
+      out.push(cur);
+      if (!left.length) break;
+      cur = left.reduce((best, c) => {
+        const d = (c.lat - cur.lat) ** 2 + (c.lon - cur.lon) ** 2;
+        const bd = (best.lat - cur.lat) ** 2 + (best.lon - cur.lon) ** 2;
+        return d < bd ? c : best;
+      });
+    }
+    return out;
+  };
+
+  const frameRegion = (animate) => {
+    if (!cmap || !region) return;
+    const [w,s,e,n] = region.bbox;
+    programmatic = true;
+    cmap.invalidateSize();
+    cmap.fitBounds([[s, w],[n, e]], { padding: [28, 28], animate: !!animate, duration: 1.1 });
+    cmap.once('moveend', () => { programmatic = false; });
+  };
+
+  const overviewCap = () => {
+    if (!capEl || !region) return;
+    capEl.innerHTML = `<b>${region.ha} ha</b><div class="subc">${region.n} clearings · ${shortName(region)} · ${fmtDate(region.dates[0])} – ${fmtDate(region.dates[1])}</div>`;
+    capEl.hidden = false;
+  };
+
+  const startTour = () => {
+    stopTour();
+    if (!region || !cmap) return;
+    frameRegion(!RM);
+    overviewCap();
+    if (RM || userStopped) return;
+    const order = tourOrder(region.clearings);
+    if (!order.length) return;
+    touring = true;
+    let i = 0;
+    const step = () => {
+      if (!touring) return;
+      visit(order[i], true);
+      i = (i + 1) % order.length;
+      tourTimer = setTimeout(step, 4000 + 1600);
+    };
+    tourTimer = setTimeout(step, 2800);
+  };
+
+  const loadRegion = (id, opts = {}) => {
+    if (!CL || !CL.regions) return;
+    const next = CL.regions.find(r => r.id === id) || CL.regions[0];
+    const restartTour = !opts.keepTourState;
+    if (restartTour) userStopped = false;
+    region = next;
+    document.querySelectorAll('#regions button').forEach(b => b.classList.toggle('on', b.dataset.region === region.id));
+    $('#blB').textContent = fmtDate(region.dates[0]);
+    $('#blA').textContent = fmtDate(region.dates[1]);
+    const allN = CL.regions.reduce((s, r) => s + r.n, 0);
+    const allHa = CL.regions.reduce((s, r) => s + r.ha, 0);
+    $('#pgstats').innerHTML = `<b>${allN}</b> clearings · <b>${allHa.toFixed(1)} ha</b> across ${CL.regions.map(r => r.name.split(',')[0]).join(' and ')}`;
+
+    const [w,s,e,n] = region.bbox;
+    const bounds = window.L.latLngBounds([[s, w],[n, e]]);
+    if (beforeLayer) cmap.removeLayer(beforeLayer);
+    if (afterLayer) cmap.removeLayer(afterLayer);
+    if (polyLayer) cmap.removeLayer(polyLayer);
+    beforeLayer = window.L.imageOverlay(region.before, bounds, { pane: 'beforePane', opacity: 1, interactive: false });
+    afterLayer = window.L.imageOverlay(region.after, bounds, { pane: 'afterPane', opacity: 1, interactive: false });
+    beforeLayer.addTo(cmap);
+    afterLayer.addTo(cmap);
+    polyLayer = window.L.layerGroup();
+    region.clearings.forEach(c => {
+      const latlngs = c.ll.map(([lo, la]) => [la, lo]);
+      const poly = window.L.polygon(latlngs, { pane: 'polyPane', color: c.lt1 ? '#ff6b6b' : '#00e8e8', weight: 1.6, fillOpacity: 0.06 });
+      poly._clearing = c;
+      poly.on('click', () => { userStopped = true; stopTour(); visit(c, true); });
+      poly.addTo(polyLayer);
+    });
+    polyLayer.addTo(cmap);
+    setSwipe(50);
+    if (restartTour) startTour();
+    else {
+      programmatic = true;
+      cmap.fitBounds(bounds, { padding: [28, 28], animate: !RM });
+      cmap.once('moveend', () => { programmatic = false; });
+    }
+  };
+
+  const el = $('#clearmap');
+  if (window.L && el && CL && CL.regions) {
+    cmap = window.L.map(el, { zoomControl: false, scrollWheelZoom: true, attributionControl: true, zoomSnap: 0.25 });
+    window.L.control.zoom({ position: 'topright' }).addTo(cmap);
+    window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 18, attribution: 'Tiles © Esri · clearings from Sentinel-2'
+    }).addTo(cmap);
+    cmap.createPane('beforePane');
+    cmap.createPane('afterPane');
+    cmap.createPane('polyPane');
+    cmap.getPane('beforePane').style.zIndex = 401;
+    cmap.getPane('afterPane').style.zIndex = 402;
+    cmap.getPane('afterPane').classList.add('after-pane');
+    cmap.getPane('polyPane').style.zIndex = 450;
+    cmap.getPane('polyPane').style.pointerEvents = 'auto';
+
+    const onUser = () => {
+      if (programmatic) return;
+      if (touring) { userStopped = true; stopTour(); }
+    };
+    cmap.on('dragstart', onUser);
+    cmap.on('zoomstart', onUser);
+    cmap.on('mousedown', onUser);
+    el.addEventListener('wheel', onUser, { passive: true });
+    el.addEventListener('touchstart', onUser, { passive: true });
+
+    const hit = $('#swipehit');
+    let dragging = false;
+    const pctFromEvent = ev => {
+      const r = el.getBoundingClientRect();
+      const x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
+      return (x / r.width) * 100;
+    };
+    const down = ev => { dragging = true; userStopped = true; stopTour(); setSwipe(pctFromEvent(ev)); ev.preventDefault(); };
+    const move = ev => { if (!dragging) return; setSwipe(pctFromEvent(ev)); ev.preventDefault(); };
+    const up = () => { dragging = false; };
+    hit?.addEventListener('pointerdown', down);
+    addEventListener('pointermove', move);
+    addEventListener('pointerup', up);
+    addEventListener('pointercancel', up);
+
+    $('#regions').innerHTML = CL.regions.map((r, i) => `<button type="button" class="${i ? '' : 'on'}" data-region="${r.id}" role="tab">${r.name.split(',')[0]}</button>`).join('');
+    $('#regions').addEventListener('click', e => {
+      const b = e.target.closest('[data-region]'); if (!b) return;
+      loadRegion(b.dataset.region);
+    });
+
+    new ResizeObserver(() => { cmap.invalidateSize(); setSwipe(parseFloat(getComputedStyle(swipe).getPropertyValue('--x')) || 50); }).observe(el);
+
+    // Frame the map when it first has a real size / enters view (Leaflet tiles stay blank if inited at 0×0).
+    let booted = false;
+    const boot = () => {
+      if (booted) { frameRegion(false); return; }
+      booted = true;
+      loadRegion(CL.regions[0].id);
+    };
+    const root = $('#protect');
+    const ioStart = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { boot(); ioStart.disconnect(); }
+    }, { threshold: 0.2 });
+    if (root) ioStart.observe(root);
+    else boot();
+  }
+
+  // ---------- reveals
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
   document.querySelectorAll('.reveal').forEach(el => RM ? el.classList.add('in') : io.observe(el));
-  document.querySelectorAll('.ba input').forEach(inp => inp.addEventListener('input', () => inp.parentElement.style.setProperty('--x', inp.value + '%')));
 })();
