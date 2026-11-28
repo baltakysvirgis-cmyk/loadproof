@@ -419,5 +419,8 @@ def plots_tab(plots, wb, results, names):
 if waybill:
     st.markdown(PHONE_CSS, unsafe_allow_html=True)
     phone_page(waybill)
+elif (st.query_params.get("pitch") or st.query_params.get("demo")) and st.query_params.get("full") is None:
+    import pitch_mode  # ?pitch=1 or ?demo=1 -> keynote screens; ?demo=1&full=1 -> full dashboard
+    pitch_mode.render(phone_url)
 else:
     dashboard()
