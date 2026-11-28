@@ -132,10 +132,10 @@ function kpis() {
   const items = [
     ['Loads checked', fmt(k.loads_checked), 'against satellite evidence'],
     ['Loads flagged', fmt(k.red_waybills), `${fmt(k.m3_flagged)} m³ of wood in question`, 'text-amber-300'],
-    ['LT1 wood wallet', `${sgn(LT1.balance_m3)}<span class="text-xl text-slate-500 font-semibold"> m³</span>`, 'claimed minus what the forest could yield', 'text-red-400'],
+    ['LT1 wallet', `${sgn(LT1.balance_m3)}<span class="text-sm sm:text-sm sm:text-xl text-slate-500 font-semibold"> m³</span>`, 'claimed minus what the forest could yield', 'text-red-400'],
   ];
-  return `<div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">${items.map(([l, v, s, c]) => `
-    <div class="card px-5 py-4"><div class="text-[13px] text-slate-400 font-medium">${l}</div><div class="kpi-val mt-1.5 ${c || ''}">${v}</div><div class="text-[12.5px] text-slate-500 mt-1">${s}</div></div>`).join('')}</div>`;
+  return `<div class="grid grid-cols-3 gap-2 sm:gap-3.5">${items.map(([l, v, s, c]) => `
+    <div class="card px-3 sm:px-5 py-3 sm:py-4"><div class="text-[11.5px] sm:text-[11.5px] sm:text-[13px] text-slate-400 font-medium">${l}</div><div class="kpi-val mt-1 sm:mt-1.5 ${c || ''}">${v}</div><div class="hidden sm:block hidden sm:block text-[12.5px] text-slate-500 mt-1">${s}</div></div>`).join('')}</div>`;
 }
 const ONE = { plan: 'Spot stress and fire risk early', harvest: 'Cut on frozen, dry ground', transport: 'Check every load against the satellite', market: 'Proof of origin for EU buyers', replant: 'Prove the forest grows back' };
 function ecosystem() {
@@ -249,7 +249,7 @@ const VIEWS = {
         <div class="mt-3.5">${sevChip(bad ? 'critical' : 'ok')}</div>
         <div class="text-white font-semibold text-[16px] mt-2.5 leading-snug">${bad ? 'Papers say harvested. Satellite shows no logging.' : 'Papers say harvested. Satellite confirms it.'}</div>
         <div class="text-[13px] text-slate-500 mt-1">${esc((c.country || '').split('(')[0])}</div></div>`; }).join('')}</div>
-      <div class="mt-8">${secTitle('Alerts')}${feedHTML('authority')}</div>`);
+      `);
   },
   settings() {
     const row = (t, s, on) => `<div class="flex items-center justify-between py-4 border-b border-white/5"><div><div class="text-white text-[15px] font-medium">${t}</div><div class="text-[13px] text-slate-500">${s}</div></div><div class="switch ${on ? 'on' : ''}" style="${on ? 'background:#16a34a' : ''}"></div></div>`;
@@ -299,7 +299,7 @@ function evidenceBody(p, a, inline) {
   const r = D.lt1.radar, imgs = D.lt1.images;
   const max = Math.max(p.deposit_m3, p.withdrawn_m3) || 1;
   const bad = p.anchor_ok === false;
-  return `<div class="grid md:grid-cols-[1.05fr_1fr] gap-5 items-start">
+  return `<div class="grid ${inline ? 'md:grid-cols-[minmax(0,430px)_1fr]' : 'md:grid-cols-[1.05fr_1fr]'} gap-5 items-start">
       <div>${slider(imgs.before, imgs.after, 'BEFORE · SEP 2025', 'AFTER · SEP 2026')}<div class="text-[11.5px] text-slate-500 mt-2">Sentinel-2, LT1 Kazlų Rūda. Drag to compare.</div></div>
       <div class="space-y-3">${fact(`${p.cut_ha} ha`, 'cut from the forest')}
         ${fact(`18–21 Dec 2025`, 'cut dated by radar')}${fact(`${fmt(p.deposit_m3)} m³`, 'most wood this cut can yield')}</div></div>
