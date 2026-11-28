@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" class="h-full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forest OS · one platform for the whole forest lifecycle</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%2322c55e%27/%3E%3Cpath fill=%27%23052e16%27 d=%27M12 3 7 10h3l-4 6h4l-3 5h10l-3-5h4l-4-6h3z%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'], mono: ['JetBrains Mono', 'ui-monospace'] },
+  colors: { ink: { 950: '#07090c', 900: '#0b0f14', 850: '#0f141b', 800: '#131a22', 700: '#1b2430', 600: '#273241', 500: '#3a4757' },
+            moss: { 300: '#86efac', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a' } } } } };
+</script>
+<link rel="stylesheet" href="assets/app.css?v=5">
+</head>
+<body class="h-full bg-ink-950 text-slate-200 font-sans antialiased">
+<div id="app" class="flex h-full">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="hidden lg:flex w-64 shrink-0 flex-col border-r border-white/5 bg-ink-900/80 backdrop-blur">
+    <div class="flex items-center gap-2.5 px-5 h-16 border-b border-white/5">
+      <div class="logo-mark"><svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></div>
+      <div>
+        <div class="text-[15px] font-bold tracking-tight text-white leading-none">Forest OS</div>
+        <div class="text-[11px] text-slate-500 mt-1">Demo forest enterprise</div>
+      </div>
+    </div>
+    <nav id="nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-0.5 text-[13.5px]"></nav>
+    <div class="p-4 border-t border-white/5 text-[11px] text-slate-500 leading-relaxed">
+      Real Sentinel data · synthetic waybills · demo<br>
+      <span class="text-slate-600">CASSINI Hackathon 2026 · Team Bim Bam Bum</span>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top bar -->
+    <header class="h-16 shrink-0 flex items-center gap-3 px-4 lg:px-6 border-b border-white/5 bg-ink-900/60 backdrop-blur sticky top-0 z-20">
+      <button id="menuBtn" class="lg:hidden p-2 -ml-2 rounded-lg hover:bg-white/5" aria-label="Menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="lg:hidden flex items-center gap-2 font-bold text-white"><div class="logo-mark sm"><svg viewBox="0 0 24 24" class="w-4 h-4"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></div>Forest OS</div>
+      <div class="hidden md:flex items-center flex-1 max-w-md relative">
+        <svg class="w-4 h-4 absolute left-3 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Search plots, waybills, alerts…  ( / )" class="w-full bg-ink-800 border border-white/5 rounded-lg pl-9 pr-3 py-2 text-sm placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-moss-500/40">
+      </div>
+      <div class="flex-1 md:hidden"></div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="chip-live"><span class="pulse"></span>Live <span class="text-slate-500 font-normal hidden sm:inline">· replay</span></span>
+        <span id="satStatus" class="hidden xl:inline-flex chip-muted"></span>
+        <div class="hidden sm:flex w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 items-center justify-center text-[11px] font-bold text-ink-950">PT</div>
+      </div>
+    </header>
+
+    <main id="view" class="flex-1 overflow-y-auto"></main>
+  </div>
+</div>
+
+<!-- Mobile nav drawer -->
+<div id="mnav" class="fixed inset-0 z-40 hidden">
+  <div class="absolute inset-0 bg-black/60" data-close></div>
+  <div class="absolute left-0 top-0 bottom-0 w-72 bg-ink-900 border-r border-white/5 p-3 overflow-y-auto" id="mnavInner"></div>
+</div>
+
+<!-- Detail drawer -->
+<div id="overlay" class="fixed inset-0 z-30 bg-black/50 backdrop-blur-[2px] hidden"></div>
+<aside id="drawer" class="fixed z-40 top-0 right-0 h-full w-full md:w-[720px] xl:w-[780px] bg-ink-900 border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 ease-out overflow-y-auto"></aside>
+
+<div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js?v=5"></script>
+<script src="assets/app.js?v=5"></script>
+</body>
+</html>
