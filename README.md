@@ -46,6 +46,17 @@ python -m venv .venv
 QR link, connect the laptop to a phone hotspot (or turn on Windows Mobile Hotspot) and put the phones on that.
 To point the QR codes somewhere else: `.\run_demo.ps1 -Url https://your-demo-url`.
 
+### Printed waybills
+
+```powershell
+.\.venv\Scripts\python.exe make_waybills_pdf.py --demo
+```
+
+This writes `out/waybills_demo.pdf`: 8 waybills on 2 pages, covering every verdict (LT1 backdated, normal and over capacity,
+plus GREEN, YELLOW, RED pre-cut and RED no-cut). Drop `--demo` to print all 135. The QR codes use the laptop's current
+Wi-Fi IP, which changes at the venue or on a hotspot, so **re-run this once you're on the demo network** and
+then print. To use a fixed URL instead: `--base-url http://<ip>:8501`.
+
 ## Files
 
 | File | What it does |
