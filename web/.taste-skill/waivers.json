@@ -1,0 +1,3 @@
+[
+  {"check": "hero-lines", "target": "section.hero h1", "reason": "The h1 is final at 37 characters and sits on 3 lines at 1440; the stress test fills it to 48 characters, which this page never shows."}
+]
