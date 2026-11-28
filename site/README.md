@@ -9,3 +9,9 @@ One platform for the whole forest lifecycle (plan & health → harvest → trans
 * Every number comes from data.js (exported from ledger/wallet/harvest/beetle/kineis/real_cases). Alerts tagged "demo" have no real data behind them yet.
 * The evidence-chain toggle re-computes a SHA-256 chain in the browser (crypto.subtle).
 * Real Sentinel data · synthetic waybills · demo.
+
+## Kinéis IoT (v3)
+The Overview hero and the "Sensors" page show the first REAL Kinéis packet (device 217538, KIM1 kit, received 28 Nov 2026, window 17:31-18:31 Vilnius):
+temperature -1 °C, humidity 58 %, pressure 1035 hPa, light 0 (dark), sound 120, potentiometer 255. Constant lives in `build_data.py` (`iot`).
+Kinéis facts (25 LEO nanosatellites at 650 km, 20 ground stations, global coverage, no cellular needed, ~20 min average latency) come from kineis.com and a CNES poster.
+Fire-heat and log-pile alerts are demo. Cost per sensor is TBD (no pricing invented).

@@ -1,4 +1,20 @@
 {
+ "iot": {
+  "device_id": "217538",
+  "kit": "KIM1 kit",
+  "sketch": "official Cassini_Example_Sketch",
+  "payload_bytes": 23,
+  "interval_s": 60,
+  "packets_confirmed": 1,
+  "received": "2026-11-28",
+  "window": "17:31-18:31 Europe/Vilnius",
+  "temp_c": -1,
+  "humidity_pct": 58,
+  "pressure_hpa": 1035,
+  "light": 0,
+  "sound": 120,
+  "pot": 255
+ },
  "generated": "2026-11-28",
  "labels": "Real Sentinel data · synthetic waybills · demo",
  "plots": [

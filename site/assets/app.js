@@ -15,6 +15,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // ------------------------------------------------------------------ modules
 const MODULES = [
   { id: 'overview', name: 'Overview', icon: 'M3 12l9-8 9 8M5 10v10h14V10' },
+  { label: 'Our sensors' },
+  { id: 'sensors', name: 'Sensors', sub: 'Kinéis IoT', icon: 'M4 20 20 4M14 4h6v6M4 12a8 8 0 018 8M4 6a14 14 0 0114 14' },
   { label: 'Forest lifecycle' },
   { id: 'plan', step: 1, name: 'Plan & health', icon: 'M12 3v18M5 10l7-7 7 7' },
   { id: 'harvest', step: 2, name: 'Harvest', icon: 'M3 21h18M6 21V10l6-5 6 5v11' },
@@ -48,14 +50,19 @@ add({ id: 'lt1-overdraft', top: true, sev: 'critical', module: 'transport', plot
   sub: `Waybills claim ${fmt(LT1.claimed_m3)} m³. The satellite says at most ${fmt(LT1.deposit_m3)}.`, sources: ['Sentinel-2', 'Sentinel-1', 'Waybill'] });
 add({ id: 'W-1001', top: true, sev: 'critical', module: 'transport', plot: 'LT1', kind: 'lt1', waybill: 'W-1001', time: W1001.date,
   title: 'Load before cut detected · W‑1001', sub: `Dated ${dshort(W1001.date)}, but the forest was still standing in November.`, sources: ['Sentinel-2', 'Waybill'] });
-if (dup) add({ id: 'dup', top: true, sev: 'critical', module: 'transport', plot: dup[1].plot, kind: 'lt1', waybill: dup[1].waybill, time: dup[1].date,
+if (dup) add({ id: 'dup', sev: 'critical', module: 'transport', plot: dup[1].plot, kind: 'lt1', waybill: dup[1].waybill, time: dup[1].date,
   title: `Waybill reused: ${dup[1].waybill.replace('-', '‑')} copies ${dup[0].waybill.replace('-', '‑')}`, sub: 'Same truck, same day, same volume, presented twice.', sources: ['Waybill'] });
 const hs = today ? today.status : 'YELLOW';
 add({ id: 'harvest-lt1', top: true, sev: hs === 'GREEN' ? 'ok' : hs === 'RED' ? 'critical' : 'warning', module: 'harvest', plot: 'LT1', kind: 'harvest', time: today?.date,
   title: hs === 'GREEN' ? 'Harvest window open: ground is firm' : 'Harvest window: ground not frozen, soil-damage risk',
   sub: D.lt1.harvest?.recommendation || '', sources: ['Open-Meteo', 'Sentinel-1'] });
-add({ id: 'fire-demo', top: true, sev: 'warning', module: 'plan', kind: 'fire', time: D.generated, demo: true,
-  title: 'Fire risk high: Plot B (thermal + IoT)', sub: 'Example alert type. No live fire sensors yet.', sources: ['Landsat thermal', 'Kinéis IoT', 'Weather'] });
+const IOT = D.iot, tf = v => String(v).replace('-', '\u2212');
+add({ id: 'iot-frost', top: true, iot: true, real: true, sev: 'info', module: 'harvest', plot: null, kind: 'iot', time: IOT.received,
+  title: `Cold ground signal: ${tf(IOT.temp_c)} °C, ${IOT.humidity_pct} % humidity`, sub: 'Real reading from our satellite sensor. If it stays below 0 °C, frozen ground means lower-impact harvest.', sources: ['Kinéis IoT'] });
+add({ id: 'fire-demo', top: true, iot: true, sev: 'warning', module: 'plan', kind: 'iot-fire', time: null, demo: true,
+  title: 'Fire-heat sensor: temperature spike at Plot B', sub: 'Example alert. Heat from a ground sensor, confirmed by a thermal satellite.', sources: ['Kinéis IoT', 'Landsat thermal'] });
+add({ id: 'pile-demo', top: true, iot: true, sev: 'warning', module: 'transport', kind: 'iot-pile', time: null, demo: true,
+  title: 'Log pile alarm: movement and sound at the stump', sub: 'Example alert. A tag on the pile wakes up when it is moved.', sources: ['Kinéis IoT'] });
 add({ id: 'regrowth-lt1', top: true, sev: 'info', module: 'replant', plot: 'LT1', kind: 'regrowth', time: ndviLast.date,
   title: 'Regrowth watch: LT1 canopy not back yet', sub: `Greenness (NDVI) is ${ndviLast.ndvi.toFixed(2)}, was ${ndviPre ? ndviPre.toFixed(2) : '–'} before the cut.`, sources: ['Sentinel-2'] });
 add({ id: 'beetle-lt1', top: true, sev: D.lt1.beetle?.flag === 'GREEN' ? 'ok' : 'warning', module: 'plan', plot: 'LT1', kind: 'beetle', time: D.lt1.beetle?.last,
@@ -69,6 +76,8 @@ add({ id: 'control', sev: 'ok', module: 'authority', kind: 'peru', caseId: 'peru
 add({ id: 'eudr', sev: 'info', module: 'market', plot: 'LT1', kind: 'lt1', time: D.generated,
   title: 'EUDR evidence bundle ready for LT1', sub: 'Polygon, harvest dates and evidence chain in one file (demo format).', sources: ['EUDR'] });
 
+const CHIP = { 'iot-frost': 'Satellite IoT', 'fire-demo': 'Satellite IoT', 'pile-demo': 'Satellite IoT', 'harvest-lt1': 'Weather', dup: 'Waybill' };
+A.forEach(a => { a.chip = CHIP[a.id] || (a.module === 'transport' || a.module === 'market' ? 'Sentinel' : 'Sentinel'); });
 const SEV_ORDER = { critical: 0, warning: 1, info: 2, ok: 3 };
 const SEV_COLOR = { critical: '#ef4444', warning: '#f59e0b', info: '#38bdf8', ok: '#22c55e' };
 const SEV_LABEL = { critical: 'Critical', warning: 'Warning', info: 'Info', ok: 'OK' };
@@ -102,7 +111,7 @@ function alertCard(a) {
   const m = MOD[a.module];
   return `<div class="alert ${fresh.has(a.id) ? 'enter' : ''} ${current.alert === a.id ? 'selected' : ''}" style="--sev:${SEV_COLOR[a.sev]}" data-alert="${a.id}">
     <div class="flex-1 min-w-0">
-      <div class="flex items-center gap-2">${sevChip(a.sev)}<span class="text-[12px] text-slate-500 truncate">${m.name}</span>
+      <div class="flex items-center gap-2">${sevChip(a.sev)}<span class="text-[12px] text-slate-500 truncate">${m.name}</span><span class="tag ${a.chip === 'Satellite IoT' ? 'iot' : ''}">${a.chip}</span>${a.real ? '<span class="tag real">real</span>' : ''}
         ${fresh.has(a.id) ? '<span class="tag" style="color:#86efac;border-color:rgba(74,222,128,.3)">NEW</span>' : ''}
         ${a.demo ? '<span class="tag demo">demo</span>' : ''}<span class="ml-auto text-[12px] text-slate-500 tabular-nums shrink-0">${a.time ? dshort(a.time) : ''}</span></div>
       <div class="mt-2 text-[16px] font-semibold text-white leading-snug">${esc(a.title)}</div>
@@ -115,9 +124,9 @@ function feedList(module) {
   const q = filter.q.toLowerCase();
   const idx = id => A.findIndex(a => a.id === id);
   return arrived.map(id => A.find(a => a.id === id)).filter(a =>
-    (module ? a.module === module : a.top) && (module || filter.sev === 'all' || a.sev === filter.sev) &&
+    (module === 'sensors' ? a.iot : module ? a.module === module : a.top) && (module || filter.sev === 'all' || a.sev === filter.sev) &&
     (!q || (a.title + a.sub + (a.plot || '') + (a.waybill || '')).toLowerCase().includes(q)))
-    .sort((x, y) => (fresh.has(y.id) - fresh.has(x.id)) || SEV_ORDER[x.sev] - SEV_ORDER[y.sev] || idx(x.id) - idx(y.id));
+    .sort((x, y) => (!module && (!!y.real - !!x.real)) || (fresh.has(y.id) - fresh.has(x.id)) || SEV_ORDER[x.sev] - SEV_ORDER[y.sev] || idx(x.id) - idx(y.id));
 }
 function feedHTML(module) {
   const list = feedList(module);
@@ -138,6 +147,53 @@ function kpis() {
     <div class="card px-3 sm:px-5 py-3 sm:py-4"><div class="text-[11.5px] sm:text-[11.5px] sm:text-[13px] text-slate-400 font-medium">${l}</div><div class="kpi-val mt-1 sm:mt-1.5 ${c || ''}">${v}</div><div class="hidden sm:block hidden sm:block text-[12.5px] text-slate-500 mt-1">${s}</div></div>`).join('')}</div>`;
 }
 const ONE = { plan: 'Spot stress and fire risk early', harvest: 'Cut on frozen, dry ground', transport: 'Check every load against the satellite', market: 'Proof of origin for EU buyers', replant: 'Prove the forest grows back' };
+
+// ---- Kinéis IoT pieces
+const ICO = {
+  temp: 'M10 14.5V5a2 2 0 114 0v9.5a4 4 0 11-4 0Z',
+  hum: 'M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11Z',
+  pres: 'M4 15a8 8 0 0116 0M12 15l4-5',
+  light: 'M12 4v2M12 18v2M4 12h2M18 12h2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M6.3 17.7l1.4-1.4M16.3 7.7l1.4-1.4M12 9a3 3 0 100 6 3 3 0 000-6Z',
+  sound: 'M4 10v4h3l5 4V6L7 10H4ZM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11',
+  pot: 'M12 4a8 8 0 100 16 8 8 0 000-16ZM12 12l3-4',
+};
+const svgI = (d, c = 'w-4 h-4') => `<svg class="${c}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="${d}"/></svg>`;
+function sensorTiles(only, big) {
+  const T = [
+    ['temp', 'Temperature', tf(IOT.temp_c), '°C', 'text-cyan-300'],
+    ['hum', 'Humidity', IOT.humidity_pct, '%', ''],
+    ['pres', 'Pressure', IOT.pressure_hpa, 'hPa', ''],
+    ['light', 'Light', IOT.light, 'dark', ''],
+    ['sound', 'Sound', IOT.sound, 'raw', ''],
+    ['pot', 'Potentiometer', IOT.pot, 'raw', ''],
+  ].filter(t => !only || only.includes(t[0]));
+  return `<div class="grid grid-cols-3 gap-2 sm:gap-2.5 ${big ? 'flex-1 tgrid' : ''}">${T.map(([k, l, v, u, c]) => `
+    <div class="tile ${big ? 'tile-big' : ''}"><div class="flex items-center gap-1.5 text-[11.5px] sm:text-[12.5px] text-slate-400">${svgI(ICO[k], 'w-3.5 h-3.5 shrink-0')}<span class="truncate">${l === 'Temperature' ? '<span class="sm:hidden">Temp.</span><span class="hidden sm:inline">Temperature</span>' : l === 'Potentiometer' ? '<span class="sm:hidden">Pot.</span><span class="hidden sm:inline">Potentiometer</span>' : l}</span></div>
+      <div class="mt-1.5 text-[24px] sm:text-[30px] leading-none font-extrabold tracking-tight text-white tabular-nums ${c}">${v}<span class="text-[12px] sm:text-[13px] font-semibold text-slate-500 ml-1">${u}</span></div></div>`).join('')}</div>`;
+}
+const realBadge = `<span class="tag real" style="font-size:11px">REAL</span>`;
+function sensorPanel(link = true) {
+  return `<div class="card p-4 sm:p-5 sensor-hero flex flex-col ${link ? 'cursor-pointer' : ''}" ${link ? 'data-go="sensors"' : ''}>
+    <div class="flex items-center gap-2 flex-wrap"><span class="pulse"></span><div class="text-[12px] sm:text-[13px] font-semibold text-emerald-300 tracking-wide uppercase">Live forest sensor</div>${realBadge}
+      <span class="ml-auto text-[12px] text-slate-500">via Kinéis satellite</span></div>
+    <div class="text-[20px] sm:text-[24px] font-bold text-white leading-tight mt-2.5">Our sensor just spoke to space.</div>
+    <div class="text-[12.5px] text-slate-500 mt-1 mb-4">Received ${dshort(IOT.received)} · device ${IOT.device_id} · ${IOT.kit} · 1 packet confirmed</div>
+    ${sensorTiles(null, true)}
+    <div class="flex items-center gap-2 mt-auto pt-4 text-[13.5px] text-slate-200"><span class="text-emerald-300">${svgI('M4 20 20 4M14 4h6v6M4 12a8 8 0 018 8M4 6a14 14 0 0114 14', 'w-4 h-4')}</span>No cell coverage needed.<span class="text-slate-500 hidden sm:inline">Works where the network ends.</span></div></div>`;
+}
+const FL = {
+  sensor: 'M12 21v-8M12 13c-4 0-7-3-7-8 5 0 7 3 7 8Zm0 0c0-4 2-7 7-7 0 5-3 7-7 7ZM8 21h8',
+  sat: 'M7 7l3-3 4 4-3 3-4-4ZM13 13l4 4-3 3-4-4 3-3ZM4 20l3-3M16.5 7.5l3.5-3.5M9 9l6 6',
+  dish: 'M5 5a10 10 0 0014 14L5 5ZM12 12l5-5M17 4v3h3M4 20h6',
+  bell: 'M6 16V11a6 6 0 1112 0v5l2 2H4l2-2ZM10 21a2 2 0 004 0',
+};
+function flowHTML() {
+  const S = [['sensor', 'Forest sensor', 'Sends 23 bytes every 60 s'], ['sat', 'Kinéis satellite', '25 satellites, low orbit'], ['dish', 'Ground station', '20 stations worldwide'], ['bell', 'Forest OS alert', 'Frost, fire, log piles']];
+  return `<div class="flow card p-4 sm:p-5">${S.map(([k, t, s], i) => `
+    <div class="fnode"><div class="ficon ${k}" style="--d:${i * .9}s">${svgI(FL[k], 'w-6 h-6 sm:w-7 sm:h-7')}</div>
+      <div class="ftext"><div class="text-[14px] sm:text-[15px] font-semibold text-white mt-2.5 leading-tight">${t}</div><div class="text-[12px] sm:text-[12.5px] text-slate-400 mt-0.5 leading-snug">${s}</div></div></div>
+    ${i < S.length - 1 ? `<div class="fline" style="--d:${i * .9}s"><i></i></div>` : ''}`).join('')}</div>`;
+}
 function ecosystem() {
   const steps = MODULES.filter(m => m.step);
   return `<div class="flex md:grid md:grid-cols-5 gap-3 overflow-x-auto -mx-1 px-1 pb-1 snap-x">${steps.map((m, i) => {
@@ -179,16 +235,43 @@ const greet = () => { const h = new Date().getHours(); return `Good ${h < 12 ? '
 
 const VIEWS = {
   overview() {
-    return wrap(header(greet(), 'One platform for the whole forest lifecycle. LoadProof checks every load against what satellites saw.') + kpis() +
-      `<div class="mt-6">${ecosystem()}</div>
-      <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_400px] gap-6 mt-8">
-        <section class="min-w-0">${secTitle('Alerts')}${feedHTML()}</section>
-        <aside class="space-y-4">
-          <div class="card p-4 cursor-pointer" data-alert="lt1-overdraft"><div class="text-[19px] font-bold text-white leading-snug">Paper says ${fmt(LT1.claimed_m3)} m³.<br>Space says ${fmt(LT1.deposit_m3)}.</div>
-            <div class="mt-3">${slider(D.lt1.images.before, D.lt1.images.after, 'BEFORE', 'AFTER')}</div>
-            <div class="text-[12.5px] text-slate-500 mt-2.5">LT1 Kazlų Rūda · ${LT1.cut_ha} ha cut · drag to compare</div></div>
-          <div class="card p-3"><div id="miniMap" class="h-44 rounded-xl"></div></div>
-        </aside></div>`);
+    return wrap(`<div class="mb-6 lg:mb-7"><h1 class="text-[24px] sm:text-[30px] lg:text-[38px] font-bold tracking-tight text-white leading-[1.15] max-w-[900px]">Optical satellites see the forest. <span class="text-emerald-300">Our sensors feel it,</span> and talk straight to space.</h1>
+        <p class="text-[15px] text-slate-400 mt-3">Forest OS: one platform for the whole forest lifecycle.</p></div>
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-4 lg:gap-5 items-stretch">
+        ${sensorPanel()}
+        <div class="card p-4 sm:p-5 cursor-pointer flex flex-col" data-alert="lt1-overdraft"><div class="flex items-center gap-2"><span class="tag real" style="font-size:11px">REAL · SENTINEL-2</span><span class="ml-auto text-[12px] text-slate-500">optical satellite</span></div>
+          <div class="text-[20px] sm:text-[24px] font-bold text-white leading-tight mt-2.5">Paper says ${fmt(LT1.claimed_m3)} m³. Space says ${fmt(LT1.deposit_m3)}.</div>
+          <div class="mt-3.5 flex-1">${slider(D.lt1.images.before, D.lt1.images.after, 'BEFORE', 'AFTER', 'wide hero')}</div>
+          <div class="text-[12.5px] text-slate-500 mt-2.5">LT1 Kazlų Rūda · ${LT1.cut_ha} ha cut · drag to compare</div></div></div>
+      <div class="mt-6">${flowHTML()}<div class="text-[11.5px] text-slate-600 mt-2 px-1">Kinéis: 25 nanosatellites at 650 km, global coverage, no cellular network needed. Delivery is usually within minutes (about 20 minutes on average). Source: kineis.com.</div></div>
+      <div class="mt-8">${secTitle('Alerts')}${feedHTML()}</div>
+      <div class="mt-9">${secTitle('The whole lifecycle')}${ecosystem()}</div>`);
+  },
+  sensors() {
+    return wrap(header('Sensors <span class="text-slate-500 font-semibold">· Kinéis IoT</span>', 'Optical satellites see the forest. Our sensors feel it, and talk straight to space.') +
+      `<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-4 lg:gap-5">
+        ${sensorPanel(false)}
+        <div class="card p-4 sm:p-5"><div class="flex items-center gap-2"><div class="text-[12.5px] font-semibold text-slate-300 tracking-wide uppercase">Device</div>${realBadge}</div>
+          <div class="text-[26px] font-extrabold text-white mt-2 tabular-nums">${IOT.device_id}</div>
+          <dl class="mt-3 text-[14px] divide-y divide-white/5">${[
+            ['Hardware', IOT.kit], ['Firmware', 'Official Cassini_Example_Sketch'], ['Sends', `${IOT.payload_bytes} bytes every ${IOT.interval_s} s`],
+            ['Last packet', `${dshort(IOT.received)} (window 17:31 to 18:31, Vilnius)`], ['Packets confirmed', `${IOT.packets_confirmed}`]]
+            .map(([k, v]) => `<div class="flex justify-between gap-4 py-2"><dt class="text-slate-500">${k}</dt><dd class="text-slate-200 text-right">${v}</dd></div>`).join('')}</dl></div></div>
+      <div class="mt-6">${flowHTML()}</div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+        <div class="card p-4 sm:p-5 md:col-span-2"><div class="text-[16px] font-semibold text-white">The packet, in plain words</div>
+          <div class="mt-3 flex gap-[3px] flex-wrap" aria-label="23 bytes">${Array.from({ length: 23 }, (_, i) => `<span class="byte" style="--i:${i}"></span>`).join('')}</div>
+          <div class="text-[12px] text-slate-500 mt-1.5">${IOT.payload_bytes} bytes. Satellite messages are tiny on purpose: small messages, little power, years on a battery.</div>
+          <div class="grid sm:grid-cols-3 gap-2.5 mt-4 text-[13px] text-slate-300">
+            <div class="tile !p-3"><b class="text-white">1 · Pack</b><br>The kit packs six readings (temperature, humidity, pressure, light, sound, potentiometer) into one binary message.</div>
+            <div class="tile !p-3"><b class="text-white">2 · Fly</b><br>The Kinéis satellite catches it and a ground station passes it on.</div>
+            <div class="tile !p-3"><b class="text-white">3 · Decode</b><br>A decoder on the Verhaert Connect platform turns the bytes back into the numbers you see here.</div></div>
+          ${moreToggle(`<div class="text-[13px] text-slate-400 leading-relaxed">This is the official Cassini example sketch, so the six channels are the kit's demo channels: sound and potentiometer are raw numbers with no unit. Light 0 means dark. The LoadProof load-event tag uses a different, signed 23-byte format with a decoder in the repository (<span class="font-mono text-[12px]">hardware/loadtag_kineis</span>). It has not been received over Kinéis yet.</div>`, 'Show details')}</div>
+        <div class="space-y-4">
+          <div class="card p-4 sm:p-5"><div class="text-[16px] font-semibold text-white">Coverage</div><div class="text-[14px] text-slate-300 mt-2 leading-snug">Global. 25 satellites at 650 km, 20 ground stations, no cellular network needed.</div><div class="text-[11.5px] text-slate-500 mt-2">Source: kineis.com</div></div>
+          <div class="card p-4 sm:p-5"><div class="text-[16px] font-semibold text-white">Cost per sensor</div><div class="text-[28px] font-extrabold text-slate-400 mt-1.5">TBD</div><div class="text-[12.5px] text-slate-500 leading-snug">Prototype kit. We have no pricing yet, so we do not quote one.</div></div></div></div>
+      <div class="mt-8">${secTitle('Sensor alerts')}${feedHTML('sensors')}</div>
+      <div class="text-[12px] text-slate-500 mt-4">Honest status: one real packet. The fire and log-pile alerts are examples of what the feed will carry.</div>`);
   },
   plan() {
     const b = D.lt1.beetle;
@@ -344,6 +427,17 @@ function detailHTML(a) {
   } else if (a.kind === 'fire') {
     body = `<div class="card p-6"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3">Thermal satellites + Kinéis ground sensors</div><div class="text-[14px] text-slate-400 mt-2">Heat anomalies from Landsat thermal (TRISHNA later), confirmed by low-cost sensors over Kinéis satellite IoT. Nearby weather stations are the fallback where there is no sensor.</div></div>`;
     det = `<div class="card p-4 text-[13px] text-slate-400">No fire readings in this prototype yet. This alert type shows what the feed will carry.</div>`;
+  } else if (a.kind === 'iot') {
+    body = `<div class="card p-5"><div class="flex items-center gap-2">${realBadge}<span class="text-[12.5px] text-slate-500">received ${dshort(IOT.received)} · device ${IOT.device_id}</span></div>
+      <div class="text-[26px] font-extrabold text-white mt-3 leading-tight">${tf(IOT.temp_c)} °C · ${IOT.humidity_pct} % humidity</div>
+      <div class="text-[14px] text-slate-300 mt-2 leading-snug">Frozen ground carries heavy machines with less damage. Cold air alone does not prove the ground is frozen, so Forest OS treats this as a signal to check, not a harvest order.</div><div class="mt-4">${sensorTiles(['temp', 'hum', 'pres'])}</div></div>`;
+    det = `<div class="card p-4 text-[13px] text-slate-400 leading-relaxed">One reading from one place. The kit measures air temperature, not soil, so this is not a ground-frost measurement yet. Next step: a soil probe and a rule over several readings in a row.</div>`;
+  } else if (a.kind === 'iot-fire') {
+    body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">A hot spot on the ground, seen twice</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A low-cost heat sensor sends a spike over Kinéis, then a thermal satellite confirms it from above. Where there is no sensor, weather stations are the fallback.</div></div>`;
+    det = `<div class="card p-4 text-[13px] text-slate-400">Example only. No fire readings exist in this prototype. The temperature channel in the real packet is the same kind of reading.</div>`;
+  } else if (a.kind === 'iot-pile') {
+    body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">The pile moved and the stump got loud</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A tag on the log pile wakes up on movement and a sound sensor listens for chainsaws. Both go out over Kinéis, even where there is no phone signal.</div><div class="mt-4 max-w-[220px]">${sensorTiles(['sound'])}</div><div class="text-[12px] text-slate-500 mt-2">Real sound reading from our kit, for scale. The alarm logic is a demo.</div></div>`;
+    det = `<div class="card p-4 text-[13px] text-slate-400">Example only. The alarm rule is not built yet.</div>`;
   } else if (a.kind === 'peru') {
     const c = peru[a.caseId], mv = c.moved_without_authorisation_m3 || {}, bad = !a.caseId.includes('control');
     body = `<div class="grid md:grid-cols-[1.05fr_1fr] gap-5 items-start"><div>${slider(c.images.before, c.images.after, 'BEFORE', 'AFTER')}</div>
@@ -353,7 +447,7 @@ function detailHTML(a) {
       <div class="card p-4 mt-3 text-[13px] text-slate-400">Permit ${esc(c.permit_title || '')} ${c.holder ? '· ' + esc(c.holder) : ''}${c.field_supervision ? ` · field supervision ${esc(c.field_supervision)}` : ''}</div>
       <div class="text-[12px] text-slate-500 mt-3">Real case, public OSINFOR data. A lead for inspectors, not proof.</div>`;
   }
-  const actions = a.module === 'authority' ? ['Open case file', 'Share with customs'] : ['Escalate to inspector', 'Mark reviewed'];
+  const actions = a.iot ? ['Notify the forester', 'Mark reviewed'] : a.module === 'authority' ? ['Open case file', 'Share with customs'] : ['Escalate to inspector', 'Mark reviewed'];
   const canExport = a.kind === 'lt1';
   return `<div class="sticky top-0 z-10 bg-ink-900/95 backdrop-blur border-b border-white/5 px-5 lg:px-7 py-4">
       <div class="flex items-center gap-2">${sevChip(a.sev)}<span class="text-[12.5px] text-slate-500">${m.name}</span>${a.demo ? '<span class="tag demo">demo</span>' : ''}
@@ -426,6 +520,7 @@ document.addEventListener('click', e => {
   const mb = e.target.closest('[data-more]'); if (mb) { const box = mb.nextElementSibling; box.classList.toggle('hidden'); mb.firstElementChild.textContent = box.classList.contains('hidden') ? '▾' : '▴';
     const dm = box.querySelector('#detailMap'); if (dm && !box.classList.contains('hidden')) { const pl = $('#drawer').dataset.plot; if (pl) mountMap('detailMap', [pl], { maxZoom: 16, pad: 20 }); } return; }
   const tp = e.target.closest('[data-tamper]'); if (tp) { onTamper(tp); return; }
+  const go = e.target.closest('[data-go]'); if (go) { location.hash = go.dataset.go; return; }
   const al = e.target.closest('[data-alert]'); if (al) { openAlert(al.dataset.alert); return; }
   const sv = e.target.closest('[data-sev]'); if (sv) { filter.sev = sv.dataset.sev; render(); return; }
   const ex = e.target.closest('[data-export]'); if (ex) { exportBundle(ex.dataset.export); return; }
@@ -437,7 +532,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); if (e.key === '/' && document.activeElement !== $('#search')) { e.preventDefault(); $('#search').focus(); } });
 $('#search').addEventListener('input', e => { filter.q = e.target.value; render(); const s = $('#search'); s.focus(); });
-$('#satStatus').innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20 20 4M14 4h6v6"/></svg>Sentinel-2 ${dshort(ndviLast.date).replace(' 2026', '')} · Sentinel-1 ${dshort(D.lt1.s1_last).replace(' 2026', '')}`;
+$('#satStatus').innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 20 20 4M14 4h6v6"/></svg>Sentinel-2 ${dshort(ndviLast.date).replace(' 2026', '')} · Kinéis packet ${dshort(IOT.received).replace(' 2026', '')}`;
 
 const params = new URLSearchParams(location.search);
 const replayMs = params.has('still') ? 0 : 9000;

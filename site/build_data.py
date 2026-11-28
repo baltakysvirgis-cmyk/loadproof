@@ -143,7 +143,14 @@ def main():
     radar = lt1p.get("radar", {})
     flags = results["LT1"]["waybill_flags"]
     red_wb = [e for r in recs for e in r["entries"][1:] if e["status"] == "RED"]
+    # FIRST REAL Kinéis reading, read by hand from the Verhaert/Kinéis dashboard (CHARTS tab) on 28 Nov 2026.
+    # One packet only; everything else about the sensors on the site is demo.
+    iot = {"device_id": "217538", "kit": "KIM1 kit", "sketch": "official Cassini_Example_Sketch",
+           "payload_bytes": 23, "interval_s": 60, "packets_confirmed": 1, "received": "2026-11-28",
+           "window": "17:31-18:31 Europe/Vilnius", "temp_c": -1, "humidity_pct": 58, "pressure_hpa": 1035,
+           "light": 0, "sound": 120, "pot": 255}
     data = {
+        "iot": iot,
         "generated": date.today().isoformat(),
         "labels": "Real Sentinel data · synthetic waybills · demo",
         "plots": recs,
