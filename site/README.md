@@ -15,3 +15,13 @@ The Overview hero and the "Sensors" page show the first REAL Kinéis packet (dev
 temperature -1 °C, humidity 58 %, pressure 1035 hPa, light 0 (dark), sound 120, potentiometer 255. Constant lives in `build_data.py` (`iot`).
 Kinéis facts (25 LEO nanosatellites at 650 km, 20 ground stations, global coverage, no cellular needed, ~20 min average latency) come from kineis.com and a CNES poster.
 Fire-heat and log-pile alerts are demo. Cost per sensor is TBD (no pricing invented).
+
+## Landing page (v4)
+`site/index.html` is now the landing page; the alert console moved to `site/app.html` (logo links back home).
+- Hero globe: three.js 0.170 from jsDelivr (no build step), `landing/globe.js`. Texture and tree points from Natural Earth 1:110m land (`build_landing.py`).
+- 01 Satellite IoT: the one REAL Kinéis packet (from `data.json` → `iot`).
+- 02 Timber flows: REAL Eurostat Comext DS-045409, HS 4403 wood in the rough, intra-EU imports 2024 as reported by the importer
+  (raw extract in `landing/eurostat_4403_2024_raw.json`; 32.6 Mt total, top 18 flows drawn). The "least-haul point" is a simple
+  model (weighted geometric median of origin/destination country points), not a business case.
+- 03 B2G: REAL Sentinel-2/-1 LT1 before/after; waybills are synthetic and the permit registry is not connected (demo).
+Rebuild: `python site/build_landing.py` (needs shapely + Pillow, and the two Natural Earth GeoJSONs in /tmp, URLs in the script header).
