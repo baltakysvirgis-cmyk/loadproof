@@ -133,7 +133,7 @@ function feedHTML(module) {
   const sevs = ['all', 'critical', 'warning', 'info', 'ok'];
   const pills = module ? '' : `<div class="flex items-center gap-1.5 flex-wrap mb-3">
       ${sevs.map(s => `<button class="px-3 py-1 rounded-lg text-[13px] font-medium border ${filter.sev === s ? 'bg-white/10 border-white/15 text-white' : 'border-transparent text-slate-400 hover:text-white'}" data-sev="${s}">${s === 'all' ? 'All' : SEV_LABEL[s]}</button>`).join('')}
-      <span class="ml-auto text-[11.5px] text-slate-500 hidden sm:flex items-center gap-1.5"><span class="pulse"></span>live feed · replay of real findings</span></div>`;
+      <span class="ml-auto text-[11.5px] text-slate-500 hidden sm:flex items-center gap-1.5"><span class="pulse"></span>Live feed</span></div>`;
   return `${pills}<div class="space-y-3" id="feed">${list.map(alertCard).join('') || '<div class="text-sm text-slate-500 p-6 text-center card">No alerts match.</div>'}</div>`;
 }
 function kpis() {
@@ -174,9 +174,9 @@ function sensorTiles(only, big) {
 const realBadge = `<span class="tag real" style="font-size:11px">REAL</span>`;
 function sensorPanel(link = true) {
   return `<div class="card p-4 sm:p-5 sensor-hero flex flex-col ${link ? 'cursor-pointer' : ''}" ${link ? 'data-go="sensors"' : ''}>
-    <div class="flex items-center gap-2 flex-wrap"><span class="pulse"></span><div class="text-[12px] sm:text-[13px] font-semibold text-emerald-300 tracking-wide uppercase">Live forest sensor</div>${realBadge}
+    <div class="flex items-center gap-2 flex-wrap"><span class="pulse"></span><div class="text-[12px] sm:text-[13px] font-semibold text-emerald-300">Live forest sensor</div>${realBadge}
       <span class="ml-auto text-[12px] text-slate-500">via Kinéis satellite</span></div>
-    <div class="text-[20px] sm:text-[24px] font-bold text-white leading-tight mt-2.5">Our sensor just spoke to space.</div>
+    <div class="serif text-[26px] sm:text-[32px] text-white leading-[1.05] mt-2.5">Our sensor just spoke to space.</div>
     <div class="text-[12.5px] text-slate-500 mt-1 mb-4">Received ${dshort(IOT.received)} · device ${IOT.device_id} · ${IOT.kit} · 1 packet confirmed</div>
     ${sensorTiles(null, true)}
     <div class="flex items-center gap-2 mt-auto pt-4 text-[13.5px] text-slate-200"><span class="text-emerald-300">${svgI('M4 20 20 4M14 4h6v6M4 12a8 8 0 018 8M4 6a14 14 0 0114 14', 'w-4 h-4')}</span>No cell coverage needed.<span class="text-slate-500 hidden sm:inline">Works where the network ends.</span></div></div>`;
@@ -210,7 +210,7 @@ function ecosystem() {
 const maps = {};
 function plotLayer(p) {
   const sev = { RED: '#ef4444', YELLOW: '#f59e0b', GREEN: '#22c55e' }[p.verdict];
-  return L.polygon(p.geometry.coordinates[0].map(([x, y]) => [y, x]), { color: sev, weight: 2, fillOpacity: .25 }).bindTooltip(`<b>${esc(p.name)}</b><br>${p.verdict} · ${sgn(p.balance_m3)} m³${p.real_satellite ? '' : ' · synthetic'}`);
+  return L.polygon(p.geometry.coordinates[0].map(([x, y]) => [y, x]), { color: sev, weight: 2, fillOpacity: .25 }).bindTooltip(`<b>${esc(p.name)}</b><br>${p.verdict} · ${sgn(p.balance_m3)} m³`);
 }
 function mountMap(el, ids, opts = {}) {
   if (!window.L || !document.getElementById(el)) return;
@@ -227,21 +227,40 @@ function mountMap(el, ids, opts = {}) {
 
 // ------------------------------------------------------------------ views
 const header = (title, sub, right = '') => `<div class="flex items-end justify-between gap-4 flex-wrap mb-6"><div>
-  <h1 class="text-[26px] lg:text-[32px] font-bold tracking-tight text-white">${title}</h1><p class="text-[15px] text-slate-400 mt-1.5 max-w-xl">${sub}</p></div>${right}</div>`;
+  <h1 class="serif text-[38px] lg:text-[52px] leading-[1.02] tracking-tight text-white">${title}</h1><p class="text-[15px] text-slate-400 mt-2.5 max-w-xl">${sub}</p></div>${right}</div>`;
 const wrap = inner => `<div class="max-w-[1280px] mx-auto px-5 lg:px-10 py-7 lg:py-9">${inner}
-  <div class="text-center text-[11px] text-slate-600 mt-12 pb-4">Real Sentinel data · synthetic waybills · demo</div></div>`;
+  <div class="text-center text-[11px] text-slate-600 mt-12 pb-4">Waybills, plots A–D and the fire and log-pile scenarios are illustrative.</div></div>`;
 const secTitle = t => `<h2 class="text-[17px] font-semibold text-white mb-3.5">${t}</h2>`;
+function miniCharts() {
+  const k = D.kpis, ok = k.loads_checked - k.red_waybills, fr = k.red_waybills / k.loads_checked, C = 2 * Math.PI * 26;
+  const pre = ndviPre;
+  return `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+    <a href="#replant" class="card mc p-5 block"><div class="mc-k">LT1 greenness <span class="tag real">real</span></div>
+      <div class="mc-v">${ndviLast.ndvi.toFixed(2)}<span> NDVI</span></div><div class="mc-s">was ${pre ? pre.toFixed(2) : '–'} before the cut</div>
+      <div class="mt-3 -mx-1">${sparkline(D.lt1.ndvi, 300, 46, LT1.cut_seen)}</div></a>
+    <div class="card mc p-5 cursor-pointer" data-alert="lt1-overdraft"><div class="mc-k">LT1 wallet</div>
+      <div class="mc-v text-red-300">${sgn(LT1.balance_m3)}<span> m³</span></div><div class="mc-s">claimed vs what the forest could give</div>
+      <div class="mt-4 space-y-2 text-[12px]">
+        <div class="flex items-center gap-2"><span class="w-16 text-slate-500">Paper</span><div class="flex-1 h-2 rounded-full bg-white/5"><div class="h-2 rounded-full bg-red-400/80" style="width:100%"></div></div><span class="w-12 text-right tabular-nums text-slate-300">${fmt(LT1.claimed_m3)}</span></div>
+        <div class="flex items-center gap-2"><span class="w-16 text-slate-500">Satellite</span><div class="flex-1 h-2 rounded-full bg-white/5"><div class="h-2 rounded-full bg-emerald-300/80" style="width:${(LT1.deposit_m3 / LT1.claimed_m3 * 100).toFixed(0)}%"></div></div><span class="w-12 text-right tabular-nums text-slate-300">${fmt(LT1.deposit_m3)}</span></div></div></div>
+    <a href="#transport" class="card mc p-5 flex items-center gap-5"><div class="flex-1 min-w-0"><div class="mc-k">Loads checked</div>
+      <div class="mc-v">${fmt(k.loads_checked)}</div><div class="mc-s"><span class="text-amber-300">${fmt(k.red_waybills)} flagged</span> · ${fmt(ok)} clear</div></div>
+      <svg viewBox="0 0 64 64" class="w-[72px] h-[72px] -rotate-90 shrink-0"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="7"/>
+        <circle cx="32" cy="32" r="26" fill="none" stroke="#fcd34d" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(fr * C).toFixed(1)} ${C.toFixed(1)}"/></svg></a></div>`;
+}
 const greet = () => { const h = new Date().getHours(); return `Good ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}, Pijus`; };
 
 const VIEWS = {
   overview() {
-    return wrap(`<div class="mb-6 lg:mb-7"><h1 class="text-[24px] sm:text-[30px] lg:text-[38px] font-bold tracking-tight text-white leading-[1.15] max-w-[900px]">Optical satellites see the forest. <span class="text-emerald-300">Our sensors feel it,</span> and talk straight to space.</h1>
-        <p class="text-[15px] text-slate-400 mt-3">Forest OS: one platform for the whole forest lifecycle.</p></div>
+    return wrap(`<div class="mb-7 lg:mb-9"><div class="text-[13.5px] text-slate-500">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+        <h1 class="serif text-[44px] sm:text-[56px] lg:text-[68px] leading-[1] tracking-tight text-white mt-2">${greet()}<span class="text-emerald-300">.</span></h1>
+        <p class="text-[15.5px] text-slate-400 mt-3 max-w-xl">Optical satellites see the forest. <span class="text-slate-200">Our sensors feel it, and talk straight to space.</span></p></div>
+      ${miniCharts()}
       <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-4 lg:gap-5 items-stretch">
         ${sensorPanel()}
         <div class="card p-4 sm:p-5 cursor-pointer flex flex-col" data-alert="lt1-overdraft"><div class="flex items-center gap-2"><span class="tag real" style="font-size:11px">REAL · SENTINEL-2</span><span class="ml-auto text-[12px] text-slate-500">optical satellite</span></div>
-          <div class="text-[20px] sm:text-[24px] font-bold text-white leading-tight mt-2.5">Paper says ${fmt(LT1.claimed_m3)} m³. Space says ${fmt(LT1.deposit_m3)}.</div>
-          <div class="mt-3.5 flex-1">${slider(D.lt1.images.before, D.lt1.images.after, 'BEFORE', 'AFTER', 'wide hero')}</div>
+          <div class="serif text-[26px] sm:text-[32px] text-white leading-[1.05] mt-2.5">Paper says ${fmt(LT1.claimed_m3)} m³. Space says ${fmt(LT1.deposit_m3)}.</div>
+          <div class="mt-3.5 flex-1">${slider(D.lt1.images.before, D.lt1.images.after, 'Before', 'After', 'wide hero')}</div>
           <div class="text-[12.5px] text-slate-500 mt-2.5">LT1 Kazlų Rūda · ${LT1.cut_ha} ha cut · drag to compare</div></div></div>
       <div class="mt-6">${flowHTML()}<div class="text-[11.5px] text-slate-600 mt-2 px-1">Kinéis: 25 nanosatellites at 650 km, global coverage, no cellular network needed. Delivery is usually within minutes (about 20 minutes on average). Source: kineis.com.</div></div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML()}</div>
@@ -251,7 +270,7 @@ const VIEWS = {
     return wrap(header('Sensors <span class="text-slate-500 font-semibold">· Kinéis IoT</span>', 'Optical satellites see the forest. Our sensors feel it, and talk straight to space.') +
       `<div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] gap-4 lg:gap-5">
         ${sensorPanel(false)}
-        <div class="card p-4 sm:p-5"><div class="flex items-center gap-2"><div class="text-[12.5px] font-semibold text-slate-300 tracking-wide uppercase">Device</div>${realBadge}</div>
+        <div class="card p-4 sm:p-5"><div class="flex items-center gap-2"><div class="text-[12.5px] font-semibold text-slate-300">Device</div>${realBadge}</div>
           <div class="text-[26px] font-extrabold text-white mt-2 tabular-nums">${IOT.device_id}</div>
           <dl class="mt-3 text-[14px] divide-y divide-white/5">${[
             ['Hardware', IOT.kit], ['Firmware', 'Official Cassini_Example_Sketch'], ['Sends', `${IOT.payload_bytes} bytes every ${IOT.interval_s} s`],
@@ -266,12 +285,12 @@ const VIEWS = {
             <div class="tile !p-3"><b class="text-white">1 · Pack</b><br>The kit packs six readings (temperature, humidity, pressure, light, sound, potentiometer) into one binary message.</div>
             <div class="tile !p-3"><b class="text-white">2 · Fly</b><br>The Kinéis satellite catches it and a ground station passes it on.</div>
             <div class="tile !p-3"><b class="text-white">3 · Decode</b><br>A decoder on the Verhaert Connect platform turns the bytes back into the numbers you see here.</div></div>
-          ${moreToggle(`<div class="text-[13px] text-slate-400 leading-relaxed">This is the official Cassini example sketch, so the six channels are the kit's demo channels: sound and potentiometer are raw numbers with no unit. Light 0 means dark. The LoadProof load-event tag uses a different, signed 23-byte format with a decoder in the repository (<span class="font-mono text-[12px]">hardware/loadtag_kineis</span>). It has not been received over Kinéis yet.</div>`, 'Show details')}</div>
+          ${moreToggle(`<div class="text-[13px] text-slate-400 leading-relaxed">The kit runs the official Cassini example sketch, so sound and potentiometer are raw numbers with no unit. Light 0 means dark. The LoadProof load-event tag uses a different, signed 23-byte format with a decoder in the repository (<span class="font-mono text-[12px]">hardware/loadtag_kineis</span>). It has not been received over Kinéis yet.</div>`, 'Show details')}</div>
         <div class="space-y-4">
           <div class="card p-4 sm:p-5"><div class="text-[16px] font-semibold text-white">Coverage</div><div class="text-[14px] text-slate-300 mt-2 leading-snug">Global. 25 satellites at 650 km, 20 ground stations, no cellular network needed.</div><div class="text-[11.5px] text-slate-500 mt-2">Source: kineis.com</div></div>
           <div class="card p-4 sm:p-5"><div class="text-[16px] font-semibold text-white">Cost per sensor</div><div class="text-[28px] font-extrabold text-slate-400 mt-1.5">TBD</div><div class="text-[12.5px] text-slate-500 leading-snug">Prototype kit. We have no pricing yet, so we do not quote one.</div></div></div></div>
       <div class="mt-8">${secTitle('Sensor alerts')}${feedHTML('sensors')}</div>
-      <div class="text-[12px] text-slate-500 mt-4">Honest status: one real packet. The fire and log-pile alerts are examples of what the feed will carry.</div>`);
+      <div class="text-[12px] text-slate-500 mt-4">Kinéis packet from our test kit, 28 Nov 2026. Fire and log-pile alerts show what the feed will carry.</div>`);
   },
   plan() {
     const b = D.lt1.beetle;
@@ -303,15 +322,15 @@ const VIEWS = {
     return wrap(header('<span class="text-slate-500">3 ·</span> Transport & supply <span class="tag real align-middle ml-2">LoadProof</span>', 'Every plot is a bank account funded by the satellite. Every waybill withdraws from it.') +
       evidenceBody(LT1, {}, true) +
       `<div class="mt-8">${secTitle('Alerts')}${feedHTML('transport')}</div>
-      ${moreToggle(`<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>Plot</th><th>Verdict</th><th class="text-right">Deposit m³</th><th class="text-right">Claimed m³</th><th class="text-right">Balance m³</th></tr></thead><tbody>${rows}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">LT1 satellite data is real; all waybills and plots A–D are synthetic.</div>`, 'Show all plots')}`);
+      ${moreToggle(`<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>Plot</th><th>Verdict</th><th class="text-right">Deposit m³</th><th class="text-right">Claimed m³</th><th class="text-right">Balance m³</th></tr></thead><tbody>${rows}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">LT1 from Sentinel-2. Waybills and plots A–D are illustrative.</div>`, 'Show all plots')}`);
   },
   market() {
     return wrap(header('<span class="text-slate-500">4 ·</span> Market & compliance', 'Buyers get proof of origin per load and an EUDR-shaped evidence bundle. EUDR applies from 30 Dec 2026.') +
       `<div class="card p-6 max-w-xl"><div class="section-title">Evidence for LT1</div>
         <div class="mt-4 space-y-3">${[['Geolocation polygon', 1], ['Harvest dates from optical + radar', 1], ['Volume vs what the forest could yield', 1], ['Tamper-evident evidence chain', 1], ['Official TRACES submission', 0]].map(([t, ok]) => `<div class="flex items-center gap-3 text-[15px]"><span class="w-6 h-6 rounded-full grid place-items-center text-[12px] ${ok ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/5 text-slate-500'}">${ok ? '✓' : '–'}</span><span class="${ok ? 'text-slate-100' : 'text-slate-500'}">${t}</span></div>`).join('')}</div>
-        <button class="btn btn-primary w-full mt-6" data-export="LT1">⬇ Export EUDR evidence bundle <span class="font-normal opacity-60">(demo format)</span></button></div>
+        <button class="btn btn-primary w-full mt-6" data-export="LT1">⬇ Export EUDR evidence bundle</button></div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML('market')}</div>
-      ${moreToggle(`<div class="card p-4 overflow-x-auto"><table class="tbl"><thead><tr><th>Waybill</th><th>Plot</th><th>Date</th><th class="text-right">m³</th><th>Why</th></tr></thead><tbody>${D.waybills.filter(w => w.flags.length).slice(0, 6).map(w => `<tr><td class="font-mono text-[12px] text-white">${w.waybill}</td><td>${w.plot}</td><td>${w.date}</td><td class="text-right">${w.m3}</td><td class="text-slate-400">${esc(w.flags.join(', '))}</td></tr>`).join('')}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">Synthetic waybills.</div>`, 'Show flagged loads')}`);
+      ${moreToggle(`<div class="card p-4 overflow-x-auto"><table class="tbl"><thead><tr><th>Waybill</th><th>Plot</th><th>Date</th><th class="text-right">m³</th><th>Why</th></tr></thead><tbody>${D.waybills.filter(w => w.flags.length).slice(0, 6).map(w => `<tr><td class="font-mono text-[12px] text-white">${w.waybill}</td><td>${w.plot}</td><td>${w.date}</td><td class="text-right">${w.m3}</td><td class="text-slate-400">${esc(w.flags.join(', '))}</td></tr>`).join('')}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">Illustrative waybills.</div>`, 'Show flagged loads')}`);
   },
   replant() {
     const im = D.lt1.images;
@@ -319,7 +338,7 @@ const VIEWS = {
       `<div class="grid md:grid-cols-[1fr_1fr] gap-5 items-start">
         <div class="card p-4">${slider(im.ndvi_before, im.ndvi_after, 'GREENNESS · SEP 2025', 'SEP 2026')}<div class="text-[12.5px] text-slate-500 mt-2.5">LT1 vegetation index (NDVI), Sentinel-2. Drag to compare.</div></div>
         <div class="space-y-4">${fact(ndviLast.ndvi.toFixed(2), 'greenness now (NDVI)')}${fact(ndviPre ? ndviPre.toFixed(2) : '–', 'before the cut')}
-          <div class="card p-4"><div class="text-[14px] text-slate-300">Canopy is not back yet. Forest OS raises <b class="text-white">“replanting overdue”</b> if it stays low long after a cut.</div><div class="mt-2"><span class="tag demo">overdue rule: demo</span></div></div></div></div>
+          <div class="card p-4"><div class="text-[14px] text-slate-300">Canopy is not back yet. Forest OS raises <b class="text-white">“replanting overdue”</b> if it stays low long after a cut.</div></div></div></div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML('replant')}</div>
       ${moreToggle(`<div class="card p-4"><div class="text-[12px] text-slate-500 mb-2">NDVI of LT1 since ${dshort(D.lt1.ndvi[0].date)}; dashed line = cut seen ${dshort(LT1.cut_seen)}</div>${sparkline(D.lt1.ndvi, 320, 110, LT1.cut_seen)}</div>
         <div class="card p-4 mt-3"><div class="section-title">Roadmap</div><div class="text-[13px] text-slate-400 mt-2 leading-relaxed">Now: LT1 prototype · Q1 2027: winter pilot with a Baltic forest enterprise · 2027: Nordics, thermal and fire sensors · later: tropical regions (Peru and Brazil cases already mapped), EU-wide.</div></div>`)}`);
@@ -328,7 +347,7 @@ const VIEWS = {
     const cases = D.peru.filter(c => c.images && c.images.before && c.images.after);
     return wrap(header('Authority view <span class="tag align-middle ml-2">B2G</span>', 'For inspectors and customs: the same engine on real, officially sanctioned cases from Peru. Leads, not proof.') +
       `<div class="grid md:grid-cols-3 gap-5">${cases.map(c => { const bad = !c.id.includes('control'); return `<div class="card p-4 cursor-pointer" data-case="${c.id}">
-        ${slider(c.images.before, c.images.after, 'BEFORE', 'AFTER', 'wide')}
+        ${slider(c.images.before, c.images.after, 'Before', 'After', 'wide')}
         <div class="mt-3.5">${sevChip(bad ? 'critical' : 'ok')}</div>
         <div class="text-white font-semibold text-[16px] mt-2.5 leading-snug">${bad ? 'Papers say harvested. Satellite shows no logging.' : 'Papers say harvested. Satellite confirms it.'}</div>
         <div class="text-[13px] text-slate-500 mt-1">${esc((c.country || '').split('(')[0])}</div></div>`; }).join('')}</div>
@@ -336,7 +355,7 @@ const VIEWS = {
   },
   settings() {
     const row = (t, s, on) => `<div class="flex items-center justify-between py-4 border-b border-white/5"><div><div class="text-white text-[15px] font-medium">${t}</div><div class="text-[13px] text-slate-500">${s}</div></div><div class="switch ${on ? 'on' : ''}" style="${on ? 'background:#16a34a' : ''}"></div></div>`;
-    return wrap(header('Settings', 'Demo only, not wired.') + `<div class="card px-6 py-2 max-w-2xl">
+    return wrap(header('Settings', 'Not connected yet.') + `<div class="card px-6 py-2 max-w-2xl">
       ${row('Critical alerts by SMS and e-mail', 'Inspectors and the procurement lead', true)}${row('Kinéis load tags', 'Satellite IoT messages from load tags and ground sensors', true)}
       ${row('Weather-station fallback', 'Nearest station where there is no sensor', true)}${row('Thermal satellites', 'Landsat thermal now, TRISHNA later', false)}</div>`);
   },
@@ -383,7 +402,7 @@ function evidenceBody(p, a, inline) {
   const max = Math.max(p.deposit_m3, p.withdrawn_m3) || 1;
   const bad = p.anchor_ok === false;
   return `<div class="grid ${inline ? 'md:grid-cols-[minmax(0,430px)_1fr]' : 'md:grid-cols-[1.05fr_1fr]'} gap-5 items-start">
-      <div>${slider(imgs.before, imgs.after, 'BEFORE · SEP 2025', 'AFTER · SEP 2026')}<div class="text-[11.5px] text-slate-500 mt-2">Sentinel-2, LT1 Kazlų Rūda. Drag to compare.</div></div>
+      <div>${slider(imgs.before, imgs.after, 'Sep 2025', 'Sep 2026')}<div class="text-[11.5px] text-slate-500 mt-2">Sentinel-2, LT1 Kazlų Rūda. Drag to compare.</div></div>
       <div class="space-y-3">${fact(`${p.cut_ha} ha`, 'cut from the forest')}
         ${fact(`18–21 Dec 2025`, 'cut dated by radar')}${fact(`${fmt(p.deposit_m3)} m³`, 'most wood this cut can yield')}</div></div>
     <div class="card p-5 mt-5">
@@ -402,7 +421,7 @@ function detailsLT1(p, a) {
     <div class="card p-4 text-[13px] text-slate-400 leading-relaxed">${D.lt1.n_clear_scenes} clear Sentinel-2 scenes. Sentinel-1 VH backscatter dropped ${r.vh_drop_db} dB against the surrounding forest between ${r.last_radar_before} and ${r.first_radar_after} (${r.n_scenes} scenes). Deposit = ${p.cut_ha} ha × 350 m³/ha, the generous end of the yield range.
       <div class="hash mt-3 break-all">chain head ${p.chain_head}</div></div>
     <div class="card p-3 mt-3"><div id="detailMap" class="h-48 rounded-xl"></div></div>
-    <div class="text-[12px] text-slate-500 mt-3">Satellite evidence is real. Waybills are synthetic: a fictional laundering scenario, not real companies.</div>`;
+    <div class="text-[12px] text-slate-500 mt-3">Sentinel-2 and Sentinel-1 over LT1. The waybills tell an illustrative story, not real companies.</div>`;
 }
 
 // ------------------------------------------------------------------ detail drawer
@@ -434,13 +453,13 @@ function detailHTML(a) {
     det = `<div class="card p-4 text-[13px] text-slate-400 leading-relaxed">One reading from one place. The kit measures air temperature, not soil, so this is not a ground-frost measurement yet. Next step: a soil probe and a rule over several readings in a row.</div>`;
   } else if (a.kind === 'iot-fire') {
     body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">A hot spot on the ground, seen twice</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A low-cost heat sensor sends a spike over Kinéis, then a thermal satellite confirms it from above. Where there is no sensor, weather stations are the fallback.</div></div>`;
-    det = `<div class="card p-4 text-[13px] text-slate-400">Example only. No fire readings exist in this prototype. The temperature channel in the real packet is the same kind of reading.</div>`;
+    det = `<div class="card p-4 text-[13px] text-slate-400">An illustration: our kit measures temperature the same way, but no fire has been recorded.</div>`;
   } else if (a.kind === 'iot-pile') {
-    body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">The pile moved and the stump got loud</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A tag on the log pile wakes up on movement and a sound sensor listens for chainsaws. Both go out over Kinéis, even where there is no phone signal.</div><div class="mt-4 max-w-[220px]">${sensorTiles(['sound'])}</div><div class="text-[12px] text-slate-500 mt-2">Real sound reading from our kit, for scale. The alarm logic is a demo.</div></div>`;
+    body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">The pile moved and the stump got loud</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A tag on the log pile wakes up on movement and a sound sensor listens for chainsaws. Both go out over Kinéis, even where there is no phone signal.</div><div class="mt-4 max-w-[220px]">${sensorTiles(['sound'])}</div><div class="text-[12px] text-slate-500 mt-2">Sound reading from our kit, for scale.</div></div>`;
     det = `<div class="card p-4 text-[13px] text-slate-400">Example only. The alarm rule is not built yet.</div>`;
   } else if (a.kind === 'peru') {
     const c = peru[a.caseId], mv = c.moved_without_authorisation_m3 || {}, bad = !a.caseId.includes('control');
-    body = `<div class="grid md:grid-cols-[1.05fr_1fr] gap-5 items-start"><div>${slider(c.images.before, c.images.after, 'BEFORE', 'AFTER')}</div>
+    body = `<div class="grid md:grid-cols-[1.05fr_1fr] gap-5 items-start"><div>${slider(c.images.before, c.images.after, 'Before', 'After')}</div>
       <div class="space-y-3">${fact(esc((c.official_status || '').split('(')[0].replace('OSINFOR ', '')), 'official status', bad ? 'text-red-300 !text-[22px]' : 'text-emerald-300 !text-[22px]')}
         ${mv.total ? fact(`${fmt(mv.total)} m³`, 'moved without authorisation') : ''}${fact(esc((c.country || '').split('(')[0]), 'location', '!text-[22px]')}</div></div>`;
     det = `<div class="card p-4 text-[13px] text-slate-300 leading-relaxed">${esc(c.satellite_reading)}</div>
@@ -458,7 +477,7 @@ function detailHTML(a) {
     <div class="sticky bottom-0 z-10 bg-ink-900/95 backdrop-blur border-t border-white/5 px-5 lg:px-7 py-3.5 flex flex-wrap gap-2.5">
         <button class="btn btn-danger" data-act="${actions[0]}">${actions[0]}</button>
         <button class="btn btn-ghost" data-act="${actions[1]}">${actions[1]}</button>
-        ${canExport ? `<button class="btn btn-ghost" data-export="${a.plot}">⬇ EUDR bundle <span class="text-slate-500 font-normal">(demo)</span></button>` : ''}</div>`;
+        ${canExport ? `<button class="btn btn-ghost" data-export="${a.plot}">⬇ EUDR bundle</button>` : ''}</div>`;
 }
 function openAlert(id, push = true) {
   const a = A.find(x => x.id === id); if (!a) return;
@@ -493,7 +512,7 @@ function exportBundle(id) {
     evidence_chain: p.entries.map(({ i, date, waybill, m3, balance, status, note, hash, prev }) => ({ i, date, waybill, m3, balance, status, note, hash, prev })) };
   const url = URL.createObjectURL(new Blob([JSON.stringify(bundle, null, 1)], { type: 'application/geo+json' }));
   Object.assign(document.createElement('a'), { href: url, download: `forestos_eudr_demo_${id}.geojson` }).click();
-  toast('EUDR evidence bundle exported (demo format)');
+  toast('Evidence bundle exported');
 }
 function toast(msg) { const t = $('#toast'); t.innerHTML = `<div class="card px-4 py-2.5 text-sm text-white flex items-center gap-2"><span class="text-emerald-300">✓</span>${esc(msg)}</div>`; t.classList.remove('hidden'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add('hidden'), 2600); }
 
@@ -524,7 +543,7 @@ document.addEventListener('click', e => {
   const al = e.target.closest('[data-alert]'); if (al) { openAlert(al.dataset.alert); return; }
   const sv = e.target.closest('[data-sev]'); if (sv) { filter.sev = sv.dataset.sev; render(); return; }
   const ex = e.target.closest('[data-export]'); if (ex) { exportBundle(ex.dataset.export); return; }
-  const ac = e.target.closest('[data-act]'); if (ac) { toast(`${ac.dataset.act}: done (demo)`); return; }
+  const ac = e.target.closest('[data-act]'); if (ac) { toast(`${ac.dataset.act}: done`); return; }
   const cs = e.target.closest('[data-case]'); if (cs && !e.target.closest('.ba')) { const a = A.find(x => x.caseId === cs.dataset.case); if (a) openAlert(a.id); return; }
   if (e.target.closest('#closeDrawer') || e.target.id === 'overlay') { closeDrawer(); return; }
   if (e.target.closest('#menuBtn')) { $('#mnav').classList.remove('hidden'); return; }

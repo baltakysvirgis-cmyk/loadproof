@@ -8,8 +8,9 @@
 <meta name="description" content="Forest OS: satellite IoT for harvest timing, European timber flows, and catching illegal clearance from space. CASSINI Hackathon 2026, team Bim Bam Bum.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="landing/landing.css?v=1">
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="landing/landing.css?v=3">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
 <nav class="nav">
@@ -21,11 +22,11 @@
 <header class="hero" id="top">
   <canvas id="globe" aria-label="A rotating Earth covered in trees, with a leaf orbiting it like a satellite"></canvas>
   <div class="hero-copy">
-    <div class="eyebrow">CASSINI Hackathon 2026</div>
+    <div class="eyebrow">Team Bim Bam Bum · CASSINI Hackathon 2026</div>
     <h1>Forest <em>OS</em></h1>
-    <p class="sub">Satellites see the forest. <span>Our sensors feel it.</span></p>
+    <p class="sub">Optical satellites see the forest. <span>Our sensors feel it, and talk straight to space.</span></p>
   </div>
-  <a class="chip c1" href="#sense"><b>−1 °C</b><span>live Kinéis packet</span></a>
+  <a class="chip c1" href="#sense"><b>−1 °C</b><span>from our sensor, tonight</span></a>
   <a class="chip c2" href="#flow"><b>32.6 Mt</b><span>roundwood across EU borders</span></a>
   <a class="chip c3" href="#protect"><b>2.83 ha</b><span>clearance seen from space</span></a>
   <a class="scroll" href="#sense" aria-label="Scroll down"><span></span></a>
@@ -34,21 +35,26 @@
 <main>
   <section class="sec" id="sense">
     <div class="glow g1"></div>
-    <div class="sec-inner">
-      <div class="copy reveal">
-        <div class="eyebrow"><i>01</i> Satellite IoT</div>
-        <h2>Know when the ground is <em>ready.</em></h2>
-        <p>A Kinéis sensor in the forest sends frost, moisture and pressure straight to a satellite, so you harvest when frozen ground can carry the machines. No cell coverage needed.</p>
+    <div class="sec-head reveal">
+      <div class="eyebrow"><i>01</i> Satellite IoT</div>
+      <h2>Know when the ground is <em>ready.</em></h2>
+      <p>Our Kinéis sensor sends frost, moisture and pressure straight to a satellite, so you harvest when frozen ground can carry the machines. No cell coverage needed.</p>
+    </div>
+    <div class="iot-grid">
+      <div class="glass kitcard reveal d1">
+        <canvas id="kit" aria-label="3D model of the Kinéis KIM1 Arduino shield on an Arduino Uno with its 401 MHz antenna. Drag to rotate."></canvas>
+        <div class="kit-cap"><b>Our kit</b><span>Kinéis KIM1 on an Arduino, 401 MHz antenna</span><span class="hint">Drag to rotate</span></div>
       </div>
-      <div class="visual reveal d1">
-        <div class="glass packet">
-          <div class="row top"><span class="live"></span><span class="lbl">Live forest sensor</span><span class="tag real">REAL</span><span class="muted r">via Kinéis satellite</span></div>
-          <div class="tiles" id="tiles"></div>
-          <div class="meta" id="pmeta"></div>
-          <div class="mini-flow" id="miniflow"></div>
-          <div class="muted small">Next on the sensor: a soil probe and CO₂ (roadmap).</div>
-        </div>
+      <div class="glass mapwrap reveal d2">
+        <div id="iotmap"></div>
+        <svg id="beam" class="beam"></svg>
+        <div class="map-cap"><span class="live"></span><b>Uplink</b><span class="muted">Kaunas to a passing Kinéis satellite</span></div>
+        <div class="map-key"><span><i class="k-dev"></i>our kit</span><span><i class="k-grid"></i>planned sensor grid</span><span><i class="k-lt1"></i>LT1 cut</span></div>
       </div>
+    </div>
+    <div class="glass packet-strip reveal d2">
+      <div class="ps-head"><span>Last message</span><span class="muted">Kinéis packet from our test kit, 28 Nov 2026 · 23 bytes</span></div>
+      <div class="ps-tiles" id="tiles"></div>
     </div>
   </section>
 
@@ -62,7 +68,7 @@
       </div>
       <div class="visual reveal d1">
         <div class="glass mapcard"><svg id="map" role="img" aria-label="Map of the largest roundwood flows between EU countries in 2024"></svg>
-          <div class="legend"><span><i class="ln"></i>2024 flow, width = tonnes</span><span><i class="dot"></i>least-haul point (simple model)</span></div></div>
+          <div class="legend"><span><i class="ln"></i>2024 flow, width = tonnes</span><span><i class="dot"></i>least-haul point</span></div></div>
       </div>
     </div>
     <div class="stats reveal d2" id="stats"></div>
@@ -75,16 +81,15 @@
       <div class="copy reveal">
         <div class="eyebrow"><i>03</i> For governments</div>
         <h2>Catch clearance <em>from space.</em></h2>
-        <p>Sentinel-2 saw 2.83 ha cut at Kazlų Rūda, and Sentinel-1 radar dates it to 18–21 Dec 2025. Forest OS checks the paperwork against what the forest could really give.</p>
+        <p id="pcopy"></p>
+        <div class="cases" id="cases" role="tablist"></div>
       </div>
       <div class="visual reveal d1">
         <div class="glass">
-          <div class="ba" style="--x:50%"><img src="assets/lt1_before.png" alt="LT1 before the cut"><img class="after" src="assets/lt1_after.png" alt="LT1 after the cut"><div class="handle"></div>
-            <span class="bl" style="left:12px">BEFORE</span><span class="bl" style="right:12px">AFTER</span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
-          <div class="verdict">
-            <div class="vbadge">RED</div>
-            <div><div class="vt">Paper says 2,144 m³. Space says 990.</div><div class="muted">Overdrawn by 1,153 m³ (synthetic waybills) · permit match: registry not connected yet (demo)</div></div>
-          </div>
+          <div class="ba" id="ba" style="--x:50%"><img id="baB" alt=""><img id="baA" class="after" alt=""><div class="handle"></div>
+            <span class="bl" id="blB" style="left:12px"></span><span class="bl" id="blA" style="right:12px"></span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+          <div class="verdict"><div class="vbadge" id="vb"></div><div><div class="vt" id="vt"></div><div class="muted" id="vs"></div></div></div>
+          <div class="src" id="psrc"></div>
         </div>
       </div>
     </div>
@@ -98,11 +103,13 @@
 
 <footer class="foot">
   <div><b>Team Bim Bam Bum</b> · CASSINI Hackathon 2026</div>
-  <div class="muted">Real: Sentinel-2 and Sentinel-1 data for LT1, one Kinéis packet (device 217538, 28 Nov 2026), Eurostat 2024 timber trade. Demo: waybills, permit check, least-haul model.</div>
+  <div class="muted">Imagery: Copernicus Sentinel-1 and -2, Landsat 8. Trade: Eurostat 2024. Peru cases: OSINFOR. Waybills, the permit check, the sensor grid and the satellite pass are illustrative.</div>
 </footer>
 
-<script src="landing/landing.js?v=1"></script>
-<script src="landing/page.js?v=1"></script>
-<script type="module" src="landing/globe.js?v=1"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="landing/landing.js?v=3"></script>
+<script src="landing/page.js?v=3"></script>
+<script type="module" src="landing/globe.js?v=3"></script>
+<script type="module" src="landing/kit.js?v=3"></script>
 </body>
 </html>

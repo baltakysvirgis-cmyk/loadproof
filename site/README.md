@@ -25,3 +25,16 @@ Fire-heat and log-pile alerts are demo. Cost per sensor is TBD (no pricing inven
   model (weighted geometric median of origin/destination country points), not a business case.
 - 03 B2G: REAL Sentinel-2/-1 LT1 before/after; waybills are synthetic and the permit registry is not connected (demo).
 Rebuild: `python site/build_landing.py` (needs shapely + Pillow, and the two Natural Earth GeoJSONs in /tmp, URLs in the script header).
+
+## v5
+- Hero orbit: a true circle, R = 1.62 Earth radii, centred on the Earth's centre, constant angular speed (16 s period),
+  one fixed inclination of 30° about a line of nodes. Leaf, orbit ring and trail use the depth buffer, so the planet hides them behind it.
+  `?t=<s>` freezes time; `window.__globe.setTime(s)` for screenshots.
+- Leaf: procedural birch leaf (`landing/leaf.js`): double-serrated outline, petiole, midrib and veins, curl, back-light translucency.
+- IoT: `landing/kit.js` is a three.js model of the Kinéis KIM1 shield on an Arduino Uno, built from public photos (approximate).
+  Map: device at Tech-Park Kaunas (Nominatim, approximate). The satellite pass and the 4×4 sensor grid are illustrative (demo). Tiles © Esri.
+- Flows: road legs are real OSRM routes between country hub points (`landing/routes/`); Baltic legs are drawn as sea arcs (modelled).
+  LT1 hauls (LT1 → Kaunas 37 km, → Klaipėda 249 km) are OSRM roads; waybill volumes are synthetic.
+- Protect: 5 real cases. LT1 close-up (Sentinel-2 L2A, 9 Sep 2025 / 30 Sep 2026), LT1 4 km wide (`build_wide.py`, S2C 7 Sep 2025 / S2A 29 Jun 2026,
+  Earth Search STAC), and three Peru OSINFOR cases (Landsat 8 / Sentinel-2).
+- Console (`app.html`): reskinned (serif greeting, airy cards, small charts); all functions unchanged.

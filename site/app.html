@@ -6,16 +6,16 @@
 <title>Forest OS · one platform for the whole forest lifecycle</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect width=%2724%27 height=%2724%27 rx=%276%27 fill=%27%2322c55e%27/%3E%3Cpath fill=%27%23052e16%27 d=%27M12 3 7 10h3l-4 6h4l-3 5h10l-3-5h4l-4-6h3z%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
 tailwind.config = { theme: { extend: {
   fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'], mono: ['JetBrains Mono', 'ui-monospace'] },
-  colors: { ink: { 950: '#07090c', 900: '#0b0f14', 850: '#0f141b', 800: '#131a22', 700: '#1b2430', 600: '#273241', 500: '#3a4757' },
+  colors: { ink: { 950: '#040606', 900: '#080b0b', 850: '#0c1010', 800: '#111616', 700: '#192020', 600: '#243030', 500: '#364444' },
             moss: { 300: '#86efac', 400: '#4ade80', 500: '#22c55e', 600: '#16a34a' } } } } };
 </script>
-<link rel="stylesheet" href="assets/app.css?v=14">
+<link rel="stylesheet" href="assets/app.css?v=16">
 </head>
 <body class="h-full bg-ink-950 text-slate-200 font-sans antialiased">
 <div id="app" class="flex h-full">
@@ -26,12 +26,11 @@ tailwind.config = { theme: { extend: {
       <div class="logo-mark"><svg viewBox="0 0 24 24" class="w-5 h-5"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></div>
       <div>
         <div class="text-[15px] font-bold tracking-tight text-white leading-none">Forest OS</div>
-        <div class="text-[11px] text-slate-500 mt-1">Demo forest enterprise</div>
+        <div class="text-[11px] text-slate-500 mt-1">Kazlų Rūda forest</div>
       </div>
     </a>
     <nav id="nav" class="flex-1 overflow-y-auto px-3 py-4 space-y-0.5 text-[13.5px]"></nav>
     <div class="p-4 border-t border-white/5 text-[11px] text-slate-500 leading-relaxed">
-      Real Sentinel data · synthetic waybills · demo<br>
       <span class="text-slate-600">CASSINI Hackathon 2026 · Team Bim Bam Bum</span>
     </div>
   </aside>
@@ -49,7 +48,7 @@ tailwind.config = { theme: { extend: {
       </div>
       <div class="flex-1 md:hidden"></div>
       <div class="flex items-center gap-2 text-xs">
-        <span class="chip-live"><span class="pulse"></span>Live <span class="text-slate-500 font-normal hidden sm:inline">· replay</span></span>
+        <span class="chip-live"><span class="pulse"></span>Live</span>
         <span id="satStatus" class="hidden xl:inline-flex chip-muted"></span>
         <div class="hidden sm:flex w-8 h-8 rounded-full bg-gradient-to-br from-emerald-400 to-teal-600 items-center justify-center text-[11px] font-bold text-ink-950">PT</div>
       </div>
@@ -72,7 +71,7 @@ tailwind.config = { theme: { extend: {
 <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data.js?v=14"></script>
-<script src="assets/app.js?v=14"></script>
+<script src="data.js?v=16"></script>
+<script src="assets/app.js?v=16"></script>
 </body>
 </html>

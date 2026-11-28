@@ -36,7 +36,7 @@ h1 em { color:var(--green); }
 .chip:hover { border-color:rgba(126,240,166,.4); }
 .chip b { font-family:var(--serif); font-weight:400; font-size:28px; line-height:1; }
 .chip span { font-size:12px; color:var(--mut); }
-.c1 { left:12%; top:26%; } .c2 { right:10%; top:22%; animation-delay:-2.3s; } .c3 { right:15%; top:58%; animation-delay:-4.6s; }
+.c1 { left:9%; top:24%; } .c2 { right:8%; top:20%; animation-delay:-2.3s; } .c3 { left:12%; top:46%; animation-delay:-4.6s; }
 @keyframes float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-12px) } }
 .scroll { position:absolute; left:50%; bottom:22px; width:22px; height:34px; margin-left:-11px; border:1.5px solid rgba(255,255,255,.25); border-radius:12px; }
 .scroll span { position:absolute; left:50%; top:7px; width:3px; height:7px; margin-left:-1.5px; border-radius:2px; background:#fff; animation:wheel 2s infinite; }
@@ -86,7 +86,15 @@ h2 em { color:var(--green); }
 #map { width:100%; height:auto; display:block; border-radius:18px; background:radial-gradient(80% 80% at 55% 40%, #08151a, #04080a); }
 #map .land { fill:#0c1a17; stroke:rgba(126,240,166,.12); stroke-width:.7; }
 #map .eu { fill:#10241d; }
-#map .arc { fill:none; stroke:url(#arcg); stroke-linecap:round; opacity:.9; stroke-dasharray:var(--len); stroke-dashoffset:var(--len); }
+#map .arc { fill:none; stroke:#3fb6d8; stroke-linecap:round; stroke-linejoin:round; opacity:.55; stroke-dasharray:1000; stroke-dashoffset:1000; }
+#map .arc.sea { stroke:#5fa8ff; stroke-dasharray:1000; }
+#map .arc.lt { stroke:#7ef0a6; opacity:.95; }
+#map .pkt.lt { fill:#eafff1; }
+#map .ltc { fill:#173a2b; stroke:rgba(126,240,166,.45); }
+#map .lt1r { fill:none; stroke:#fcd34d; stroke-width:2.2; stroke-linecap:round; }
+#map .lt1 circle { fill:#ef4444; stroke:#fff; stroke-width:1.2; }
+#map .lt1 text { font:600 12px Inter; fill:#fecaca; } #map .lt1 text.s { font-weight:400; fill:#c9a0a0; font-size:11px; }
+#map .node.lt { fill:#eafff1; }
 .in #map .arc, #map.in .arc { animation:draw 1.8s cubic-bezier(.3,.6,.2,1) forwards; animation-delay:var(--dl); }
 @keyframes draw { to { stroke-dashoffset:0 } }
 #map .pkt { fill:#c9fbe0; }
@@ -150,3 +158,63 @@ h2 em { color:var(--green); }
   #map .arc { stroke-dasharray:none; stroke-dashoffset:0; animation:none !important; }
   .mline b { opacity:1; left:calc(50% - 3px); }
 }
+
+/* ---- v5: IoT section */
+.sec-head { position:relative; z-index:1; max-width:1240px; width:100%; margin:0 auto 44px; }
+.sec-head p { font-size:clamp(16px,1.35vw,19px); line-height:1.55; color:#aeb9b2; margin-top:20px; max-width:620px; }
+.iot-grid { position:relative; z-index:1; max-width:1240px; width:100%; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:20px; }
+.kitcard { padding:0; overflow:hidden; min-height:440px; display:flex; flex-direction:column;
+  background:radial-gradient(80% 70% at 50% 40%, rgba(126,240,166,.10), transparent 70%), linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); }
+#kit { flex:1; width:100%; min-height:360px; display:block; cursor:grab; touch-action:pan-y; }
+#kit:active { cursor:grabbing; }
+.kit-cap { display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; padding:14px 20px 18px; font-size:13px; border-top:1px solid var(--line); }
+.kit-cap b { font-weight:600; } .kit-cap span { color:var(--mut); } .kit-cap .hint { margin-left:auto; font-size:11.5px; color:#5f6c65; }
+.mapwrap { position:relative; padding:0; overflow:hidden; min-height:440px; }
+#iotmap { position:absolute; inset:0; background:#05090b; }
+.beam { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:500; }
+.beamline { animation:dash 1s linear infinite; } @keyframes dash { to { stroke-dashoffset:-20 } }
+.map-cap { position:absolute; z-index:600; left:16px; top:16px; display:flex; gap:8px; align-items:center; font-size:12.5px; padding:8px 12px; border-radius:12px; background:rgba(5,10,9,.72); border:1px solid var(--line); backdrop-filter:blur(8px); }
+.map-key { position:absolute; z-index:600; left:16px; bottom:16px; display:flex; flex-wrap:wrap; gap:6px 14px; font-size:11.5px; color:#b8c4bc; padding:8px 12px; border-radius:12px; background:rgba(5,10,9,.72); border:1px solid var(--line); max-width:calc(100% - 32px); }
+.map-key i { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; vertical-align:middle; }
+.k-dev { background:#7ef0a6; box-shadow:0 0 8px #7ef0a6; } .k-grid { background:rgba(126,240,166,.4); border:1px solid #7ef0a6; } .k-lt1 { background:#ef4444; }
+.map-key em.demo { font-style:normal; color:#c4b5fd; margin-left:4px; }
+.devpin { position:relative; width:0; height:0; } .devpin span { position:absolute; left:-6px; top:-6px; width:12px; height:12px; border-radius:50%; background:#7ef0a6; box-shadow:0 0 0 4px rgba(126,240,166,.25), 0 0 20px #7ef0a6; }
+.devpin::after { content:""; position:absolute; left:-18px; top:-18px; width:36px; height:36px; border-radius:50%; border:1.5px solid #7ef0a6; animation:ring 2.4s ease-out infinite; }
+.satpin { position:relative; } .satpin svg { position:absolute; left:-13px; top:-13px; width:26px; height:26px; color:#7fe3f0; filter:drop-shadow(0 0 6px rgba(127,227,240,.8)); }
+.leaflet-tooltip.devtip { background:rgba(5,10,9,.85); color:#e8efe9; border:1px solid rgba(126,240,166,.35); border-radius:8px; font:500 12px Inter; box-shadow:none; }
+.leaflet-tooltip.devtip::before { display:none; }
+.leaflet-container { font-family:Inter, sans-serif; } .leaflet-control-attribution { background:rgba(0,0,0,.5) !important; color:#6b7a72 !important; font-size:10px; } .leaflet-control-attribution a { color:#8a978f !important; }
+.packet-strip { position:relative; z-index:1; max-width:1240px; width:100%; margin:20px auto 0; padding:18px 20px; }
+.ps-head { display:flex; gap:12px; align-items:center; flex-wrap:wrap; font-size:13px; font-weight:500; }
+.ps-head .muted { font-weight:400; }
+.ps-tiles { display:grid; grid-template-columns:repeat(6,1fr); gap:10px; margin-top:14px; }
+.ps-tiles .tile .v { font-size:clamp(34px,3.2vw,46px); }
+/* ---- v5: case switcher */
+.cases { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-top:28px; max-width:520px; }
+.case { all:unset; cursor:pointer; display:flex; align-items:center; gap:10px; padding:7px 10px 7px 7px; border-radius:14px; border:1px solid var(--line); background:rgba(255,255,255,.025); font-size:12.5px; color:#b8c4bc; transition:border-color .2s, background .2s, color .2s; }
+.case img { width:38px; height:38px; border-radius:9px; object-fit:cover; flex:none; }
+.case:hover { border-color:rgba(255,255,255,.2); color:#fff; }
+.case.on { border-color:rgba(126,240,166,.55); background:rgba(126,240,166,.08); color:#fff; }
+.case:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.ba img { image-rendering:auto; transition:opacity .18s; } .ba.pix img { image-rendering:pixelated; } .ba.swap img { opacity:0; }
+.vbadge.ok { background:#16a34a; box-shadow:0 0 40px -6px rgba(34,197,94,.7); }
+.glass .src { font-size:11.5px; color:#5f6c65; margin-top:12px; line-height:1.45; }
+@media (max-width: 860px) {
+  .iot-grid { grid-template-columns:1fr; }
+  .kitcard { min-height:360px; } #kit { min-height:290px; }
+  .mapwrap { min-height:380px; }
+  .ps-tiles { grid-template-columns:repeat(3,1fr); gap:8px; }
+  .ps-tiles .tile .v { font-size:30px; }
+  .cases { grid-template-columns:1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .beamline, .devpin::after { animation:none; } }
+.ba.sqr { aspect-ratio:1/1; }
+#iotmap .leaflet-tile-pane { filter:saturate(.6) brightness(.95) hue-rotate(110deg); }
+
+/* v5: quiet labels */
+.eyebrow { text-transform:none; letter-spacing:.01em; font-size:13.5px; }
+.bl { text-transform:none; letter-spacing:0; font-weight:500; font-size:12px; }
+.vbadge, .vbadge.ok { width:12px; height:12px; padding:0; border-radius:50%; flex:none; margin-top:9px; box-shadow:0 0 0 5px rgba(239,68,68,.16); }
+.vbadge.ok { box-shadow:0 0 0 5px rgba(34,197,94,.16); }
+.ps-head > span:first-child { color:#fff; font-weight:500; }
+.sub { font-size:clamp(18px,2.1vw,25px); line-height:1.35; max-width:640px; margin-left:auto; margin-right:auto; text-wrap:balance; }
