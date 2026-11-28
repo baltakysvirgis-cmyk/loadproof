@@ -148,9 +148,22 @@ sources or sinks, and circles show the annual harvest. A seasonal chart and the 
 Limits: trade statistics are per country, not per truck, so the paths are **modelled** (one hub per country).
 Volumes, prices and months are official. Intra-EU trade has no transport mode, so it is shown as road.
 
+## Kinéis load events
+
+`kineis.py` packs one load event into the 23-byte Kinéis KIM1 payload (seq, plot, volume, lat/lon, time, 7-byte HMAC tag),
+decodes and verifies it, ignores the 3-5 repeats, checks the Doppler fix against the plot polygon and writes a
+`sensor-verified (Kinéis)` withdrawal into the wood wallet. The **Kinéis load events** tab shows it with synthetic samples.
+
+```powershell
+.\.venv\Scripts\python.exe kineis.py   # self-test
+```
+
+Assumptions, not Kinéis facts: device id and Doppler fix come from the portal; the portal export column names in
+`kineis.PORTAL_FIELD_MAP` are placeholders; the device key in `DEVICE_KEYS` is a public demo key.
+
 ## Data honesty
 
 - Plots A–D and all waybills are **synthetic** and are labelled that way on screen and in print.
 - Only plots processed by `satellite.py` are shown as real Sentinel-2 data.
-- Yield is always a range (200–350 m³/ha), never a single number.
+- Yield is always a range (200–350 m³/ha), never a single number. The range is an unsourced engine setting (source TBD; 358 m³/ha Lithuanian mature-stand average to confirm); override it in `data/config.json` (`yield_min`, `yield_max`, `yield_warn`).
 - Satellite data: Copernicus Sentinel-2 via Earth Search (Element84), free and needs no key.

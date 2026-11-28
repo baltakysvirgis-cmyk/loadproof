@@ -74,8 +74,15 @@ def build_wallet(plot, waybills):
         elif status == "OK" and balance < warn_level:
             status = "YELLOW"
             notes.append("low balance: near the top of the yield range")
+        flag = w.get("flag")  # optional column: extra evidence checks (e.g. Kineis location) raise a warning
+        if isinstance(flag, str) and flag:
+            status = "YELLOW" if status == "OK" else status
+            notes.append(flag)
         payload = {"type": "WITHDRAWAL", "plot": plot["id"], "waybill": w["waybill_id"], "m3": vol,
                    "date": str(w["date"]), "truck": w["truck"]}
+        source = w.get("source")  # optional column: who witnessed the load, e.g. "sensor-verified (Kineis)"
+        if isinstance(source, str) and source:
+            payload["source"] = source  # inside the hash: the witness label cannot be changed afterwards
         prev = h
         h = _h(prev, payload)
         entries.append({**payload, "balance": round(balance, 1), "status": status,

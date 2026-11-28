@@ -16,9 +16,25 @@ ROOT = Path(__file__).parent
 DATA = ROOT / "data"
 CACHE = ROOT / "cache"
 
-YIELD_MIN = 200  # m3 per hectare, low end for a Lithuanian clear-cut
-YIELD_MAX = 350  # m3 per hectare, high end
-YIELD_WARN = 300  # above this implied yield -> YELLOW
+# Yield range (m3 of wood per cut hectare). SOURCE TBD: these three numbers are working assumptions of the
+# engine, not sourced figures. Override them without touching code in data/config.json, e.g.
+#   {"yield_min": 200, "yield_max": 358, "yield_warn": 300}
+# Candidate source TO CONFIRM: the Lithuanian mature-stand average of 358 m3/ha (Environment Ministry forest
+# statistics 2023, seen in a search summary only; open the PDF table before quoting it on a slide).
+DEFAULT_YIELD_MIN = 200   # m3/ha, low end for a Lithuanian clear-cut (unsourced)
+DEFAULT_YIELD_MAX = 350   # m3/ha, high end (unsourced; 358 m3/ha to confirm)
+DEFAULT_YIELD_WARN = 300  # m3/ha, above this implied yield -> YELLOW (unsourced)
+
+
+def _load_yield_config():
+    cfg_file = DATA / "config.json"
+    cfg = json.loads(cfg_file.read_text(encoding="utf-8")) if cfg_file.exists() else {}
+    num = lambda v: int(v) if float(v).is_integer() else float(v)  # keep "350", not "350.0", in text and hashes
+    return (num(cfg.get("yield_min", DEFAULT_YIELD_MIN)), num(cfg.get("yield_max", DEFAULT_YIELD_MAX)),
+            num(cfg.get("yield_warn", DEFAULT_YIELD_WARN)))
+
+
+YIELD_MIN, YIELD_MAX, YIELD_WARN = _load_yield_config()
 
 RED, YELLOW, GREEN = "RED", "YELLOW", "GREEN"
 
