@@ -163,9 +163,6 @@ function sensorTiles(only, big) {
     ['temp', 'Temperature', tf(IOT.temp_c), '°C', 'text-cyan-300'],
     ['hum', 'Humidity', IOT.humidity_pct, '%', ''],
     ['pres', 'Pressure', IOT.pressure_hpa, 'hPa', ''],
-    ['light', 'Light', IOT.light, 'dark', ''],
-    ['sound', 'Sound', IOT.sound, 'raw', ''],
-    ['pot', 'Potentiometer', IOT.pot, 'raw', ''],
   ].filter(t => !only || only.includes(t[0]));
   return `<div class="grid grid-cols-3 gap-2 sm:gap-2.5 ${big ? 'flex-1 tgrid' : ''}">${T.map(([k, l, v, u, c]) => `
     <div class="tile ${big ? 'tile-big' : ''}"><div class="flex items-center gap-1.5 text-[11.5px] sm:text-[12.5px] text-slate-400">${svgI(ICO[k], 'w-3.5 h-3.5 shrink-0')}<span class="truncate">${l === 'Temperature' ? '<span class="sm:hidden">Temp.</span><span class="hidden sm:inline">Temperature</span>' : l === 'Potentiometer' ? '<span class="sm:hidden">Pot.</span><span class="hidden sm:inline">Potentiometer</span>' : l}</span></div>
@@ -188,7 +185,7 @@ const FL = {
   bell: 'M6 16V11a6 6 0 1112 0v5l2 2H4l2-2ZM10 21a2 2 0 004 0',
 };
 function flowHTML() {
-  const S = [['sensor', 'Forest sensor', 'Sends 23 bytes every 60 s'], ['sat', 'Kinéis satellite', '25 satellites, low orbit'], ['dish', 'Ground station', '20 stations worldwide'], ['bell', 'Forest OS alert', 'Frost, fire, log piles']];
+  const S = [['sensor', 'Forest sensor', 'Uplink every minute'], ['sat', 'Kinéis satellite', '25 satellites, low orbit'], ['dish', 'Ground station', '20 stations worldwide'], ['bell', 'Forest OS alert', 'Frost, and later fire and log piles']];
   return `<div class="flow card p-4 sm:p-5">${S.map(([k, t, s], i) => `
     <div class="fnode"><div class="ficon ${k}" style="--d:${i * .9}s">${svgI(FL[k], 'w-6 h-6 sm:w-7 sm:h-7')}</div>
       <div class="ftext"><div class="text-[14px] sm:text-[15px] font-semibold text-white mt-2.5 leading-tight">${t}</div><div class="text-[12px] sm:text-[12.5px] text-slate-400 mt-0.5 leading-snug">${s}</div></div></div>
@@ -279,13 +276,13 @@ const VIEWS = {
       <div class="mt-6">${flowHTML()}</div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
         <div class="card p-4 sm:p-5 md:col-span-2"><div class="text-[16px] font-semibold text-white">The packet, in plain words</div>
-          <div class="mt-3 flex gap-[3px] flex-wrap" aria-label="23 bytes">${Array.from({ length: 23 }, (_, i) => `<span class="byte" style="--i:${i}"></span>`).join('')}</div>
+          
           <div class="text-[12px] text-slate-500 mt-1.5">${IOT.payload_bytes} bytes. Satellite messages are tiny on purpose: small messages, little power, years on a battery.</div>
           <div class="grid sm:grid-cols-3 gap-2.5 mt-4 text-[13px] text-slate-300">
-            <div class="tile !p-3"><b class="text-white">1 · Pack</b><br>The kit packs six readings (temperature, humidity, pressure, light, sound, potentiometer) into one binary message.</div>
+            <div class="tile !p-3"><b class="text-white">1 · Pack</b><br>The kit packs temperature, humidity and pressure into one message and sends it to a Kinéis satellite.</div>
             <div class="tile !p-3"><b class="text-white">2 · Fly</b><br>The Kinéis satellite catches it and a ground station passes it on.</div>
             <div class="tile !p-3"><b class="text-white">3 · Decode</b><br>A decoder on the Verhaert Connect platform turns the bytes back into the numbers you see here.</div></div>
-          ${moreToggle(`<div class="text-[13px] text-slate-400 leading-relaxed">The kit runs the official Cassini example sketch, so sound and potentiometer are raw numbers with no unit. Light 0 means dark. The LoadProof load-event tag uses a different, signed 23-byte format with a decoder in the repository (<span class="font-mono text-[12px]">hardware/loadtag_kineis</span>). It has not been received over Kinéis yet.</div>`, 'Show details')}</div>
+          ${moreToggle(`<div class="text-[13px] text-slate-400 leading-relaxed">This packet came from the official Cassini example sketch on our KIM1 kit. A signed load-event format lives in the repository (<span class="font-mono text-[12px]">hardware/loadtag_kineis</span>) and has not been received over Kinéis yet.</div>`, 'Show details')}</div>
         <div class="space-y-4">
           <div class="card p-4 sm:p-5"><div class="text-[16px] font-semibold text-white">Coverage</div><div class="text-[14px] text-slate-300 mt-2 leading-snug">Global. 25 satellites at 650 km, 20 ground stations, no cellular network needed.</div><div class="text-[11.5px] text-slate-500 mt-2">Source: kineis.com</div></div>
           <div class="card p-4 sm:p-5"><div class="text-[16px] font-semibold text-white">Cost per sensor</div><div class="text-[28px] font-extrabold text-slate-400 mt-1.5">TBD</div><div class="text-[12.5px] text-slate-500 leading-snug">Prototype kit. We have no pricing yet, so we do not quote one.</div></div></div></div>
@@ -455,7 +452,7 @@ function detailHTML(a) {
     body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">A hot spot on the ground, seen twice</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A low-cost heat sensor sends a spike over Kinéis, then a thermal satellite confirms it from above. Where there is no sensor, weather stations are the fallback.</div></div>`;
     det = `<div class="card p-4 text-[13px] text-slate-400">An illustration: our kit measures temperature the same way, but no fire has been recorded.</div>`;
   } else if (a.kind === 'iot-pile') {
-    body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">The pile moved and the stump got loud</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A tag on the log pile wakes up on movement and a sound sensor listens for chainsaws. Both go out over Kinéis, even where there is no phone signal.</div><div class="mt-4 max-w-[220px]">${sensorTiles(['sound'])}</div><div class="text-[12px] text-slate-500 mt-2">Sound reading from our kit, for scale.</div></div>`;
+    body = `<div class="card p-5"><span class="tag demo">demo</span><div class="text-[22px] font-bold text-white mt-3 leading-snug">The pile moved and the stump got loud</div><div class="text-[14px] text-slate-400 mt-2 leading-snug">A tag on the log pile wakes up on movement and a sound sensor listens for chainsaws. Both go out over Kinéis, even where there is no phone signal.</div></div>`;
     det = `<div class="card p-4 text-[13px] text-slate-400">Example only. The alarm rule is not built yet.</div>`;
   } else if (a.kind === 'peru') {
     const c = peru[a.caseId], mv = c.moved_without_authorisation_m3 || {}, bad = !a.caseId.includes('control');

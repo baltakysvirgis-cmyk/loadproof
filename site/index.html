@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="landing/landing.css?v=3">
+<link rel="stylesheet" href="landing/landing.css?v=6">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
@@ -49,11 +49,17 @@
         <div id="iotmap"></div>
         <svg id="beam" class="beam"></svg>
         <div class="map-cap"><span class="live"></span><b>Uplink</b><span class="muted">Kaunas to a passing Kinéis satellite</span></div>
-        <div class="map-key"><span><i class="k-dev"></i>our kit</span><span><i class="k-grid"></i>planned sensor grid</span><span><i class="k-lt1"></i>LT1 cut</span></div>
+        <div class="map-key"><span><i class="k-dev"></i>our kit</span><span><i class="k-lt1"></i>LT1 cut</span></div>
+      </div>
+      <div class="glass mapwrap reveal d2 netwrap">
+        <div id="netmap"></div>
+        <div class="map-cap"><b>Planned sensor network</b></div>
+        <div class="map-key"><span><i class="k-grid"></i>sensor</span><span><i class="k-lt1"></i>LT1 cut</span></div>
+        <div class="map-note">Planned network (illustrative), sensors placed in mapped forest areas</div>
       </div>
     </div>
     <div class="glass packet-strip reveal d2">
-      <div class="ps-head"><span>Last message</span><span class="muted">Kinéis packet from our test kit, 28 Nov 2026 · 23 bytes</span></div>
+      <div class="ps-head"><span>Last message</span><span class="muted">Kinéis packet from our test kit, 28 Nov 2026</span></div>
       <div class="ps-tiles" id="tiles"></div>
     </div>
   </section>
@@ -65,33 +71,43 @@
         <div class="eyebrow"><i>02</i> Timber flows</div>
         <h2>Follow the <em>wood.</em></h2>
         <p id="flowLead"></p>
+        <div id="flowprod"></div>
       </div>
       <div class="visual reveal d1">
         <div class="glass mapcard"><svg id="map" role="img" aria-label="Map of the largest roundwood flows between EU countries in 2024"></svg>
-          <div class="legend"><span><i class="ln"></i>2024 flow, width = tonnes</span><span><i class="dot"></i>least-haul point</span></div></div>
+          <div class="legend"><span><i class="ln"></i>2024 flow, width = tonnes · colour = product</span><span><i class="dot"></i>least-haul point</span></div></div>
       </div>
     </div>
     <div class="stats reveal d2" id="stats"></div>
+    <div class="howto reveal" id="howto"></div>
     <div class="source reveal" id="fsrc"></div>
   </section>
 
   <section class="sec" id="protect">
     <div class="glow g3"></div>
-    <div class="sec-inner">
-      <div class="copy reveal">
-        <div class="eyebrow"><i>03</i> For governments</div>
-        <h2>Catch clearance <em>from space.</em></h2>
-        <p id="pcopy"></p>
-        <div class="cases" id="cases" role="tablist"></div>
+    <div class="sec-head reveal">
+      <div class="eyebrow"><i>03</i> For governments</div>
+      <h2>Catch clearance <em>from space.</em></h2>
+      <p id="pcopy">We compare two clear summer scenes and mark every new clearing in the forest — not just the plot we already knew. Click a clearing to compare before and after.</p>
+      <div class="regions" id="regions" role="tablist"></div>
+    </div>
+    <div class="pg reveal d1">
+      <div class="glass pg-map"><div id="clearmap"></div><div class="pg-stats" id="pgstats"></div></div>
+      <div class="glass pg-slide">
+        <div class="ba sqr" id="ba" style="--x:50%"><img id="baB" alt=""><img id="baA" class="after" alt="">
+          <svg id="baPoly" class="bapoly" viewBox="0 0 1400 1400" preserveAspectRatio="none"></svg>
+          <div class="handle"></div>
+          <span class="bl" id="blB" style="left:12px"></span><span class="bl" id="blA" style="right:12px"></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
+        <div class="verdict"><div class="vbadge" id="vb"></div><div><div class="vt" id="vt"></div><div class="muted" id="vs"></div></div></div>
+        <div class="src" id="psrc"></div>
       </div>
-      <div class="visual reveal d1">
-        <div class="glass">
-          <div class="ba" id="ba" style="--x:50%"><img id="baB" alt=""><img id="baA" class="after" alt=""><div class="handle"></div>
-            <span class="bl" id="blB" style="left:12px"></span><span class="bl" id="blA" style="right:12px"></span><input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after"></div>
-          <div class="verdict"><div class="vbadge" id="vb"></div><div><div class="vt" id="vt"></div><div class="muted" id="vs"></div></div></div>
-          <div class="src" id="psrc"></div>
-        </div>
-      </div>
+    </div>
+    <div class="clist reveal d2" id="clist"></div>
+    <div class="intl reveal">
+      <h3>How inspectors catch laundering</h3>
+      <p>Sometimes the cut is not the problem — the paperwork is. A permit claims a harvest from a forest that was never cut, and the wood is laundered from a forest that had no permit. These are real OSINFOR cases from Peru.</p>
+      <div class="cases" id="cases" role="tablist"></div>
     </div>
   </section>
 
@@ -103,13 +119,16 @@
 
 <footer class="foot">
   <div><b>Team Bim Bam Bum</b> · CASSINI Hackathon 2026</div>
-  <div class="muted">Imagery: Copernicus Sentinel-1 and -2, Landsat 8. Trade: Eurostat 2024. Peru cases: OSINFOR. Waybills, the permit check, the sensor grid and the satellite pass are illustrative.</div>
+  <div class="muted">Imagery: Copernicus Sentinel-2 (clearing detection) and Sentinel-1, Landsat 8, Hansen GFC v1.12. Trade: Eurostat Comext DS-045409, 2024. Peru cases: OSINFOR. Waybills, the permit check, the planned sensor network and the satellite pass are illustrative.</div>
 </footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="landing/landing.js?v=3"></script>
-<script src="landing/page.js?v=3"></script>
-<script type="module" src="landing/globe.js?v=3"></script>
-<script type="module" src="landing/kit.js?v=3"></script>
+<script src="landing/landing.js?v=6"></script>
+<script src="landing/sensors.js?v=6"></script>
+<script src="landing/europe.js?v=6"></script>
+<script src="landing/clearings.js?v=6"></script>
+<script src="landing/page.js?v=6"></script>
+<script type="module" src="landing/globe.js?v=6"></script>
+<script type="module" src="landing/kit.js?v=6"></script>
 </body>
 </html>
