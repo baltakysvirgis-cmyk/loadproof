@@ -39,23 +39,30 @@ def render():
         st.session_state.kineis_inbox = inbox = []
     b3.caption(f"{len(inbox)} message(s) received")
 
-    with st.expander("➕ Paste one message (hex)", expanded=not inbox):
-        c = st.columns([3, 1, 1, 1, 1])
-        hexin = c[0].text_input("Payload hex (46 characters)", key="k_hex", placeholder="00650002…")
-        dev = c[1].text_input("Device", value="DEMO-TAG-1", key="k_dev")
-        flat = c[2].text_input("Fix lat", key="k_flat")
-        flon = c[3].text_input("Fix lon", key="k_flon")
-        facc = c[4].text_input("Fix ±m", value="150", key="k_facc")
-        if st.button("Add message"):
-            try:
-                kineis.decode(hexin)
-                msg = {"device": dev, "payload": hexin}
-                if flat and flon:
-                    msg["fix"] = {"lat": float(flat), "lon": float(flon), "accuracy_m": float(facc or 150)}
-                inbox.append(msg)
+    with st.expander("➕ Paste from serial (the LoadTag sketch output, or plain hex)", expanded=not inbox):
+        st.caption("Open the Arduino serial monitor (115200), press the button on the tag, then copy the lines that "
+                   "contain `hex=` (or the whole log) and paste them here. Every 46-hex-digit payload is added; the "
+                   "repeats the tag prints are the same event and are counted once.")
+        hexin = st.text_area("Serial output / hex", key="k_hex", height=110,
+                             placeholder="LOADEVENT seq=1 plot=2 dm3=31500 time=1780000000 hex=000100027B0C80…")
+        c = st.columns([2, 1, 1, 1])
+        dev = c[0].text_input("Device id (from the Kinéis portal)", value="DEMO-TAG-1", key="k_dev")
+        flat = c[1].text_input("Doppler fix lat", key="k_flat")
+        flon = c[2].text_input("Doppler fix lon", key="k_flon")
+        facc = c[3].text_input("Fix ±m", value="150", key="k_facc")
+        if st.button("Add message(s)"):
+            found = kineis.extract_hex(hexin)
+            if not found:
+                st.error("No 23-byte payload (46 hex digits) found in the pasted text.")
+            else:
+                try:
+                    fix = {"lat": float(flat), "lon": float(flon), "accuracy_m": float(facc or 150)} if flat and flon else None
+                except ValueError:
+                    st.error("Fix lat/lon/accuracy must be numbers.")
+                    return
+                for h in found:
+                    inbox.append({"device": dev, "payload": h, **({"fix": fix} if fix else {})})
                 st.rerun()
-            except ValueError as e:
-                st.error(f"Not a valid 23-byte hex payload: {e}")
 
     with st.expander("📥 Import a Kinéis portal export (CSV or JSON): column names are placeholders"):
         st.caption("Edit the right-hand names to match your real export. Payload is assumed to be hex.")

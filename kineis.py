@@ -25,6 +25,7 @@ import hmac
 import io
 import json
 import math
+import re
 import struct
 from datetime import datetime, timezone
 
@@ -92,6 +93,16 @@ def decode(payload, key=None):
     }
 
 
+def extract_hex(text):
+    """All 23-byte (46 hex digit) payloads found in pasted text, in order. Accepts the plain hex or the serial log
+    of hardware/loadtag_send ("LOADEVENT seq=.. hex=<46 hex>", "TX 1/3 ok .. hex=<46 hex>"): the repeats it prints
+    are the same event, and ingest() counts them once."""
+    t = text.strip()
+    if re.fullmatch(r"[0-9A-Fa-f:\s]+", t):  # plain hex pasted with spaces/colons between bytes
+        t = re.sub(r"[:\s]", "", t)
+    return [m.group(0).lower() for m in re.finditer(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{46}(?![0-9A-Fa-f])", t)]
+
+
 # --- location check --------------------------------------------------------------------------------------------
 def distance_to_plot_m(plot, lat, lon):
     """Metres from a point to the plot polygon (0 if inside). Local flat-earth scale, fine below ~10 km."""
@@ -108,17 +119,19 @@ def location_check(plot, event, fix=None):
     status: OK (within accuracy + landing margin), FLAG (outside), UNVERIFIED (no independent Doppler fix).
     A tag-reported position is cheap to fake, so without a Doppler fix the result is never OK.
     """
-    tag_d = distance_to_plot_m(plot, event["lat"], event["lon"])
+    no_gps = abs(event["lat"]) < 1e-3 and abs(event["lon"]) < 1e-3  # 0,0 = tag without GPS (LoadTag default)
+    tag_d = None if no_gps else distance_to_plot_m(plot, event["lat"], event["lon"])
     if not fix:
-        return {"status": "UNVERIFIED", "tag_dist_m": tag_d, "fix_dist_m": None, "tolerance_m": None,
-                "text": f"no Doppler fix; tag-reported position is {tag_d:,.0f} m from the plot (self-reported)"}
+        txt = ("no Doppler fix and no GPS position in the payload" if tag_d is None else
+               f"no Doppler fix; tag-reported position is {tag_d:,.0f} m from the plot (self-reported)")
+        return {"status": "UNVERIFIED", "tag_dist_m": tag_d, "fix_dist_m": None, "tolerance_m": None, "text": txt}
     acc = float(fix.get("accuracy_m") or DOPPLER_ACCURACY_M)
     tol = acc + LANDING_MARGIN_M
     fix_d = distance_to_plot_m(plot, fix["lat"], fix["lon"])
     ok = fix_d <= tol
     txt = (f"Doppler fix is {fix_d:,.0f} m from the plot ({'inside tolerance' if ok else 'OUTSIDE tolerance'} "
            f"{tol:,.0f} m = {acc:,.0f} m accuracy + {LANDING_MARGIN_M:,.0f} m landing margin)")
-    if tag_d > tol:
+    if tag_d is not None and tag_d > tol:
         txt += f"; tag-reported position is {tag_d:,.0f} m away"
         ok = False
     return {"status": "OK" if ok else "FLAG", "tag_dist_m": tag_d, "fix_dist_m": fix_d, "tolerance_m": tol,
@@ -175,7 +188,7 @@ def ingest(messages, plots, waybills, keys=None):
             continue
         loc = location_check(plot, ev, m.get("fix"))
         d = loc["fix_dist_m"] if loc["fix_dist_m"] is not None else loc["tag_dist_m"]
-        row["location"] = f"{loc['status']} ({d:,.0f} m)"
+        row["location"] = f"{loc['status']} ({d:,.0f} m)" if d is not None else loc["status"]
         row["note"] = loc["text"]
         day = datetime.fromtimestamp(ev["unix_time"], timezone.utc).date()
         new.append({"waybill_id": f"K-{dev}-{ev['seq']}", "plot_id": plot["id"], "date": day,
@@ -279,6 +292,16 @@ def selftest():
     assert len(ks) == 3 and [e["status"] for e in ks] == ["OK", "YELLOW", "OK"], [e["status"] for e in ks]
     assert round(before[-1]["balance"] - after[-1]["balance"], 1) == round(31.5 + 29.0 + 30.2, 1)
     assert wallet.verify(before) is None
+    log = ("{\"hello\":\"LoadTag send\"}\nLOADEVENT seq=1 plot=2 dm3=31500 time=1780000000 hex=000100027B0C8000008000006A18A5003E11F1D1BADDC6\n"
+           "TX 1/3 ok +TX=0,0001 hex=000100027B0C8000008000006A18A5003E11F1D1BADDC6\nKIM1 off\n")
+    assert extract_hex(log) == ["000100027b0c8000008000006a18a5003e11f1d1baddc6"] * 2
+    assert extract_hex("00 01 00 02 7B 0C 80 00 00 80 00 00 6A 18 A5 00 3E 11 F1 D1 BA DD C6") == extract_hex(log)[:1]
+    assert extract_hex("nothing here") == []
+    nogps = decode(encode(1, 2, 31.5, 0.0, 0.0, 1_780_000_000, key))   # LoadTag without GPS: lat/lon = 0
+    a2 = next(x for x in ledger.load_plots() if x["id"] == "A")
+    ring = a2["geometry"]["coordinates"][0]
+    near = {"lat": ring[0][1] + 0.0003, "lon": ring[0][0], "accuracy_m": 150.0}
+    assert location_check(a2, nogps, near)["status"] == "OK" and location_check(a2, nogps)["status"] == "UNVERIFIED"
     nofix = ingest([{"device": "DEMO-TAG-1", "payload": sample_messages(plots)[5]["payload"]}], plots, wb)
     assert nofix[0][0]["location"].startswith("UNVERIFIED") and nofix[1].iloc[-1]["flag"].startswith("location unverified")
     # conflict: same seq, different body
