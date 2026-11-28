@@ -19,8 +19,14 @@ st.set_page_config(page_title="LoadProof", page_icon="🌲", layout="centered")
 
 
 @st.cache_data
-def get_data():
+def _judge(_stamp):
     return ledger.judge_all()
+
+
+def get_data():
+    """Cached verdicts; recomputed whenever a data/ or cache/ file changes."""
+    files = list((ROOT / "data").glob("*")) + list((ROOT / "cache").glob("*.json"))
+    return _judge(tuple(sorted((f.name, f.stat().st_mtime) for f in files)))
 
 
 def is_synthetic(plot):
@@ -67,8 +73,11 @@ def satellite_lines(plot):
     sat = plot["satellite"]
     st.markdown(f"**Satellite ledger** — {sat['source']}")
     if sat.get("cut_detected"):
-        st.markdown(f"Cut detected: **{sat['cut_ha']:.2f} ha**, first seen cut **{sat['cut_date']}** "
-                    f"(last seen intact {sat['last_intact_date']})")
+        st.markdown(f"Cut detected: **{sat['cut_ha']:.2f} ha**. Seen intact **{sat['last_intact_date']}**, "
+                    f"seen cut **{sat['cut_date']}**")
+        if not is_synthetic(plot):
+            st.caption(f"{sat['n_clear_scenes']} cloud-free Sentinel-2 scenes, "
+                       f"{sat['date_range'][0]} to {sat['date_range'][1]}. Plot polygon {sat['polygon_area_ha']} ha.")
     else:
         st.markdown("**No cutting detected** on this plot.")
 
@@ -93,6 +102,9 @@ def phone_page(waybill_id):
 
     st.markdown(f"### Waybill {waybill_id}")
     verdict_banner(r["verdict"], f"Origin plot {plot['name']}")
+    st.markdown(source_badge(plot) + ("&nbsp;" + "<span style='background:#666;color:#fff;padding:2px 8px;"
+                "border-radius:6px'>SYNTHETIC WAYBILL</span>" if row.get("synthetic", True) else ""),
+                unsafe_allow_html=True)
     for reason in r["reasons"]:
         st.markdown(f"<div style='font-size:20px;margin-top:10px'>• {reason}</div>", unsafe_allow_html=True)
     if flags:
@@ -103,9 +115,6 @@ def phone_page(waybill_id):
     before_after(plot)
     st.markdown(
         f"Load: {row['volume_m3']} m³ {row['species']}, {row['date']}, truck {row['truck']}, to {row['buyer']}")
-    st.markdown(source_badge(plot) + ("&nbsp;" + "<span style='background:#666;color:#fff;padding:2px 8px;"
-                "border-radius:6px'>SYNTHETIC WAYBILL</span>" if row.get("synthetic", True) else ""),
-                unsafe_allow_html=True)
 
 
 # ---------------------------------------------------------------- dashboard
@@ -116,7 +125,7 @@ def dashboard():
 
     table = pd.DataFrame([{
         "Plot": p["name"],
-        "Data": "synthetic" if is_synthetic(p) else "REAL Sentinel-2",
+        "Data": "all synthetic" if is_synthetic(p) else "REAL Sentinel-2 · synthetic waybills",
         "Verdict": results[p["id"]]["verdict"],
         "Cut ha": f"{results[p['id']]['cut_ha']:.2f}",
         "Claimed m³": round(results[p["id"]]["claimed_m3"]),
@@ -152,6 +161,9 @@ def dashboard():
     before_after(plot)
 
     st.subheader("Paperwork ledger")
+    if not is_synthetic(plot):
+        st.warning("The satellite data for this plot is real. The waybills are SYNTHETIC: a fictional "
+                   "laundering scenario made for this demo, not real documents or companies.")
     pw = wb[wb["plot_id"] == plot["id"]].sort_values("date").copy()
     pw["flags"] = pw["waybill_id"].map(lambda w: ", ".join(r["waybill_flags"].get(w, [])))
     st.dataframe(pw, hide_index=True, use_container_width=True)

@@ -79,6 +79,60 @@ def main():
         w.writeheader()
         w.writerows(waybills)
     print(f"Wrote {len(plots)} synthetic plots and {len(waybills)} synthetic waybills to {DATA}")
+    make_real_plot_demo()
+
+
+# ---------------------------------------------------------------- real plot + SYNTHETIC waybills
+REAL_PLOTS = [
+    # id, display name, geojson, cache file
+    ("LT1", "LT1 Kazlų Rūda forest", "plots/LT1.geojson", "cache/LT1_cut.json"),
+]
+
+
+def make_real_plot_demo():
+    """Real Sentinel-2 plot(s) from cache + SYNTHETIC waybills that launder timber through them.
+
+    Scenario (fictional): a trader declares ~2x more timber from LT1 than the cut can yield, and
+    backdates two loads to before the forest was cut. The excess stands for wood of another
+    origin (e.g. sanctioned Belarusian/Russian timber) relabelled with this plot's paperwork.
+    """
+    root = Path(__file__).parent
+    real, waybills = [], []
+    for pid, name, gj_path, cache in REAL_PLOTS:
+        if not (root / cache).exists():
+            print(f"Skipping {pid}: {cache} missing - run satellite.py first")
+            continue
+        gj = json.loads((root / gj_path).read_text(encoding="utf-8"))
+        geom = gj["features"][0]["geometry"] if gj.get("type") == "FeatureCollection" else gj
+        sat = json.loads((root / cache).read_text(encoding="utf-8"))
+        real.append({"id": pid, "name": name, "synthetic": False, "area_ha": sat["polygon_area_ha"],
+                     "geometry": geom, "satellite_cache": cache})
+
+        rng = random.Random(7)
+        intact = date.fromisoformat(sat["last_intact_date"])
+        n_loads = 64  # ~2,100 m3 at ~33 m3/truck vs max 2.83 ha x 350 = ~990 m3
+        for i in range(n_loads):
+            if i < 2:  # backdated: the forest was still standing on these dates
+                day = intact - timedelta(days=20 - 7 * i)
+            else:      # spread over the winter cut window and spring haulage
+                day = intact + timedelta(days=10 + int(i * 150 / n_loads))
+            waybills.append({
+                "waybill_id": f"W-{1000 + i + 1:04d}",
+                "plot_id": pid,
+                "date": day.isoformat(),
+                "volume_m3": round(rng.uniform(29, 37), 1),
+                "species": rng.choice(["pine", "pine", "spruce"]),
+                "truck": f"SYN-{rng.randint(100, 999)}",
+                "buyer": rng.choice(["Export Terminal Gamma (synthetic)", "Sawmill Alfa (synthetic)"]),
+                "synthetic": True,
+            })
+    if real:
+        (DATA / "real_plots.json").write_text(json.dumps(real, indent=2, ensure_ascii=False), encoding="utf-8")
+        with open(DATA / "real_waybills.csv", "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(waybills[0].keys()))
+            w.writeheader()
+            w.writerows(waybills)
+        print(f"Wrote {len(real)} REAL satellite plot(s) with {len(waybills)} SYNTHETIC waybills")
 
 
 if __name__ == "__main__":

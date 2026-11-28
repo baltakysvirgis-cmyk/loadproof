@@ -41,6 +41,16 @@ python -m venv .venv
 | `satellite.py` | Sentinel-2 cut detection for a real polygon → `cache/<id>_cut.json`, `_ndvi.csv`, `_before_after.png` |
 | `make_waybills_pdf.py` | printable waybills with QR codes → `out/waybills.pdf` |
 
+## Real plot LT1 (Kazlų Rūda forest)
+
+Found with `scout.py` and measured with `satellite.py` on live Sentinel-2 data. It shows **2.83 ha cut, seen
+intact 2025-11-04 and seen cut 2026-03-11** (75 cloud-free scenes, Apr 2025 – Nov 2026). The results are cached in
+`cache/LT1_*`, so the demo runs offline. Re-run detection without downloading anything:
+`python satellite.py --id LT1 --geojson plots/LT1.geojson --from-cache`.
+
+Its 64 waybills (W-1001 to W-1064) are **synthetic**. They describe a fictional laundering scenario: about 2,100 m³
+is claimed against a capacity of 566–990 m³, and two loads are dated before the cut. The result is RED.
+
 ## Data honesty
 
 - Plots A–D and all waybills are **synthetic** and are labelled that way on screen and in print.

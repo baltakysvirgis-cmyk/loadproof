@@ -1,0 +1,65 @@
+waybill_id,plot_id,date,volume_m3,species,truck,buyer,synthetic
+W-1001,LT1,2025-10-15,31.6,pine,SYN-504,Export Terminal Gamma (synthetic),True
+W-1002,LT1,2025-10-22,29.6,spruce,SYN-196,Sawmill Alfa (synthetic),True
+W-1003,LT1,2025-11-18,33.7,spruce,SYN-319,Export Terminal Gamma (synthetic),True
+W-1004,LT1,2025-11-21,29.7,pine,SYN-171,Export Terminal Gamma (synthetic),True
+W-1005,LT1,2025-11-23,29.7,pine,SYN-160,Export Terminal Gamma (synthetic),True
+W-1006,LT1,2025-11-25,36.6,spruce,SYN-742,Export Terminal Gamma (synthetic),True
+W-1007,LT1,2025-11-28,33.6,pine,SYN-150,Export Terminal Gamma (synthetic),True
+W-1008,LT1,2025-11-30,29.4,pine,SYN-396,Sawmill Alfa (synthetic),True
+W-1009,LT1,2025-12-02,30.2,pine,SYN-684,Sawmill Alfa (synthetic),True
+W-1010,LT1,2025-12-05,33.5,spruce,SYN-285,Export Terminal Gamma (synthetic),True
+W-1011,LT1,2025-12-07,33.7,spruce,SYN-292,Sawmill Alfa (synthetic),True
+W-1012,LT1,2025-12-09,29.8,spruce,SYN-164,Export Terminal Gamma (synthetic),True
+W-1013,LT1,2025-12-12,34.0,pine,SYN-796,Sawmill Alfa (synthetic),True
+W-1014,LT1,2025-12-14,35.2,pine,SYN-699,Sawmill Alfa (synthetic),True
+W-1015,LT1,2025-12-16,31.9,pine,SYN-913,Export Terminal Gamma (synthetic),True
+W-1016,LT1,2025-12-19,34.6,pine,SYN-183,Sawmill Alfa (synthetic),True
+W-1017,LT1,2025-12-21,33.2,pine,SYN-846,Sawmill Alfa (synthetic),True
+W-1018,LT1,2025-12-23,31.3,pine,SYN-220,Sawmill Alfa (synthetic),True
+W-1019,LT1,2025-12-26,30.3,pine,SYN-255,Sawmill Alfa (synthetic),True
+W-1020,LT1,2025-12-28,32.4,spruce,SYN-179,Sawmill Alfa (synthetic),True
+W-1021,LT1,2025-12-30,31.7,pine,SYN-708,Sawmill Alfa (synthetic),True
+W-1022,LT1,2026-01-02,33.6,pine,SYN-170,Export Terminal Gamma (synthetic),True
+W-1023,LT1,2026-01-04,36.6,pine,SYN-813,Export Terminal Gamma (synthetic),True
+W-1024,LT1,2026-01-06,29.5,spruce,SYN-417,Sawmill Alfa (synthetic),True
+W-1025,LT1,2026-01-09,31.3,pine,SYN-784,Sawmill Alfa (synthetic),True
+W-1026,LT1,2026-01-11,29.2,pine,SYN-463,Export Terminal Gamma (synthetic),True
+W-1027,LT1,2026-01-13,33.9,pine,SYN-160,Export Terminal Gamma (synthetic),True
+W-1028,LT1,2026-01-16,35.1,pine,SYN-856,Export Terminal Gamma (synthetic),True
+W-1029,LT1,2026-01-18,32.2,pine,SYN-182,Export Terminal Gamma (synthetic),True
+W-1030,LT1,2026-01-20,32.6,spruce,SYN-384,Export Terminal Gamma (synthetic),True
+W-1031,LT1,2026-01-23,35.6,spruce,SYN-385,Sawmill Alfa (synthetic),True
+W-1032,LT1,2026-01-25,36.9,spruce,SYN-489,Export Terminal Gamma (synthetic),True
+W-1033,LT1,2026-01-28,30.2,pine,SYN-254,Export Terminal Gamma (synthetic),True
+W-1034,LT1,2026-01-30,34.3,pine,SYN-596,Export Terminal Gamma (synthetic),True
+W-1035,LT1,2026-02-01,31.1,pine,SYN-249,Sawmill Alfa (synthetic),True
+W-1036,LT1,2026-02-04,33.3,spruce,SYN-679,Sawmill Alfa (synthetic),True
+W-1037,LT1,2026-02-06,36.6,spruce,SYN-979,Export Terminal Gamma (synthetic),True
+W-1038,LT1,2026-02-08,32.7,spruce,SYN-917,Sawmill Alfa (synthetic),True
+W-1039,LT1,2026-02-11,32.2,pine,SYN-206,Sawmill Alfa (synthetic),True
+W-1040,LT1,2026-02-13,34.1,pine,SYN-295,Export Terminal Gamma (synthetic),True
+W-1041,LT1,2026-02-15,36.9,pine,SYN-266,Export Terminal Gamma (synthetic),True
+W-1042,LT1,2026-02-18,31.7,pine,SYN-204,Export Terminal Gamma (synthetic),True
+W-1043,LT1,2026-02-20,33.5,spruce,SYN-203,Sawmill Alfa (synthetic),True
+W-1044,LT1,2026-02-22,33.9,pine,SYN-995,Export Terminal Gamma (synthetic),True
+W-1045,LT1,2026-02-25,33.9,pine,SYN-749,Sawmill Alfa (synthetic),True
+W-1046,LT1,2026-02-27,36.6,spruce,SYN-472,Sawmill Alfa (synthetic),True
+W-1047,LT1,2026-03-01,30.0,pine,SYN-577,Sawmill Alfa (synthetic),True
+W-1048,LT1,2026-03-04,32.9,pine,SYN-247,Export Terminal Gamma (synthetic),True
+W-1049,LT1,2026-03-06,35.0,spruce,SYN-371,Sawmill Alfa (synthetic),True
+W-1050,LT1,2026-03-08,35.6,pine,SYN-628,Export Terminal Gamma (synthetic),True
+W-1051,LT1,2026-03-11,30.6,spruce,SYN-470,Export Terminal Gamma (synthetic),True
+W-1052,LT1,2026-03-13,34.5,pine,SYN-876,Sawmill Alfa (synthetic),True
+W-1053,LT1,2026-03-15,36.8,pine,SYN-812,Sawmill Alfa (synthetic),True
+W-1054,LT1,2026-03-18,33.1,pine,SYN-464,Export Terminal Gamma (synthetic),True
+W-1055,LT1,2026-03-20,33.3,spruce,SYN-437,Export Terminal Gamma (synthetic),True
+W-1056,LT1,2026-03-22,33.9,pine,SYN-925,Export Terminal Gamma (synthetic),True
+W-1057,LT1,2026-03-25,35.5,spruce,SYN-922,Export Terminal Gamma (synthetic),True
+W-1058,LT1,2026-03-27,30.6,pine,SYN-464,Export Terminal Gamma (synthetic),True
+W-1059,LT1,2026-03-29,36.9,pine,SYN-583,Sawmill Alfa (synthetic),True
+W-1060,LT1,2026-04-01,30.5,spruce,SYN-452,Sawmill Alfa (synthetic),True
+W-1061,LT1,2026-04-03,35.5,spruce,SYN-457,Sawmill Alfa (synthetic),True
+W-1062,LT1,2026-04-05,29.6,pine,SYN-332,Sawmill Alfa (synthetic),True
+W-1063,LT1,2026-04-08,30.6,pine,SYN-594,Export Terminal Gamma (synthetic),True
+W-1064,LT1,2026-04-10,32.8,spruce,SYN-452,Export Terminal Gamma (synthetic),True
