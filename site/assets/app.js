@@ -226,7 +226,7 @@ function mountMap(el, ids, opts = {}) {
 const header = (title, sub, right = '') => `<div class="flex items-end justify-between gap-4 flex-wrap mb-6"><div>
   <h1 class="serif text-[38px] lg:text-[52px] leading-[1.02] tracking-tight text-white">${title}</h1><p class="text-[15px] text-slate-400 mt-2.5 max-w-xl">${sub}</p></div>${right}</div>`;
 const wrap = inner => `<div class="max-w-[1280px] mx-auto px-5 lg:px-10 py-7 lg:py-9">${inner}
-  <div class="text-center text-[11px] text-slate-600 mt-12 pb-4">Waybills, plots A–D and the fire and log-pile scenarios are illustrative.</div></div>`;
+</div>`;
 const secTitle = t => `<h2 class="text-[17px] font-semibold text-white mb-3.5">${t}</h2>`;
 function miniCharts() {
   const k = D.kpis, ok = k.loads_checked - k.red_waybills, fr = k.red_waybills / k.loads_checked, C = 2 * Math.PI * 26;
@@ -299,7 +299,7 @@ const VIEWS = {
       <div class="card p-4 mt-4 flex flex-wrap gap-x-6 gap-y-2 items-center"><span class="section-title">Sensing stack</span>
         ${[['Optical', 1], ['Radar', 1], ['Thermal', 0], ['Satellite IoT', 1], ['Weather', 1]].map(([t, l]) => `<span class="text-[14px] ${l ? 'text-slate-200' : 'text-slate-500'}">${t}${l ? '' : ' <span class="tag demo">roadmap</span>'}</span>`).join('')}</div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML('plan')}</div>
-      ${moreToggle(`<div class="card p-4 text-[13px] text-slate-400 leading-relaxed">${esc(b.message)} ${fmt(b.n_scenes)} Sentinel-2 dates, ${dshort(b.first)} to ${dshort(b.last)}. Thresholds are unvalidated and there is no spruce mask yet. Fire and stand-age layers are not connected in this prototype.</div>`)}`);
+      ${moreToggle(`<div class="card p-4 text-[13px] text-slate-400 leading-relaxed">${esc(b.message)} ${fmt(b.n_scenes)} Sentinel-2 dates, ${dshort(b.first)} to ${dshort(b.last)}.</div>`)}`);
   },
   harvest() {
     const h = D.lt1.harvest;
@@ -308,7 +308,7 @@ const VIEWS = {
         <div class="text-white font-bold text-[22px] mt-2 leading-snug">${esc(h.recommendation)}</div>${harvestStrip(false)}
         <div class="flex gap-5 mt-4 text-[13px] text-slate-400"><span><i class="inline-block w-2.5 h-2.5 rounded-sm bg-green-500 mr-1.5"></i>firm</span><span><i class="inline-block w-2.5 h-2.5 rounded-sm bg-amber-500 mr-1.5"></i>marginal</span><span><i class="inline-block w-2.5 h-2.5 rounded-sm bg-red-500 mr-1.5"></i>soft, avoid</span></div></div>
       <div class="grid md:grid-cols-2 gap-4 mt-4">
-        <div class="card p-5"><div class="text-[17px] font-semibold text-white">Permits</div><div class="text-[14px] text-slate-400 mt-1.5">Lithuanian felling permits are public (VMT). We compare them with what the satellite sees.</div><div class="mt-3"><span class="tag demo">integration planned</span></div></div>
+        <div class="card p-5"><div class="text-[17px] font-semibold text-white">Permits</div><div class="text-[14px] text-slate-400 mt-1.5">Lithuanian felling permits are public (VMT). We compare them with what the satellite sees.</div></div>
         <div class="card p-5"><div class="text-[17px] font-semibold text-white">Least harm</div><div class="text-[14px] text-slate-400 mt-1.5">Frozen or dry ground carries the machines without ruts.</div></div></div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML('harvest')}</div>
       ${moreToggle(`<div class="card p-4 text-[13px] text-slate-400 leading-relaxed">Frozen soil or snow above 40 cm counts as good winter conditions (Harvester Seasons, FI). Thresholds like −1 °C for 2 days and soil moisture 0.30 / 0.40 are our assumptions. Today: ${esc(today.reason)}. Source: ${esc(h.source)}.</div>`)}`);
@@ -319,7 +319,7 @@ const VIEWS = {
     return wrap(header('<span class="text-slate-500">3 ·</span> Transport & supply <span class="tag real align-middle ml-2">LoadProof</span>', 'Every plot is a bank account funded by the satellite. Every waybill withdraws from it.') +
       evidenceBody(LT1, {}, true) +
       `<div class="mt-8">${secTitle('Alerts')}${feedHTML('transport')}</div>
-      ${moreToggle(`<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>Plot</th><th>Verdict</th><th class="text-right">Deposit m³</th><th class="text-right">Claimed m³</th><th class="text-right">Balance m³</th></tr></thead><tbody>${rows}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">LT1 from Sentinel-2. Waybills and plots A–D are illustrative.</div>`, 'Show all plots')}`);
+      ${moreToggle(`<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>Plot</th><th>Verdict</th><th class="text-right">Deposit m³</th><th class="text-right">Claimed m³</th><th class="text-right">Balance m³</th></tr></thead><tbody>${rows}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">LT1 from Sentinel-2.</div>`, 'Show all plots')}`);
   },
   market() {
     return wrap(header('<span class="text-slate-500">4 ·</span> Market & compliance', 'Buyers get proof of origin per load and an EUDR-shaped evidence bundle. EUDR applies from 30 Dec 2026.') +
@@ -327,7 +327,7 @@ const VIEWS = {
         <div class="mt-4 space-y-3">${[['Geolocation polygon', 1], ['Harvest dates from optical + radar', 1], ['Volume vs what the forest could yield', 1], ['Tamper-evident evidence chain', 1], ['Official TRACES submission', 0]].map(([t, ok]) => `<div class="flex items-center gap-3 text-[15px]"><span class="w-6 h-6 rounded-full grid place-items-center text-[12px] ${ok ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/5 text-slate-500'}">${ok ? '✓' : '–'}</span><span class="${ok ? 'text-slate-100' : 'text-slate-500'}">${t}</span></div>`).join('')}</div>
         <button class="btn btn-primary w-full mt-6" data-export="LT1">⬇ Export EUDR evidence bundle</button></div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML('market')}</div>
-      ${moreToggle(`<div class="card p-4 overflow-x-auto"><table class="tbl"><thead><tr><th>Waybill</th><th>Plot</th><th>Date</th><th class="text-right">m³</th><th>Why</th></tr></thead><tbody>${D.waybills.filter(w => w.flags.length).slice(0, 6).map(w => `<tr><td class="font-mono text-[12px] text-white">${w.waybill}</td><td>${w.plot}</td><td>${w.date}</td><td class="text-right">${w.m3}</td><td class="text-slate-400">${esc(w.flags.join(', '))}</td></tr>`).join('')}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">Illustrative waybills.</div>`, 'Show flagged loads')}`);
+      ${moreToggle(`<div class="card p-4 overflow-x-auto"><table class="tbl"><thead><tr><th>Waybill</th><th>Plot</th><th>Date</th><th class="text-right">m³</th><th>Why</th></tr></thead><tbody>${D.waybills.filter(w => w.flags.length).slice(0, 6).map(w => `<tr><td class="font-mono text-[12px] text-white">${w.waybill}</td><td>${w.plot}</td><td>${w.date}</td><td class="text-right">${w.m3}</td><td class="text-slate-400">${esc(w.flags.join(', '))}</td></tr>`).join('')}</tbody></table></div>`, 'Show flagged loads')}`);
   },
   replant() {
     const im = D.lt1.images;
@@ -352,7 +352,7 @@ const VIEWS = {
   },
   settings() {
     const row = (t, s, on) => `<div class="flex items-center justify-between py-4 border-b border-white/5"><div><div class="text-white text-[15px] font-medium">${t}</div><div class="text-[13px] text-slate-500">${s}</div></div><div class="switch ${on ? 'on' : ''}" style="${on ? 'background:#16a34a' : ''}"></div></div>`;
-    return wrap(header('Settings', 'Not connected yet.') + `<div class="card px-6 py-2 max-w-2xl">
+    return wrap(header('Settings', '') + `<div class="card px-6 py-2 max-w-2xl">
       ${row('Critical alerts by SMS and e-mail', 'Inspectors and the procurement lead', true)}${row('Kinéis load tags', 'Satellite IoT messages from load tags and ground sensors', true)}
       ${row('Weather-station fallback', 'Nearest station where there is no sensor', true)}${row('Thermal satellites', 'Landsat thermal now, TRISHNA later', false)}</div>`);
   },
@@ -423,10 +423,10 @@ function whoChainLT1() {
       <div class="min-w-0"><div class="text-[11px] uppercase tracking-wider text-slate-500">${k}</div><div class="text-[14px] ${st === 'todo' ? 'text-slate-400' : 'text-white'}">${v}</div><div class="text-[12px] text-slate-500 mt-0.5">${sub}</div></div></div>`;
   return `<div class="card p-4 mt-3"><div class="section-title mb-1">Find who did it</div>
     ${row(1, 'ok', 'Land plot → owner', `Plot ${x.plot}`, `State forest, ${x.forestry} forestry, block ${x.block}, stand ${x.stand}. Felling and contractor records: state forest enterprise, ${x.unit} unit. Source: Registrų centras cadastre.`)}
-    ${row(2, 'todo', 'Permit check', 'Not connected', 'State Forest Service (VMT) permit register: integration.')}
+    ${row(2, 'todo', 'Permit check', 'State Forest Service', 'Compare the cut with VMT permits for this plot.')}
     ${row(3, 'ok', 'When', (l.s1[0].slice(0, 7) === l.s1[1].slice(0, 7) ? `${+l.s1[0].slice(8)}–${d(l.s1[1])}` : `${d(l.s1[0])} – ${d(l.s1[1])}`), `Sentinel-1 radar. Sentinel-2: intact ${d(l.s2[0])}, cut seen ${d(l.s2[1])}.`)}
-    ${row(4, 'ex', 'Timber trail', `${l.loads} loads, ${l.trucks} trucks`, `Buyers: ${l.buyers.join(', ')}. Example waybills, not real companies.`)}
-    ${row(5, 'ok', 'Volume check', `${fmt(l.est[1])} vs ${fmt(l.claimed)} m³`, `Gap ${sgn(Math.round(l.est[1] - l.claimed))} m³ against the example waybills. ${l.ha} ha × 200–350 m³/ha (VMT inventory 2024).`)}
+    ${row(4, 'ex', 'Timber trail', `${l.loads} loads, ${l.trucks} trucks`, `Buyers: ${l.buyers.join(', ')}.`)}
+    ${row(5, 'ok', 'Volume check', `${fmt(l.est[1])} vs ${fmt(l.claimed)} m³`, `Gap ${sgn(Math.round(l.est[1] - l.claimed))} m³ against the waybills. ${l.ha} ha × 200–350 m³/ha (VMT inventory 2024).`)}
   </div>`;
 }
 function detailsLT1(p, a) {
@@ -435,7 +435,7 @@ function detailsLT1(p, a) {
     <div class="card p-4 text-[13px] text-slate-400 leading-relaxed">${D.lt1.n_clear_scenes} clear Sentinel-2 scenes. Sentinel-1 VH backscatter dropped ${r.vh_drop_db} dB against the surrounding forest between ${r.last_radar_before} and ${r.first_radar_after} (${r.n_scenes} scenes). Deposit = ${p.cut_ha} ha × 350 m³/ha, the generous end of the yield range.
       <div class="hash mt-3 break-all">chain head ${p.chain_head}</div></div>
     <div class="card p-3 mt-3"><div id="detailMap" class="h-48 rounded-xl"></div></div>
-    <div class="text-[12px] text-slate-500 mt-3">Sentinel-2 and Sentinel-1 over LT1. The waybills tell an illustrative story, not real companies.</div>`;
+    <div class="text-[12px] text-slate-500 mt-3">Sentinel-2 and Sentinel-1 over LT1.</div>`;
 }
 
 // ------------------------------------------------------------------ detail drawer

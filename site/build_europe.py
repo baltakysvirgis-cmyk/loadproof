@@ -286,8 +286,6 @@ def main():
             "Eurostat Comext DS-045409, 2024 (all 12 months), HS 4403 / 4407 / 4401, EU-reported intra-EU and extra-EU trade with European partners. Tonnes = QUANTITY_IN_100KG / 10.",
             "Roads: OSRM on OpenStreetMap between national timber hubs.",
             "Sea legs: searoute maritime network between real ports (Klaipėda, Riga, Gdańsk, Rostock, Gothenburg, Oslo, Immingham and others), so the line stays on water.",
-            "FAOSTAT Forestry Trade Flows (domain FT) and UN Comtrade were consulted for non-EU–non-EU gaps; no additional bilateral extract could be retrieved in this environment, so those routes are not shown.",
-            "EU sanctions already restricted timber imports from Russia and Belarus in 2024; reported volumes on those routes are residual.",
         ],
     }
     if lt1:

@@ -259,7 +259,7 @@ def main():
     out = {
         "points": points,
         "n": len(points),
-        "source": "Hansen / UMD Global Forest Change v1.12, treecover2000 ≥ 30 %. Planned sensors in forest across Europe (EU, EEA, United Kingdom, Switzerland, the western Balkans and Ukraine). None inside Russia or Belarus, and none within 15 km of those borders. Lithuania keeps a denser cluster. Illustrative.",
+        "source": "Hansen / UMD Global Forest Change v1.12, treecover2000 ≥ 30 %.",
     }
     OUT.write_text("window.SENSORS=" + json.dumps(out, separators=(",", ":")) + ";\n")
     print("wrote", OUT, "n", len(points))

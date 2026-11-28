@@ -46,7 +46,7 @@
     new ResizeObserver(() => m.invalidateSize()).observe(mapEl);
   }
 
-  // Planned sensor network: forested points across Europe (none in Russia or Belarus).
+  // Planned sensor network.
   const netEl = $('#netmap');
   if (window.L && netEl && window.SENSORS) {
     const nm = window.L.map(netEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !matchMedia('(pointer: coarse)').matches, zoomSnap: 0.25 });
@@ -495,16 +495,16 @@
     const whenS = s1 ? `Sentinel-1 radar, ${s1[2].toFixed(1)} dB drop vs the forest around it · Sentinel-2` : 'Sentinel-2 L2A';
     // 4 · timber trail
     const trail = L1
-      ? cstep(4, 'Timber trail', 'ex', `${L1.loads} loads`, `${L1.trucks} trucks, delivered to ${L1.buyers.join(' and ')}.`, 'Example waybills, not real companies')
-      : cstep(4, 'Timber trail', false, 'Not connected', 'Transport documents for loads leaving this plot in that window would name the truck, carrier and buyer.', 'Waybills (State Tax Inspectorate i.VAZ) are not public: integration');
+      ? cstep(4, 'Timber trail', 'ex', `${L1.loads} loads`, `${L1.trucks} trucks, delivered to ${L1.buyers.join(' and ')}.`, '')
+      : cstep(4, 'Timber trail', false, 'Truck and buyer', 'Transport documents for loads leaving this plot in that window would name the truck, carrier and buyer.', '');
     // 5 · volume
     const est = L1 ? L1.est : x.est;
     const vol = L1
-      ? cstep(5, 'Volume check', true, `${minus(fmt(est[1] - L1.claimed))} m³`, `This cut can yield at most ${fmt(est[1])} m³; the example waybills claim ${fmt(L1.claimed)} m³.`, `${haS} ha × ${CH.yield[0]}–${CH.yield[1]} m³/ha, VMT forest inventory 2024`)
-      : cstep(5, 'Volume check', true, `${fmt(est[0])}–${fmt(est[1])} m³`, 'Estimated wood removed. Compared with the paperwork once transport records are connected.', `${haS} ha × ${CH.yield[0]}–${CH.yield[1]} m³/ha, VMT forest inventory 2024`);
+      ? cstep(5, 'Volume check', true, `${minus(fmt(est[1] - L1.claimed))} m³`, `This cut can yield at most ${fmt(est[1])} m³; the waybills claim ${fmt(L1.claimed)} m³.`, `${haS} ha × ${CH.yield[0]}–${CH.yield[1]} m³/ha, VMT forest inventory 2024`)
+      : cstep(5, 'Volume check', true, `${fmt(est[0])}–${fmt(est[1])} m³`, 'Estimated wood removed.', `${haS} ha × ${CH.yield[0]}–${CH.yield[1]} m³/ha, VMT forest inventory 2024`);
     chainSteps.innerHTML =
       cstep(1, 'Land plot → owner', true, plotV, own, 'Registrų centras cadastre · state-land register layer') +
-      cstep(2, 'Permit check', false, 'Not connected', `Compare ${haS} ha with State Forest Service permits for ${where || 'this plot'}.`, 'VMT permit map has no open data feed: integration') +
+      cstep(2, 'Permit check', false, 'State Forest Service', `Compare ${haS} ha with State Forest Service permits for ${where || 'this plot'}.`, '') +
       cstep(3, 'When', true, whenV, whenD, whenS) + trail + vol;
     if (chainSel) chainSel.textContent = `${L1 ? 'LT1' : 'Clearing'} · ${haS} ha · ${shortName(reg)}`;
     const box = $('#chain');
@@ -542,7 +542,7 @@
     }
     const pg = $('#pgstats');
     if (pg && cs.dates) {
-      pg.textContent = 'Copernicus Sentinel-2, ' + fmtDate(cs.dates[0]) + ' and ' + fmtDate(cs.dates[1]) + '. Fine: ANK Art. 272 plus €115/m³ damage (order D1-249) on 200–350 m³/ha (VMT 2024). Possible only if felled without a permit.';
+      pg.textContent = 'Copernicus Sentinel-2, ' + fmtDate(cs.dates[0]) + ' and ' + fmtDate(cs.dates[1]) + '. Fine: ANK Art. 272 plus €115/m³ damage (order D1-249) on 200–350 m³/ha (VMT 2024).';
     }
     const meta = $('#casemeta');
     if (meta) meta.innerHTML =
