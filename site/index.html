@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forest OS · satellites see the forest, our sensors feel it</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%2334d399%22 d=%22M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z%22/%3E%3C/svg%3E">
-<meta name="description" content="Forest OS: satellite IoT for harvest timing, European timber flows, and catching illegal clearance from space. CASSINI Hackathon 2026, team Bim Bam Bum.">
+<meta name="description" content="Forest OS: satellite IoT for harvest timing, European timber flows, and catching illegal clearance from space. CASSINI Hackathon 2026, team BimBamBum.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="landing/landing.css?v=11">
+<link rel="stylesheet" href="landing/landing.css?v=12">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"></div>
 <nav class="nav">
-  <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></span>Forest OS</a>
+  <a href="#top" class="brand"><span class="mark"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></span><span class="brand-txt"><b>Forest OS</b><small>BimBamBum</small></span></a>
   <div class="links"><a href="#sense">Sense</a><a href="#flow">Flow</a><a href="#protect">Protect</a></div>
   <a class="pill" href="app.html">Open console <span aria-hidden="true">→</span></a>
 </nav>
@@ -23,8 +23,9 @@
 <header class="hero" id="top">
   <canvas id="globe" aria-label="A rotating Earth covered in trees, with a leaf orbiting it like a satellite"></canvas>
   <div class="hero-copy">
-    <div class="eyebrow">Team Bim Bam Bum · CASSINI Hackathon 2026</div>
+    <div class="eyebrow">CASSINI Hackathon 2026</div>
     <h1>Forest <em>OS</em></h1>
+    <div class="team">BimBamBum</div>
     <p class="sub">Optical satellites see the forest. <span>Our sensors feel it, and talk straight to space.</span></p>
   </div>
   <a class="chip c1" href="#sense"><b>−1 °C</b><span>from our sensor, tonight</span></a>
@@ -56,7 +57,7 @@
         <div id="netmap"></div>
         <div class="map-cap"><b>Planned sensor network</b></div>
         <div class="map-key"><span><i class="k-grid"></i>sensor</span></div>
-        <div class="map-note">One sensor per forest block calibrates satellite data for the whole area.</div>
+        <div class="map-note">Illustrative planned network in real forest across Europe, at least 15 km from the Russia and Belarus borders.</div>
       </div>
     </div>
     <div class="glass packet-strip reveal d2">
@@ -97,16 +98,16 @@
     </div>
     <div class="clearstage reveal d1">
       <div class="glass clearmain">
-        <div id="clearmap"></div>
-        <div class="cmap-ui">
-          <div class="seg" id="regions" role="tablist"></div>
-        </div>
-        <div class="tour-cap" id="tourcap" hidden></div>
-        <div class="swipe" id="swipe" style="--x:50%">
-          <div class="swipe-line" aria-hidden="true"></div>
+        <div class="seg case-tabs" id="casetabs" role="tablist"></div>
+        <div class="ba" id="swipe" style="--x:50%">
+          <img id="imgB" alt="Forest before the clearing">
+          <div class="after"><img id="imgA" alt="The same forest after the clearing"></div>
+          <div class="handle" aria-hidden="true"></div>
           <div class="swipe-hit" id="swipehit"></div>
+          <span class="bl" id="blB" style="left:12px"></span>
+          <span class="bl" id="blA" style="right:12px"></span>
         </div>
-        <div class="cmap-dates"><span id="blB"></span><span id="blA"></span></div>
+        <dl class="case-meta" id="casemeta"></dl>
       </div>
       <div class="glass chain" id="chain" aria-live="polite">
         <div class="chain-head"><h3>Find who did it</h3><span class="chain-sel" id="chainsel"></span></div>
@@ -127,7 +128,7 @@
 </main>
 
 <footer class="foot">
-  <div><b>Team Bim Bam Bum</b> · CASSINI Hackathon 2026</div>
+  <div class="foot-brand"><b>Forest OS</b><span>BimBamBum</span><span class="muted">CASSINI Hackathon 2026</span></div>
   <div class="muted">Imagery: Copernicus Sentinel-2 (clearing detection) and Sentinel-1, Landsat 8, Hansen GFC v1.12. Trade: Eurostat Comext DS-045409, 2024. Peru cases: OSINFOR. Land plots: Registrų centras open cadastre and state-land layer. Waybills, the planned sensor network and the satellite pass are illustrative; permit and transport-record checks are integrations, not yet connected.</div>
 </footer>
 
@@ -141,13 +142,13 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="landing/landing.js?v=11"></script>
-<script src="landing/sensors.js?v=11"></script>
-<script src="landing/europe.js?v=11"></script>
-<script src="landing/clearings.js?v=11"></script>
-<script src="landing/chain.js?v=11"></script>
-<script src="landing/page.js?v=11"></script>
-<script type="module" src="landing/globe.js?v=11"></script>
-<script type="module" src="landing/kit.js?v=11"></script>
+<script src="landing/landing.js?v=12"></script>
+<script src="landing/sensors.js?v=12"></script>
+<script src="landing/europe.js?v=12"></script>
+<script src="landing/clearings.js?v=12"></script>
+<script src="landing/chain.js?v=12"></script>
+<script src="landing/page.js?v=12"></script>
+<script type="module" src="landing/globe.js?v=12"></script>
+<script type="module" src="landing/kit.js?v=12"></script>
 </body>
 </html>

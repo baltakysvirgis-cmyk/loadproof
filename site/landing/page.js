@@ -1,4 +1,4 @@
-// Forest OS landing: content, maps, clearance tour and scroll reveals. Plain JS, no build step.
+// Forest OS landing: content, maps, clearance cases and scroll reveals. Plain JS, no build step.
 (() => {
   const L = window.LANDING, $ = s => document.querySelector(s);
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).get('t') !== null;
@@ -46,7 +46,7 @@
     new ResizeObserver(() => m.invalidateSize()).observe(mapEl);
   }
 
-  // Planned sensor network: ~24 nationwide points in real forest, one per large block.
+  // Planned sensor network: forested points across Europe (none in Russia or Belarus).
   const netEl = $('#netmap');
   if (window.L && netEl && window.SENSORS) {
     const nm = window.L.map(netEl, { zoomControl: false, attributionControl: true, scrollWheelZoom: false, dragging: !matchMedia('(pointer: coarse)').matches, zoomSnap: 0.25 });
@@ -54,8 +54,8 @@
       attribution: 'Tiles © Esri · forest mask: Hansen GFC treecover2000' }).addTo(nm);
     const netPts = (window.SENSORS.points || []).map(s => [s[0], s[1]]);
     const fitNet = () => {
-      if (netPts.length) nm.fitBounds(netPts, { padding: [18, 18], maxZoom: 8 });
-      else nm.fitBounds([[53.96, 21.7], [56.42, 26.5]], { padding: [12, 12] });
+      if (netPts.length) nm.fitBounds(netPts, { padding: [16, 16], maxZoom: 5 });
+      else nm.fitBounds([[36, -11], [71, 32]], { padding: [12, 12] });
     };
     fitNet();
     netPts.forEach(s => {
@@ -377,8 +377,8 @@
       });
       const B = E.best;
       if (B) {
-        // Label sits in emptier North-Sea space, joined by a thin leader, so it does not cover the routes.
-        const lx = B.x - 78, ly = B.y - 96;
+        // Label sits in empty northern Poland (≈16.6°E, 53.25°N), short leader to the gold point, covering no routes.
+        const lx = 596.8, ly = 433.5;
         LL.circleMarker([B.y, B.x], { radius: 9, color: '#fcd34d', weight: 1.5, fill: false, className: 'flow-best-ring', interactive: false }).addTo(uiGroup);
         LL.circleMarker([B.y, B.x], { radius: 5, color: '#fcd34d', weight: 0, fillColor: '#fcd34d', fillOpacity: 1, interactive: false }).addTo(uiGroup);
         LL.polyline([[B.y, B.x], [ly, lx]], {
@@ -511,263 +511,83 @@
   const chainDefault = reg => reg && (reg.clearings.find(c => c.lt1) || reg.clearings.slice().sort((a, b) => b.ha - a.ha)[0]);
 
   const CL = window.CLEARINGS;
-  const capEl = $('#tourcap');
+  const CASES = [
+    { id: 'lt1', cid: 'kruuda-2', tab: 'LT1', ha: 2.83, place: 'Kazlų Rūda forest, Lithuania',
+      before: 'assets/clear/case_lt1_before.jpg', after: 'assets/clear/case_lt1_after.jpg',
+      dates: ['2025-09-02', '2026-06-27'], fine: '€118k' },
+    { id: 'c294', cid: 'kruuda-1', tab: '2.94 ha', ha: 2.94, place: 'Kazlų Rūda forest, Lithuania',
+      before: 'assets/clear/case_294_before.jpg', after: 'assets/clear/case_294_after.jpg',
+      dates: ['2025-09-02', '2026-06-27'], fine: '€123k' },
+    { id: 'c203', cid: 'kruuda-4', tab: '2.03 ha', ha: 2.03, place: 'Kazlų Rūda forest, Lithuania',
+      before: 'assets/clear/case_203_before.jpg', after: 'assets/clear/case_203_after.jpg',
+      dates: ['2025-09-02', '2026-06-27'], fine: '€86k' },
+  ];
+  const clearingOf = cid => {
+    for (const r of (CL && CL.regions) || []) {
+      const c = r.clearings.find(x => x.id === cid);
+      if (c) return { c, reg: r };
+    }
+    return {};
+  };
   const swipe = $('#swipe');
-  let cmap, region, selected, beforeLayer, afterLayer, polyLayer, tourTimer, touring = false, userStopped = false, programmatic = false;
-
   const setSwipe = pct => {
     const x = Math.max(0, Math.min(100, pct));
     if (swipe) swipe.style.setProperty('--x', x + '%');
-    const pane = cmap && cmap.getPane('afterPane');
-    if (pane) pane.style.clipPath = `inset(0 0 0 ${x}%)`;
   };
-
-  const showCaption = c => {
-    if (!capEl || !region || !c) { if (capEl) capEl.hidden = true; return; }
-    const lt1ha = c.lt1 && window.CHAIN && window.CHAIN.clearings[c.id] && window.CHAIN.clearings[c.id].lt1 ? window.CHAIN.clearings[c.id].lt1.ha : null;
-    const ha = lt1ha ? lt1ha.toFixed(2) : c.ha >= 10 ? c.ha.toFixed(1) : c.ha.toFixed(2);
-    const dates = `${fmtDate(region.dates[0])} – ${fmtDate(region.dates[1])}`;
-    const lt1 = c.lt1 ? `<div class="lt1line">LT1: paperwork claims 2,144 m³, satellite shows 990 m³</div>` : '';
-    capEl.innerHTML = `<b>${ha} ha</b><div class="subc">${shortName(region)} · ${dates}</div>${lt1}`;
-    capEl.hidden = false;
+  const showCase = (cs, resetSwipe) => {
+    const imgB = $('#imgB'), imgA = $('#imgA');
+    if (imgB) imgB.src = cs.before;
+    if (imgA) imgA.src = cs.after;
+    const blB = $('#blB'), blA = $('#blA');
+    if (blB) blB.textContent = fmtDate(cs.dates[0]);
+    if (blA) blA.textContent = fmtDate(cs.dates[1]);
+    const meta = $('#casemeta');
+    if (meta) meta.innerHTML =
+      `<div><dt>Place</dt><dd>${cs.place}</dd></div>` +
+      `<div><dt>Cleared</dt><dd>${cs.ha.toFixed(2)} ha</dd></div>` +
+      `<div><dt>Responsible</dt><dd>Logging contractor</dd></div>` +
+      `<div><dt>Fine</dt><dd class="fine">up to ${cs.fine}</dd></div>`;
+    document.querySelectorAll('#casetabs button').forEach(b => b.classList.toggle('on', b.dataset.id === cs.id));
+    const found = clearingOf(cs.cid);
+    if (found.c) renderChain(found.c, found.reg);
+    if (resetSwipe !== false) setSwipe(50);
   };
-
-  const stylePoly = (layer, c, on) => {
-    layer.setStyle({
-      color: c.lt1 ? '#ff6b6b' : on ? '#fff' : '#00e8e8',
-      weight: c.lt1 || on ? 2.6 : 1.6,
-      fillColor: c.lt1 ? '#ff6b6b' : '#00e8e8',
-      fillOpacity: on ? 0.16 : 0.06,
-      opacity: 0.95
+  const tabBox = $('#casetabs');
+  if (tabBox) {
+    tabBox.innerHTML = CASES.map((cs, i) =>
+      `<button type="button" role="tab" data-id="${cs.id}" class="${i === 0 ? 'on' : ''}">${cs.tab}</button>`
+    ).join('');
+    tabBox.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const cs = CASES.find(x => x.id === b.dataset.id);
+      if (cs) showCase(cs);
     });
-  };
-
-  const regionOf = c => CL.regions.find(r => r.clearings.some(x => x.id === c.id));
-  const zoomFor = c => (c.ha >= 2.5 ? 15 : 16);
-
-  let sweepId = 0;
-  const stopSweep = () => { if (sweepId) { cancelAnimationFrame(sweepId); sweepId = 0; } };
-  const startSweep = () => {
-    stopSweep();
-    if (RM) return;
-    const t0 = performance.now();
-    const tick = now => {
-      setSwipe(50 + 16 * Math.sin((now - t0) / 8000 * 2 * Math.PI));
-      sweepId = requestAnimationFrame(tick);
-    };
-    sweepId = requestAnimationFrame(tick);
-  };
-
-  const stopTour = () => {
-    touring = false;
-    if (tourTimer) { clearTimeout(tourTimer); tourTimer = null; }
-    stopSweep();
-  };
-
-  const notable = (list, n = 6) => {
-    const ranked = list.slice().sort((a, b) => b.ha - a.ha);
-    const out = ranked.filter(c => c.ha >= 1 || c.lt1).slice(0, n);
-    const lt1 = list.find(c => c.lt1);
-    if (lt1 && !out.some(c => c.id === lt1.id)) out.splice(Math.min(1, out.length), 0, lt1);
-    return out;
-  };
-
-  const tourOrder = list => {
-    const q = notable(list, 8);
-    const lt1 = q.find(c => c.lt1);
-    return lt1 ? [lt1, ...q.filter(c => c !== lt1)] : q;
-  };
-
-  const mixedOrder = () => {
-    const queues = CL.regions.map(r => {
-      const q = notable(r.clearings, 6);
-      const lt1 = q.find(c => c.lt1);
-      return lt1 ? [lt1, ...q.filter(c => c !== lt1)] : q;
-    });
-    const heads = queues.map((q, i) => q[0] && [q[0].ha, i]).filter(Boolean).sort((a, b) => b[0] - a[0]);
-    if (!heads.length) return [];
-    let next = heads[0][1];
-    const idx = queues.map(() => 0), order = [];
-    for (let guard = 0; order.length < 12 && guard < 40; guard++) {
-      if (idx[next] < queues[next].length) order.push(queues[next][idx[next]++]);
-      const other = queues.findIndex((q, i) => i !== next && idx[i] < q.length);
-      if (other >= 0) next = other;
-      else {
-        const any = queues.findIndex((q, i) => idx[i] < q.length);
-        if (any < 0) break;
-        next = any;
-      }
-    }
-    return order;
-  };
-
-  const applyRegion = id => {
-    if (!CL || !CL.regions || !cmap) return;
-    const next = CL.regions.find(r => r.id === id) || CL.regions[0];
-    region = next;
-    document.querySelectorAll('#regions button').forEach(b => b.classList.toggle('on', b.dataset.region === region.id));
-    $('#blB').textContent = fmtDate(region.dates[0]);
-    $('#blA').textContent = fmtDate(region.dates[1]);
-    const allN = CL.regions.reduce((s, r) => s + r.n, 0);
-    const allHa = CL.regions.reduce((s, r) => s + r.ha, 0);
-    $('#pgstats').innerHTML = `<b>${allN}</b> clearings · <b>${allHa.toFixed(1)} ha</b> across ${CL.regions.map(r => r.name.split(',')[0]).join(' and ')}`;
-    const [w,s,e,n] = region.bbox;
-    const bounds = window.L.latLngBounds([[s, w],[n, e]]);
-    if (beforeLayer) cmap.removeLayer(beforeLayer);
-    if (afterLayer) cmap.removeLayer(afterLayer);
-    if (polyLayer) cmap.removeLayer(polyLayer);
-    beforeLayer = window.L.imageOverlay(region.before, bounds, { pane: 'beforePane', opacity: 1, interactive: false });
-    afterLayer = window.L.imageOverlay(region.after, bounds, { pane: 'afterPane', opacity: 1, interactive: false });
-    beforeLayer.addTo(cmap);
-    afterLayer.addTo(cmap);
-    polyLayer = window.L.layerGroup();
-    region.clearings.forEach(c => {
-      const latlngs = c.ll.map(([lo, la]) => [la, lo]);
-      const poly = window.L.polygon(latlngs, { pane: 'polyPane', color: c.lt1 ? '#ff6b6b' : '#00e8e8', weight: 1.6, fillOpacity: 0.06 });
-      poly._clearing = c;
-      poly.on('click', () => { userStopped = true; stopTour(); visit(c, true); });
-      poly.addTo(polyLayer);
-    });
-    polyLayer.addTo(cmap);
-    setSwipe(50);
-  };
-
-  const visit = (c, fly) => {
-    const dest = regionOf(c);
-    if (dest && (!region || dest.id !== region.id)) {
-      applyRegion(dest.id);
-      fly = 'cut';
-    }
-    selected = c;
-    if (polyLayer) polyLayer.eachLayer(l => stylePoly(l, l._clearing, l._clearing === c));
-    showCaption(c);
-    renderChain(c, region);
-    setSwipe(50);
-    if (cmap && fly !== false) {
-      programmatic = true;
-      const z = zoomFor(c);
-      if (fly === 'cut' || RM) {
-        cmap.setView([c.lat, c.lon], z, { animate: false });
-        programmatic = false;
-      } else {
-        cmap.flyTo([c.lat, c.lon], z, { duration: 1.35 });
-        cmap.once('moveend', () => { programmatic = false; });
-      }
-    }
-    if (!RM && touring) startSweep();
-    else if (RM) setSwipe(50);
-  };
-
-  const startTour = (order) => {
-    stopTour();
-    if (!cmap || !CL) return;
-    const seq = (order && order.length) ? order : mixedOrder();
-    if (!seq.length) return;
-    if (RM || userStopped) { visit(seq[0], 'cut'); return; }
-    touring = true;
-    let i = 0;
-    const step = () => {
-      if (!touring) return;
-      visit(seq[i], true);
-      i = (i + 1) % seq.length;
-      tourTimer = setTimeout(step, 7000);
-    };
-    step();
-  };
-
-  const loadRegion = (id, opts = {}) => {
-    const restartTour = !opts.keepTourState;
-    if (restartTour) userStopped = false;
-    applyRegion(id);
-    renderChain(chainDefault(region), region);
-    if (restartTour) startTour(tourOrder(region.clearings));
-  };
-
-  const el = $('#clearmap');
-  if (window.L && el && CL && CL.regions) {
-    cmap = window.L.map(el, {
-      zoomControl: false,
-      scrollWheelZoom: false,
-      touchZoom: false,
-      doubleClickZoom: false,
-      boxZoom: false,
-      keyboard: false,
-      dragging: true,
-      zoomSnap: 0.25,
-      minZoom: 15,
-      maxZoom: 16
-    });
-    window.L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-      maxZoom: 18, attribution: 'Tiles © Esri · clearings from Sentinel-2'
-    }).addTo(cmap);
-    cmap.createPane('beforePane');
-    cmap.createPane('afterPane');
-    cmap.createPane('polyPane');
-    cmap.getPane('beforePane').style.zIndex = 401;
-    cmap.getPane('afterPane').style.zIndex = 402;
-    cmap.getPane('afterPane').classList.add('after-pane');
-    cmap.getPane('polyPane').style.zIndex = 450;
-    cmap.getPane('polyPane').style.pointerEvents = 'auto';
-
-    const onUser = () => {
-      if (programmatic) return;
-      if (touring) { userStopped = true; stopTour(); }
-    };
-    cmap.on('dragstart', onUser);
-    cmap.on('zoomstart', onUser);
-    cmap.on('mousedown', onUser);
-    el.addEventListener('wheel', onUser, { passive: true });
-    el.addEventListener('touchstart', onUser, { passive: true });
-
-    const hit = $('#swipehit');
-    let dragging = false;
-    const pctFromEvent = ev => {
-      const r = el.getBoundingClientRect();
-      const x = (ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left;
-      return (x / r.width) * 100;
-    };
-    const down = ev => { dragging = true; userStopped = true; stopTour(); setSwipe(pctFromEvent(ev)); ev.preventDefault(); };
-    const move = ev => { if (!dragging) return; setSwipe(pctFromEvent(ev)); ev.preventDefault(); };
-    const up = () => { dragging = false; };
-    hit?.addEventListener('pointerdown', down);
-    addEventListener('pointermove', move);
-    addEventListener('pointerup', up);
-    addEventListener('pointercancel', up);
-
-    $('#regions').innerHTML = CL.regions.map((r, i) => `<button type="button" class="${i ? '' : 'on'}" data-region="${r.id}" role="tab">${r.name.split(',')[0]}</button>`).join('');
-    $('#regions').addEventListener('click', e => {
-      const b = e.target.closest('[data-region]'); if (!b) return;
-      loadRegion(b.dataset.region);
-    });
-
-    new ResizeObserver(() => { cmap.invalidateSize(); setSwipe(parseFloat(getComputedStyle(swipe).getPropertyValue('--x')) || 50); }).observe(el);
-
-    // Frame the map when it first has a real size / enters view (Leaflet tiles stay blank if inited at 0×0).
-    window._clearMap = cmap;
-    window._showProtectShot = () => {
-      userStopped = true;
-      stopTour();
-      const seq = mixedOrder();
-      if (!seq.length) return;
-      visit(seq[0], 'cut');
-      setSwipe(50);
-    };
-    let booted = false;
-    const boot = () => {
-      if (booted) { cmap.invalidateSize(); return; }
-      booted = true;
-      cmap.invalidateSize();
-      userStopped = false;
-      applyRegion(CL.regions[0].id);
-      startTour();
-    };
-    const root = $('#protect');
-    const ioStart = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { boot(); ioStart.disconnect(); }
-    }, { threshold: 0.2 });
-    if (root) ioStart.observe(root);
-    else boot();
   }
+  // Drag slider; starts at 50%. No auto-sweep.
+  setSwipe(50);
+  const hit = $('#swipehit');
+  if (hit && swipe) {
+    const pos = ev => {
+      const pt = ev.touches ? ev.touches[0] : ev;
+      const r = swipe.getBoundingClientRect();
+      setSwipe(((pt.clientX - r.left) / r.width) * 100);
+    };
+    let drag = false;
+    const down = ev => { drag = true; hit.setPointerCapture?.(ev.pointerId); pos(ev); ev.preventDefault(); };
+    const move = ev => { if (drag) { pos(ev); ev.preventDefault(); } };
+    const up = () => { drag = false; };
+    hit.addEventListener('pointerdown', down);
+    hit.addEventListener('pointermove', move);
+    hit.addEventListener('pointerup', up);
+    hit.addEventListener('pointercancel', up);
+    hit.addEventListener('touchstart', down, { passive: false });
+    hit.addEventListener('touchmove', move, { passive: false });
+    hit.addEventListener('touchend', up);
+  }
+  if ($('#imgB')) showCase(CASES[0], false);
+  const pg = $('#pgstats');
+  if (pg) pg.textContent = 'Copernicus Sentinel-2, 2 Sep 2025 and 27 Jun 2026. Fine: ANK Art. 272 plus €115/m³ damage (order D1-249) on 200–350 m³/ha (VMT 2024). Possible only if felled without a permit.';
+  window._showProtectShot = () => { if ($('#imgB')) showCase(CASES[0]); setSwipe(50); };
 
   // ---------- reveals
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
