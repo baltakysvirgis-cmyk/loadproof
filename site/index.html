@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="landing/landing.css?v=7">
+<link rel="stylesheet" href="landing/landing.css?v=8">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
@@ -38,7 +38,7 @@
     <div class="glow g1"></div>
     <div class="sec-head reveal">
       <div class="eyebrow"><i>01</i> Satellite IoT</div>
-      <h2>Know when the ground is <em>ready.</em></h2>
+      <h2>Know when the forest is <em>ready.</em></h2>
       <p>Our Kinéis sensor sends frost, moisture and pressure straight to a satellite, so you harvest when frozen ground can carry the machines. No cell coverage needed.</p>
     </div>
     <div class="iot-grid">
@@ -78,8 +78,8 @@
         </div>
       </div>
       <div class="visual reveal d1">
-        <div class="glass mapcard"><svg id="map" role="img" aria-label="Map of the largest timber flows between European countries in 2024"></svg>
-          <div class="legend"><span><i class="ln"></i>2024 flow, width = tonnes · colour = product</span><span><i class="dot"></i>least-haul point</span></div></div>
+        <div class="glass mapcard"><div id="map" class="flowmap" role="img" aria-label="Map of the largest timber flows between European countries in 2024"></div>
+          <div class="legend"><span><i class="ln"></i>2024 flow, width = tonnes · colour = product</span><span><i class="dot"></i>least-haul point</span><span class="hint">Click the map, then scroll to zoom · pinch or drag</span></div></div>
       </div>
     </div>
     <p class="flownote reveal" id="flownote"></p>
@@ -136,12 +136,12 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="landing/landing.js?v=7"></script>
-<script src="landing/sensors.js?v=7"></script>
-<script src="landing/europe.js?v=7"></script>
-<script src="landing/clearings.js?v=7"></script>
-<script src="landing/page.js?v=7"></script>
-<script type="module" src="landing/globe.js?v=7"></script>
-<script type="module" src="landing/kit.js?v=7"></script>
+<script src="landing/landing.js?v=8"></script>
+<script src="landing/sensors.js?v=8"></script>
+<script src="landing/europe.js?v=8"></script>
+<script src="landing/clearings.js?v=8"></script>
+<script src="landing/page.js?v=8"></script>
+<script type="module" src="landing/globe.js?v=8"></script>
+<script type="module" src="landing/kit.js?v=8"></script>
 </body>
 </html>

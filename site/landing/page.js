@@ -88,12 +88,160 @@
       const note = $('#flownote');
       if (note) note.textContent = `Each line is a single product meeting the ${fmt(thresh)}-tonne threshold. Each country is drawn from one timber hub, so southern Italy, southern Spain and northern Norway can look empty even when national totals are large. Greece and Bulgaria have no flow of 100,000 tonnes; they appear when the threshold is 10,000.`;
     };
+    const parseRings = (d) => {
+      const rings = [];
+      let ring = [];
+      const re = /([MLZmlz])([^MLZmlz]*)/g;
+      let m;
+      while ((m = re.exec(d || ''))) {
+        const cmd = m[1].toUpperCase();
+        const nums = (m[2].match(/-?\d*\.?\d+/g) || []).map(Number);
+        if (cmd === 'M') {
+          if (ring.length) rings.push(ring);
+          ring = [];
+          for (let i = 0; i < nums.length; i += 2) ring.push([nums[i + 1], nums[i]]);
+        } else if (cmd === 'L') {
+          for (let i = 0; i < nums.length; i += 2) ring.push([nums[i + 1], nums[i]]);
+        } else if (cmd === 'Z') {
+          if (ring.length) { rings.push(ring); ring = []; }
+        }
+      }
+      if (ring.length) rings.push(ring);
+      return rings;
+    };
+
+    const mapEl = $('#map');
+    const LL = window.L;
+    const W = E.w, H = E.h;
+    const FlowCRS = LL.extend({}, LL.CRS.Simple, { transformation: new LL.Transformation(1, 0, 1, 0) });
+    const fmap = LL.map(mapEl, {
+      crs: FlowCRS,
+      zoomControl: false,
+      attributionControl: false,
+      minZoom: -2,
+      maxZoom: 6,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      scrollWheelZoom: false,
+      boxZoom: true,
+      doubleClickZoom: true,
+      touchZoom: true,
+      dragging: true,
+      bounceAtZoomLimits: false,
+      maxBounds: [[-60, -60], [H + 60, W + 60]],
+      maxBoundsViscosity: 0.7,
+      keyboard: true
+    });
+    LL.control.zoom({ position: 'topright' }).addTo(fmap);
+    fmap.fitBounds([[0, 0], [H, W]], { padding: [8, 8], animate: false });
+    const zFit = fmap.getZoom();
+    fmap.setMinZoom(zFit - 0.15);
+    fmap.setMaxZoom(zFit + 5);
+    mapEl._flowMap = fmap;
+    window._flowMap = fmap;
+
+    let armed = false;
+    const arm = (on) => {
+      armed = on;
+      mapEl.classList.toggle('armed', on);
+    };
+    mapEl.addEventListener('pointerdown', () => arm(true));
+    document.addEventListener('pointerdown', e => { if (!mapEl.contains(e.target)) arm(false); });
+    mapEl.addEventListener('wheel', e => {
+      if (!(armed || e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      const dy = e.deltaY;
+      const step = Math.abs(dy) > 40 ? Math.sign(dy) * 0.4 : dy * 0.01;
+      const z = Math.max(fmap.getMinZoom(), Math.min(fmap.getMaxZoom(), fmap.getZoom() - step));
+      fmap.setZoomAround(fmap.mouseEventToLatLng(e), z, { animate: false });
+    }, { passive: false });
+
+    const landGroup = LL.layerGroup().addTo(fmap);
+    const flowGroup = LL.layerGroup().addTo(fmap);
+    const uiGroup = LL.layerGroup().addTo(fmap);
+    const pcanvas = LL.DomUtil.create('canvas', 'flow-particles', mapEl);
+    pcanvas.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;z-index:650;';
+    const pctx = pcanvas.getContext('2d');
+
+    const euSet = new Set(E.eu);
+    E.countries.forEach(c => {
+      parseRings(c.d).forEach(ring => {
+        if (ring.length < 3) return;
+        const isLT = c.iso === 'LT';
+        LL.polygon(ring, {
+          color: isLT ? 'rgba(126,240,166,.45)' : 'rgba(126,240,166,.12)',
+          weight: 0.7,
+          fillColor: isLT ? '#173a2b' : (euSet.has(c.iso) ? '#10241d' : '#0c1a17'),
+          fillOpacity: 1,
+          interactive: false
+        }).addTo(landGroup);
+      });
+    });
+
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const cumlen = pts => {
+      const c = [0];
+      let t = 0;
+      for (let i = 1; i < pts.length; i++) { t += dist(pts[i - 1], pts[i]); c.push(t); }
+      return c;
+    };
+    const atLen = (pts, cum, len) => {
+      const total = cum[cum.length - 1];
+      if (!total) return pts[0];
+      let s = ((len % total) + total) % total;
+      for (let i = 1; i < cum.length; i++) {
+        if (s <= cum[i]) {
+          const span = cum[i] - cum[i - 1] || 1, f = (s - cum[i - 1]) / span;
+          return [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * f, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * f];
+        }
+      }
+      return pts[pts.length - 1];
+    };
+
+    let particles = [], visible = true, animId = 0;
+    const sizeCanvas = () => {
+      const r = mapEl.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+      pcanvas.width = Math.max(1, r.width * dpr);
+      pcanvas.height = Math.max(1, r.height * dpr);
+      pcanvas.style.width = r.width + 'px';
+      pcanvas.style.height = r.height + 'px';
+      pctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const tick = now => {
+      animId = requestAnimationFrame(tick);
+      const w = mapEl.clientWidth, h = mapEl.clientHeight;
+      pctx.clearRect(0, 0, w, h);
+      if (RM || !visible || !particles.length) return;
+      const t = now / 1000;
+      for (const P of particles) {
+        const ll = atLen(P.pts, P.cum, P.speed * t + P.off);
+        const pt = fmap.latLngToContainerPoint(ll);
+        if (pt.x < -20 || pt.y < -20 || pt.x > w + 20 || pt.y > h + 20) continue;
+        const g = pctx.createRadialGradient(pt.x, pt.y, 0, pt.x, pt.y, P.r * 3.4);
+        g.addColorStop(0, P.glow);
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        pctx.fillStyle = g;
+        pctx.beginPath(); pctx.arc(pt.x, pt.y, P.r * 3.4, 0, Math.PI * 2); pctx.fill();
+        pctx.fillStyle = P.fill;
+        pctx.beginPath(); pctx.arc(pt.x, pt.y, P.r, 0, Math.PI * 2); pctx.fill();
+      }
+    };
+
+    const COLORS = {
+      roundwood: { line: '#3fb6d8', glow: 'rgba(63,182,216,.85)', fill: '#c9eef8' },
+      sawnwood:  { line: '#e8b86d', glow: 'rgba(232,184,109,.85)', fill: '#ffe8c2' },
+      chips:     { line: '#8b9cff', glow: 'rgba(139,156,255,.85)', fill: '#d4dbff' },
+      lt:        { line: '#7ef0a6', glow: 'rgba(126,240,166,.95)', fill: '#eafff1' }
+    };
+
     const drawFlows = () => {
+      flowGroup.clearLayers();
+      uiGroup.clearLayers();
       const raw = E.flows.filter(f => f.t >= thresh && (prod === 'all' || f.prod === prod));
       const list = prod === 'all' ? (() => {
         const m = new Map();
         raw.forEach(f => {
-          const k = f.from+'-'+f.to;
+          const k = f.from + '-' + f.to;
           const cur = m.get(k);
           if (!cur) m.set(k, { ...f, _dom: f.t });
           else {
@@ -101,27 +249,85 @@
             if (f.t > (cur._dom || 0)) { cur.prod = f.prod; cur._dom = f.t; cur.d = f.d; cur.mode = f.mode; }
           }
         });
-        return [...m.values()].sort((a,b)=>b.t-a.t);
-      })() : raw.slice().sort((a,b)=>b.t-a.t);
-      if (!list.length) { $('#map').innerHTML = ''; return; }
+        return [...m.values()].sort((a, b) => b.t - a.t);
+      })() : raw.slice().sort((a, b) => b.t - a.t);
+      particles = [];
+      if (!list.length) return;
       const maxT = list[0].t;
-      const eu = new Set(E.eu);
-      const arcs = list.map((f, i) => {
-        const w = (0.8 + 5.6 * Math.sqrt(f.t / maxT)).toFixed(1), id = `r${i}`;
-        return `<path class="arc ${f.prod} ${f.lt ? 'lt' : ''} ${f.mode}" id="${id}" d="${f.d}" pathLength="1000" stroke-width="${w}" style="--dl:${(i*.02).toFixed(2)}s"><title>${N[f.from]||f.from} → ${N[f.to]||f.to}: ${fmt(f.t)} t of ${f.prod} in 2024</title></path>`;
-      }).join('');
+      list.forEach((f, i) => {
+        const rings = parseRings(f.d);
+        const pts = rings[0];
+        if (!pts || pts.length < 2) return;
+        const w = 0.8 + 5.6 * Math.sqrt(f.t / maxT);
+        const col = f.lt ? COLORS.lt : (COLORS[f.prod] || COLORS.roundwood);
+        LL.polyline(pts, {
+          className: `flow-arc ${f.prod} ${f.lt ? 'lt' : ''} ${f.mode || ''}`,
+          color: col.line,
+          weight: w,
+          opacity: f.lt ? 0.95 : 0.55,
+          interactive: true,
+          lineCap: 'round',
+          lineJoin: 'round'
+        }).bindTooltip(`${N[f.from] || f.from} → ${N[f.to] || f.to}: ${fmt(f.t)} t of ${f.prod} in 2024`, { sticky: true, opacity: 0.92 }).addTo(flowGroup);
+        if (!RM && i < 42) {
+          LL.polyline(pts, {
+            className: `flow-dash ${f.mode || ''} ${f.lt ? 'lt' : ''}`,
+            color: f.lt ? '#eafff1' : '#fff',
+            weight: Math.max(1.1, w * 0.55),
+            opacity: 0.4,
+            interactive: false,
+            lineCap: 'round'
+          }).addTo(flowGroup);
+        }
+        if (!RM && (f.lt || i < 36)) {
+          const cum = cumlen(pts);
+          if (cum[cum.length - 1] > 8) {
+            const nPkt = f.t > maxT * 0.35 ? 2 : 1;
+            for (let k = 0; k < nPkt; k++) {
+              particles.push({
+                pts, cum,
+                speed: 28 + (i % 8) * 5,
+                off: (cum[cum.length - 1] / nPkt) * k + i * 17,
+                r: f.lt ? 2.6 : 2.2,
+                glow: col.glow,
+                fill: col.fill
+              });
+            }
+          }
+        }
+      });
       const nodes = [...new Set(list.flatMap(f => [f.from, f.to]))];
-      const B = E.best;
+      nodes.forEach(k => {
+        if (!C[k]) return;
+        const [x, y] = C[k];
+        LL.circleMarker([y, x], {
+          radius: k === 'LT' ? 4.5 : 3,
+          color: k === 'LT' ? '#eafff1' : '#7ef0a6',
+          weight: 0,
+          fillColor: k === 'LT' ? '#eafff1' : '#7ef0a6',
+          fillOpacity: k === 'LT' ? 1 : 0.8,
+          interactive: false
+        }).addTo(uiGroup);
+      });
       const labels = ['NO','SE','GB','FI','LV','LT','PL','DE','AT','FR','ES','PT','IT','RO','UA','CH','IE','NL','CZ','GR','BG','DK','EE','HU','SK','SI','HR'].filter(k => C[k] && nodes.includes(k));
-      const map = $('#map'); map.setAttribute('viewBox', `0 0 ${E.w} ${E.h}`);
-      map.innerHTML = `${E.countries.map(c => `<path class="land ${eu.has(c.iso) ? 'eu' : ''} ${c.iso==='LT'?'ltc':''}" d="${c.d}"/>`).join('')}
-        ${arcs}
-        ${nodes.map(k => C[k] ? `<circle class="node ${k==='LT'?'lt':''}" cx="${C[k][0]}" cy="${C[k][1]}" r="${k==='LT'?4:3}"/>` : '').join('')}
-        ${labels.map(k => `<text class="cname" x="${C[k][0]+6}" y="${C[k][1]-6}">${N[k]}</text>`).join('')}
-        <g class="best"><circle class="ring" cx="${B.x}" cy="${B.y}" r="9"/><circle cx="${B.x}" cy="${B.y}" r="5" fill="#fcd34d"/>
-          <text x="${B.x-10}" y="${B.y+22}" text-anchor="end">Least-haul point</text>
-          <text x="${B.x-10}" y="${B.y+36}" text-anchor="end" style="font-weight:400;fill:#cbb878">~${B.lon}° E, ${B.lat}° N</text></g>`;
+      labels.forEach(k => {
+        const [x, y] = C[k];
+        LL.marker([y, x], {
+          interactive: false,
+          icon: LL.divIcon({ className: 'flow-label', html: N[k], iconSize: [80, 16], iconAnchor: [-6, 16] })
+        }).addTo(uiGroup);
+      });
+      const B = E.best;
+      if (B) {
+        LL.circleMarker([B.y, B.x], { radius: 9, color: '#fcd34d', weight: 1.5, fill: false, className: 'flow-best-ring', interactive: false }).addTo(uiGroup);
+        LL.circleMarker([B.y, B.x], { radius: 5, color: '#fcd34d', weight: 0, fillColor: '#fcd34d', fillOpacity: 1, interactive: false }).addTo(uiGroup);
+        LL.marker([B.y, B.x], {
+          interactive: false,
+          icon: LL.divIcon({ className: 'flow-best-label', html: `<div class="best-box">Least-haul point<div class="best-sub">~${B.lon}° E, ${B.lat}° N</div></div>`, iconSize: [1, 1], iconAnchor: [0, 0] })
+        }).addTo(uiGroup);
+      }
     };
+
     const prodBox = $('#flowprod');
     const PRODS = [['all','All products'],['roundwood','Roundwood'],['sawnwood','Sawnwood'],['chips','Chips & fuelwood']];
     if (prodBox) {
@@ -143,6 +349,16 @@
         setCopy(); drawFlows();
       });
     }
+
+    new ResizeObserver(() => { fmap.invalidateSize(); sizeCanvas(); }).observe(mapEl);
+    const ioFlow = new IntersectionObserver(es => {
+      visible = es.some(e => e.isIntersecting);
+      if (visible) { fmap.invalidateSize(); sizeCanvas(); }
+    }, { threshold: 0.15 });
+    ioFlow.observe(mapEl);
+    sizeCanvas();
+    if (!RM) requestAnimationFrame(tick);
+
     setCopy();
     drawFlows();
     $('#fsrc').textContent = E.sources.join(' ');
