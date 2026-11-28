@@ -41,7 +41,7 @@ h1 em { color:var(--green); }
 .chip span { font-size:12px; color:var(--mut); }
 .c1 { left:4.5%; top:22%; } .c2 { right:4.5%; top:20%; animation-delay:-2.3s; } .c3 { left:auto; right:4.5%; top:42%; animation-delay:-4.6s; }
 @keyframes float { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-12px) } }
-.scroll { position:absolute; left:50%; bottom:22px; width:22px; height:34px; margin-left:-11px; border:1.5px solid rgba(255,255,255,.25); border-radius:12px; }
+.scroll { position:absolute; left:50%; bottom:4px; width:22px; height:34px; margin-left:-11px; border:1.5px solid rgba(255,255,255,.25); border-radius:12px; z-index:4; }
 .scroll span { position:absolute; left:50%; top:7px; width:3px; height:7px; margin-left:-1.5px; border-radius:2px; background:#fff; animation:wheel 2s infinite; }
 @keyframes wheel { 0% { opacity:0; transform:translateY(0) } 30% { opacity:1 } 100% { opacity:0; transform:translateY(10px) } }
 
@@ -125,9 +125,9 @@ h2 em { color:var(--green); }
 .ba .after { position:absolute; inset:0; clip-path:inset(0 0 0 var(--x)); }
 .ba .handle { position:absolute; top:0; bottom:0; left:var(--x); width:2px; background:#fff; pointer-events:none; transform:translateX(-50%); box-shadow:0 0 16px rgba(255,255,255,.35); z-index:2; }
 .ba .handle::after { content:"⟷"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:38px; height:38px; border-radius:50%; background:#fff; color:#000; display:grid; place-items:center; font-size:15px; font-weight:700; box-shadow:0 6px 20px rgba(0,0,0,.4); }
-.ba .swipe-hit { position:absolute; top:0; bottom:0; left:var(--x); width:44px; transform:translateX(-50%); cursor:ew-resize; pointer-events:auto; z-index:3; }
+.ba .swipe-hit { position:absolute; top:0; bottom:0; left:var(--x); width:44px; transform:translateX(-50%); cursor:ew-resize; pointer-events:auto; z-index:4; }
 .ba input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:ew-resize; }
-.bl { position:absolute; top:12px; font-size:10.5px; font-weight:600; letter-spacing:.1em; padding:4px 9px; border-radius:7px; background:rgba(0,0,0,.6); color:#e8efe9; z-index:2; pointer-events:none; }
+.bl { position:absolute; top:12px; font-size:10.5px; font-weight:600; letter-spacing:.1em; padding:4px 9px; border-radius:7px; background:rgba(0,0,0,.6); color:#e8efe9; z-index:3; pointer-events:none; }
 .verdict { display:flex; align-items:center; gap:16px; margin-top:16px; padding:4px 4px 2px; }
 .vbadge { padding:9px 14px; border-radius:12px; background:#dc2626; font-weight:700; font-size:18px; letter-spacing:.06em; box-shadow:0 0 40px -6px rgba(239,68,68,.7); }
 .vt { font-family:var(--serif); font-size:clamp(24px,2.2vw,30px); line-height:1.1; }
@@ -289,7 +289,7 @@ h2 em { color:var(--green); }
 }
 /* before/after slider is 5:4, matching the pre-rendered Sentinel-2 crops */
 #protect .ba { aspect-ratio: 5 / 4 !important; width:100%; }
-#protect .ba img { object-fit: cover !important; }
+#protect .ba img { object-fit: fill !important; }
 
 /* ---- v7: one continuous deep green-black sky */
 html, body { background:#030806; }
@@ -318,6 +318,7 @@ body { background:transparent; }
   background-repeat:repeat; background-size:auto;
 }
 .hero, main, .sec, .end, .foot, .nav { position:relative; z-index:1; }
+.nav { position:fixed; }
 .hero { isolation:isolate; }
 .hero::after { content:""; position:absolute; left:0; right:0; bottom:-1px; height:28vh; pointer-events:none; z-index:2;
   background:linear-gradient(180deg, rgba(3,8,6,0), rgba(3,8,6,.55) 70%, rgba(3,8,6,.0)); }
@@ -428,7 +429,7 @@ body { background:transparent; }
 #map .flow-label { font:500 11px Inter, sans-serif; color:#9fb0a6; white-space:nowrap; }
 #map .flow-label::before, #map .flow-best-label::before { display:none; }
 #map .flow-best-label { width:0 !important; height:0 !important; overflow:visible; }
-#map .flow-best-label .best-box { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); width:max-content; padding:6px 10px 5px; border-radius:10px; background:rgba(5,12,10,.88); border:1px solid rgba(253,230,138,.38); font:600 12px Inter, sans-serif; color:#fde68a; text-align:center; line-height:1.3; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.45); }
+#map .flow-best-label .best-box { position:absolute; left:50%; bottom:0; transform:translateX(-50%); width:max-content; padding:6px 10px 5px; border-radius:10px; background:rgba(5,12,10,.88); border:1px solid rgba(253,230,138,.38); font:600 12px Inter, sans-serif; color:#fde68a; text-align:center; line-height:1.3; white-space:nowrap; box-shadow:0 4px 16px rgba(0,0,0,.45); }
 #map .flow-best-label .best-sub { font-weight:400; color:#cbb878; font-size:11px; }
 #map path.flow-best-leader { fill:none; stroke-linecap:round; pointer-events:none; }
 
@@ -467,7 +468,8 @@ body { background:transparent; }
   .chain-steps::before { display:none; }
 }
 @media (max-width: 860px) {
-  .case-tabs { margin:10px 12px 8px; }
+  #protect .clearmain { padding-top:16px; scroll-margin-top:76px; }
+  #protect .case-tabs { width:calc(100% - 24px); max-width:calc(100% - 24px); margin:0 12px 10px; }
   .case-tabs button { padding:6px 10px; font-size:11.5px; }
   .case-meta { grid-template-columns:1fr 1fr; gap:10px 16px; padding:14px 16px 16px; }
   .case-meta dd { font-size:14.5px; }
@@ -481,3 +483,11 @@ body { background:transparent; }
   .st-v { font-size:15px; }
 }
 @media (prefers-reduced-motion: reduce) { .chain.swap .chain-steps { animation:none; } }
+
+/* v13: clearing outline drawn over both before and after, at every slider position */
+.ba-outline { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; overflow:visible; display:block; }
+#protect .clearmain { padding-top:14px; scroll-margin-top:80px; }
+#protect .case-tabs { display:flex; flex-wrap:nowrap; width:calc(100% - 28px); max-width:calc(100% - 28px); overflow-x:auto; overflow-y:hidden; -webkit-overflow-scrolling:touch; scrollbar-width:thin; margin:0 14px 12px; }
+#protect .case-tabs button { flex:none; white-space:nowrap; }
+
+#sense, #flow, #protect { scroll-margin-top: 80px; }

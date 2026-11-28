@@ -377,8 +377,10 @@
       });
       const B = E.best;
       if (B) {
-        // Label sits in empty northern Poland (≈16.6°E, 53.25°N), short leader to the gold point, covering no routes.
-        const lx = 596.8, ly = 433.5;
+        // Label sits lower and left of the previous northern-Poland spot, closer to the
+        // gold point, in empty land. The pill's CSS bottom edge is the anchor, so the
+        // leader runs from the marker to the pill with no gap.
+        const lx = 567.3, ly = 446.1;
         LL.circleMarker([B.y, B.x], { radius: 9, color: '#fcd34d', weight: 1.5, fill: false, className: 'flow-best-ring', interactive: false }).addTo(uiGroup);
         LL.circleMarker([B.y, B.x], { radius: 5, color: '#fcd34d', weight: 0, fillColor: '#fcd34d', fillOpacity: 1, interactive: false }).addTo(uiGroup);
         LL.polyline([[B.y, B.x], [ly, lx]], {
@@ -511,17 +513,7 @@
   const chainDefault = reg => reg && (reg.clearings.find(c => c.lt1) || reg.clearings.slice().sort((a, b) => b.ha - a.ha)[0]);
 
   const CL = window.CLEARINGS;
-  const CASES = [
-    { id: 'lt1', cid: 'kruuda-2', tab: 'LT1', ha: 2.83, place: 'Kazlų Rūda forest, Lithuania',
-      before: 'assets/clear/case_lt1_before.jpg', after: 'assets/clear/case_lt1_after.jpg',
-      dates: ['2025-09-02', '2026-06-27'], fine: '€118k' },
-    { id: 'c294', cid: 'kruuda-1', tab: '2.94 ha', ha: 2.94, place: 'Kazlų Rūda forest, Lithuania',
-      before: 'assets/clear/case_294_before.jpg', after: 'assets/clear/case_294_after.jpg',
-      dates: ['2025-09-02', '2026-06-27'], fine: '€123k' },
-    { id: 'c203', cid: 'kruuda-4', tab: '2.03 ha', ha: 2.03, place: 'Kazlų Rūda forest, Lithuania',
-      before: 'assets/clear/case_203_before.jpg', after: 'assets/clear/case_203_after.jpg',
-      dates: ['2025-09-02', '2026-06-27'], fine: '€86k' },
-  ];
+  const CASES = window.PROTECT_CASES || [];
   const clearingOf = cid => {
     for (const r of (CL && CL.regions) || []) {
       const c = r.clearings.find(x => x.id === cid);
@@ -541,6 +533,17 @@
     const blB = $('#blB'), blA = $('#blA');
     if (blB) blB.textContent = fmtDate(cs.dates[0]);
     if (blA) blA.textContent = fmtDate(cs.dates[1]);
+    const svg = $('#baoutline');
+    const gon = svg && svg.querySelector('polygon');
+    if (svg && gon && cs.poly) {
+      const [w, h] = cs.img || [1200, 960];
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      gon.setAttribute('points', cs.poly.map(p => p[0] + ',' + p[1]).join(' '));
+    }
+    const pg = $('#pgstats');
+    if (pg && cs.dates) {
+      pg.textContent = 'Copernicus Sentinel-2, ' + fmtDate(cs.dates[0]) + ' and ' + fmtDate(cs.dates[1]) + '. Fine: ANK Art. 272 plus €115/m³ damage (order D1-249) on 200–350 m³/ha (VMT 2024). Possible only if felled without a permit.';
+    }
     const meta = $('#casemeta');
     if (meta) meta.innerHTML =
       `<div><dt>Place</dt><dd>${cs.place}</dd></div>` +
@@ -584,10 +587,8 @@
     hit.addEventListener('touchmove', move, { passive: false });
     hit.addEventListener('touchend', up);
   }
-  if ($('#imgB')) showCase(CASES[0], false);
-  const pg = $('#pgstats');
-  if (pg) pg.textContent = 'Copernicus Sentinel-2, 2 Sep 2025 and 27 Jun 2026. Fine: ANK Art. 272 plus €115/m³ damage (order D1-249) on 200–350 m³/ha (VMT 2024). Possible only if felled without a permit.';
-  window._showProtectShot = () => { if ($('#imgB')) showCase(CASES[0]); setSwipe(50); };
+  if ($('#imgB') && CASES[0]) showCase(CASES[0], false);
+  window._showProtectShot = () => { if ($('#imgB') && CASES[0]) showCase(CASES[0]); setSwipe(50); };
 
   // ---------- reveals
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });

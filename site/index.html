@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="stylesheet" href="landing/landing.css?v=12">
+<link rel="stylesheet" href="landing/landing.css?v=13">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 </head>
 <body>
@@ -102,6 +102,9 @@
         <div class="ba" id="swipe" style="--x:50%">
           <img id="imgB" alt="Forest before the clearing">
           <div class="after"><img id="imgA" alt="The same forest after the clearing"></div>
+          <svg class="ba-outline" id="baoutline" viewBox="0 0 1200 960" preserveAspectRatio="none" aria-hidden="true">
+            <polygon fill="rgba(252,211,77,.10)" stroke="#fcd34d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+          </svg>
           <div class="handle" aria-hidden="true"></div>
           <div class="swipe-hit" id="swipehit"></div>
           <span class="bl" id="blB" style="left:12px"></span>
@@ -142,13 +145,14 @@
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="landing/landing.js?v=12"></script>
-<script src="landing/sensors.js?v=12"></script>
-<script src="landing/europe.js?v=12"></script>
-<script src="landing/clearings.js?v=12"></script>
-<script src="landing/chain.js?v=12"></script>
-<script src="landing/page.js?v=12"></script>
-<script type="module" src="landing/globe.js?v=12"></script>
-<script type="module" src="landing/kit.js?v=12"></script>
+<script src="landing/landing.js?v=13"></script>
+<script src="landing/sensors.js?v=13"></script>
+<script src="landing/europe.js?v=13"></script>
+<script src="landing/clearings.js?v=13"></script>
+<script src="landing/chain.js?v=13"></script>
+<script src="landing/cases.js?v=13"></script>
+<script src="landing/page.js?v=13"></script>
+<script type="module" src="landing/globe.js?v=13"></script>
+<script type="module" src="landing/kit.js?v=13"></script>
 </body>
 </html>
