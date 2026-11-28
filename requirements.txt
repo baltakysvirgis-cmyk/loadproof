@@ -1,4 +1,4 @@
-streamlit>=1.38
+streamlit==1.67.0  # st.iframe + width="stretch"; verified headless 28 Nov (1.52 has no st.iframe)
 pandas>=2.0
 numpy>=1.26
 pystac-client>=0.8

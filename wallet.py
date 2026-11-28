@@ -33,7 +33,9 @@ def _h(prev, payload):
 def evidence_hash(plot):
     """Hash of the satellite evidence: the cache file for real plots, the inline record for synthetic."""
     if "satellite_cache" in plot:
-        return hashlib.sha256((ROOT / plot["satellite_cache"]).read_bytes()).hexdigest()
+        # normalise line endings so a Windows checkout (git autocrlf) hashes the same as Linux/macOS
+        raw = (ROOT / plot["satellite_cache"]).read_bytes().replace(b"\r\n", b"\n")
+        return hashlib.sha256(raw).hexdigest()
     return hashlib.sha256(json.dumps(plot["satellite"], sort_keys=True).encode()).hexdigest()
 
 
@@ -80,6 +82,8 @@ def build_wallet(plot, waybills):
             notes.append(flag)
         payload = {"type": "WITHDRAWAL", "plot": plot["id"], "waybill": w["waybill_id"], "m3": vol,
                    "date": str(w["date"]), "truck": w["truck"]}
+        if isinstance(flag, str) and flag:
+            payload["flag"] = flag  # inside the hash: a warning cannot be quietly removed afterwards
         source = w.get("source")  # optional column: who witnessed the load, e.g. "sensor-verified (Kineis)"
         if isinstance(source, str) and source:
             payload["source"] = source  # inside the hash: the witness label cannot be changed afterwards
@@ -101,10 +105,66 @@ def verify(entries):
     return None
 
 
+# ---------------------------------------------------------------- persisted ledger anchor
+# The chain alone only proves the entries are consistent with EACH OTHER: whoever edits the CSV can simply
+# rebuild the chain. The anchor is the published copy of every entry hash (in production: timestamped /
+# written to a public log). Re-checking today's paperwork against it catches any edit, deletion or
+# insertion made after anchoring.
+ANCHOR = ROOT / "data" / "ledger_anchor.json"
+
+
+def load_anchor():
+    try:
+        return json.loads(ANCHOR.read_text(encoding="utf-8"))
+    except (FileNotFoundError, ValueError):
+        return {}
+
+
+def write_anchor(plots, waybills, path=ANCHOR):
+    """Anchor the current statement of every plot (run once when the paperwork is accepted)."""
+    import datetime as _dt
+    out = {}
+    for p in plots:
+        entries = build_wallet(p, waybills)
+        out[p["id"]] = {"anchored_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds"),
+                        "n_entries": len(entries), "head": entries[-1]["hash"],
+                        "hashes": [e["hash"] for e in entries]}
+    Path(path).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
+def verify_anchor(plot_id, entries, anchor=None):
+    """Compare a freshly built statement with the anchored one.
+
+    Returns (ok, index, message). ok is None when the plot was never anchored. Entries appended AFTER the
+    anchored ones (e.g. new Kineis load events) are allowed as long as the internal chain is intact.
+    """
+    anchor = load_anchor() if anchor is None else anchor
+    a = anchor.get(plot_id)
+    if not a:
+        return None, None, "not anchored yet"
+    broken = verify(entries)
+    if broken is not None:
+        return False, broken, f"entry #{broken} no longer matches its own hash"
+    hashes = a["hashes"]
+    for i, h in enumerate(hashes):
+        if i >= len(entries):
+            return False, i, f"entry #{i} was deleted (anchored {len(hashes)} entries, now {len(entries)})"
+        if entries[i]["hash"] != h:
+            return False, i, f"entry #{i} ({entries[i].get('waybill', 'deposit')}) differs from the anchored ledger"
+    extra = len(entries) - len(hashes)
+    return True, None, "matches the anchored ledger" + (f" (+{extra} newer entries)" if extra else "")
+
+
 if __name__ == "__main__":
+    import sys
     plots, wb = ledger.load_plots(), ledger.load_waybills()
+    if "--anchor" in sys.argv:
+        write_anchor(plots, wb)
+        print(f"anchored {len(plots)} plots -> {ANCHOR}")
     for p in plots:
         st = build_wallet(p, wb)
         bad = [e for e in st if e["status"] == "RED"]
         print(f"{p['id']:>4}: deposit {st[0]['m3']:7.0f} m³, final balance {st[-1]['balance']:8.0f} m³, "
-              f"{len(bad)} RED entries, chain {'intact' if verify(st) is None else 'BROKEN'}, head {st[-1]['hash'][:12]}")
+              f"{len(bad)} RED entries, chain {'intact' if verify(st) is None else 'BROKEN'}, "
+              f"anchor {verify_anchor(p['id'], st)[2]}, head {st[-1]['hash'][:12]}")

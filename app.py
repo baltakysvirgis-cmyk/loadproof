@@ -113,7 +113,8 @@ def wallet_card(plot, wb, waybill_id=None):
     withdrawn = sum(e["m3"] for e in entries[1:])
     bal = entries[-1]["balance"]
     bal_col = COLORS["RED"] if bal < 0 else COLORS["GREEN"]
-    intact = wallet.verify(entries) is None
+    anchored, _, anchor_msg = wallet.verify_anchor(plot["id"], entries)
+    intact = wallet.verify(entries) is None and anchored is not False
     st.markdown(
         f"""<div style='border:2px solid #ddd;border-radius:14px;padding:14px;margin:10px 0'>
 <div style='font-size:15px;font-weight:700'>💳 Wood wallet: plot {plot['id']}</div>
@@ -122,7 +123,7 @@ def wallet_card(plot, wb, waybill_id=None):
  <div><div style='font-size:12px;color:#777'>Withdrawn by waybills</div><div style='font-size:22px;font-weight:700'>{withdrawn:,.0f} m³</div></div>
  <div><div style='font-size:12px;color:#777'>Balance</div><div style='font-size:22px;font-weight:800;color:{bal_col}'>{bal:,.0f} m³</div></div>
 </div>
-<div style='font-size:12px;color:#777;margin-top:6px'>{'🔗 Ledger chain intact' if intact else '⛔ Ledger chain BROKEN'} ·
+<div style='font-size:12px;color:#777;margin-top:6px'>{'🔗 Ledger chain intact' if intact else '⛔ Ledger chain BROKEN'} ({anchor_msg}) ·
 head {entries[-1]['hash'][:12]}… · deposit = {entries[0]['basis']}</div></div>""",
         unsafe_allow_html=True)
     if waybill_id:
@@ -149,6 +150,10 @@ def wallet_statement(plot, wb):
                         "zero": 0.0}).set_index("entry")
     st.line_chart(bal, color=["#1d4e89", "#d62828"], height=220)
 
+    anchored, broken_at, anchor_msg = wallet.verify_anchor(plot["id"], entries)
+    if anchored is False:
+        st.error(f"⛔ Ledger check FAILED against the anchored copy (data/ledger_anchor.json): {anchor_msg}. "
+                 "The paperwork was changed after it was anchored.")
     forged = st.toggle("🧪 Simulate a forgery: quietly lower one old waybill by 10 m³", key=f"forge_{plot['id']}")
     if forged and len(entries) > 3:
         entries = [dict(e) for e in entries]
@@ -157,8 +162,18 @@ def wallet_statement(plot, wb):
         broken = wallet.verify(entries)
         st.error(f"Chain check failed at entry #{broken} ({entries[broken].get('waybill', 'deposit')}): its hash no "
                  f"longer matches its content, so every later entry is invalid too. A changed document is detected.")
-    elif len(entries) > 1:
-        st.success("Chain check passed: every entry matches its hash and the previous one.")
+    elif len(entries) > 1 and anchored is not False:
+        st.success("Chain check passed: every entry matches its hash and the previous one"
+                   + (", and the ledger matches the anchored copy." if anchored else "."))
+    try:
+        import eudr_export
+        name, blob = eudr_export.bundle_for(plot, wb)
+        st.download_button("⬇️ EUDR due-diligence bundle (GeoJSON + SHA-256 chain)", blob, file_name=name,
+                           mime="application/zip", key=f"eudr_{plot['id']}")
+        st.caption("EUDR-shaped export (Reg. (EU) 2023/1115 Art. 9: geolocation polygon, production dates, "
+                   "volumes) + the hash chain and anchor check. Format is our draft, not the official TRACES schema.")
+    except Exception as e:  # never break the wallet demo
+        st.caption(f"EUDR export unavailable: {type(e).__name__}: {e}")
 
     table = pd.DataFrame([{"#": i, "date": e["date"], "entry": e.get("waybill", "DEPOSIT (satellite)"),
                            "m³": e["m3"] if i == 0 else -e["m3"], "balance": e["balance"],
@@ -297,39 +312,31 @@ def dashboard():
     if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", width="stretch"):
         st.session_state.plot = demo["name"]
 
-    tab_harvest, tab_beetle, tab_sensors, tab_plots, tab_country, tab_flows, tab_real, tab_kineis = st.tabs(
-        ["🌲 Harvest window", "🪲 Beetle watch", "📡 Sensor network", "🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)", "✅ Verified real cases",
-         "📡 Kinéis load events"])
-    with tab_harvest:
-        try:
-            import harvest_tab
-            harvest_tab.render()
-        except Exception as e:  # keep the other tabs alive for the demo
-            st.error(f"Harvest window unavailable: {type(e).__name__}: {e}")
-    with tab_beetle:
-        try:
-            import beetle_tab
-            beetle_tab.render()
-        except Exception as e:  # keep the other tabs alive for the demo
-            st.error(f"Beetle watch unavailable: {type(e).__name__}: {e}")
-    with tab_sensors:
-        try:
-            import sensornet_tab
-            sensornet_tab.render()
-        except Exception as e:  # keep the other tabs alive for the demo
-            st.error(f"Sensor network unavailable: {type(e).__name__}: {e}")
-    with tab_country:
-        country_tab()
-    with tab_flows:
-        flows_tab()
+    tab_plots, tab_real, tab_country, tab_flows, tab_kineis, tab_harvest, tab_beetle, tab_sensors = st.tabs(
+        ["💳 Wood Wallet (satellite plots)", "✅ Verified real cases (Peru)", "🌍 Country origin (trade data)",
+         "🚛 Timber flows (Europe)", "📡 Kinéis load events", "🌲 Harvest window · Module 2 (Beta)",
+         "🪲 Beetle watch · Module 2 (Beta)", "📡 Sensor network · Module 2 (Beta)"])
     with tab_plots:
         plots_tab(plots, wb, results, names)
     with tab_real:
         import real_cases
         real_cases.render()
+    with tab_country:
+        country_tab()
+    with tab_flows:
+        flows_tab()
     with tab_kineis:
         import kineis_tab
         kineis_tab.render()
+    for tab, mod, label in ((tab_harvest, "harvest_tab", "Harvest window"), (tab_beetle, "beetle_tab", "Beetle watch"),
+                            (tab_sensors, "sensornet_tab", "Sensor network")):
+        with tab:
+            st.info("🧪 Module 2 (Beta): Forest OS, the same plots and satellite pipeline used before the cut. "
+                    "Thresholds are labelled assumptions unless sourced.")
+            try:  # keep the other tabs alive for the demo
+                __import__(mod).render()
+            except Exception as e:
+                st.error(f"{label} unavailable: {type(e).__name__}: {e}")
 
 
 def plots_tab(plots, wb, results, names):
