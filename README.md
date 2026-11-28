@@ -31,6 +31,21 @@ python -m venv .venv
 - Dashboard: http://localhost:8501
 - Phone page for one waybill (the QR target): http://<laptop-LAN-IP>:8501/?waybill=W-0026
 
+### Live demo (3 minutes)
+
+```powershell
+.\run_demo.ps1
+```
+
+1. Open http://localhost:8501/?demo=1, or press **▶ Demo: LT1 laundering**. LT1 shows RED with the reasons, the capacity bar, the map, and the Sentinel-2 before/after and Sentinel-1 radar images.
+2. The audience scans the QR next to the map. Their phone shows the same verdict for waybill W-1001.
+3. Everything runs from `data/` and `cache/`, with no satellite downloads during the pitch. Only the basemap
+   needs internet; without it the plot outlines still draw.
+
+**Wi-Fi check:** guest networks (such as "KTU guest") often block devices from reaching each other. If a phone can't open the
+QR link, connect the laptop to a phone hotspot (or turn on Windows Mobile Hotspot) and put the phones on that.
+To point the QR codes somewhere else: `.\run_demo.ps1 -Url https://your-demo-url`.
+
 ## Files
 
 | File | What it does |

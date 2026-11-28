@@ -3,6 +3,7 @@
   streamlit run app.py                      -> dashboard
   http://<host>:8501/?waybill=W-0026        -> phone page for one waybill (QR target)
 """
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -10,12 +11,20 @@ import pydeck as pdk
 import streamlit as st
 
 import ledger
+from make_waybills_pdf import lan_ip
 
 ROOT = Path(__file__).parent
 COLORS = {"RED": "#d62828", "YELLOW": "#f2b705", "GREEN": "#2a9d4b"}
 RGB = {"RED": [214, 40, 40, 150], "YELLOW": [242, 183, 5, 150], "GREEN": [42, 157, 75, 150]}
 
-st.set_page_config(page_title="LoadProof", page_icon="🌲", layout="centered")
+waybill = st.query_params.get("waybill")
+st.set_page_config(page_title="LoadProof", page_icon="🌲", layout="centered" if waybill else "wide")
+
+# Phone page: no Streamlit chrome, tight margins, so the verdict fills the first screen.
+PHONE_CSS = """<style>
+header, footer, [data-testid="stToolbar"], [data-testid="stDecoration"] {display: none !important;}
+.block-container {padding-top: 0.8rem !important; padding-left: 0.8rem !important; padding-right: 0.8rem !important;}
+</style>"""
 
 
 @st.cache_data
@@ -126,10 +135,52 @@ def phone_page(waybill_id):
 
 
 # ---------------------------------------------------------------- dashboard
+def phone_url(waybill_id):
+    """URL the QR codes point to. Override with env LOADPROOF_URL (e.g. the final demo URL)."""
+    base = os.environ.get("LOADPROOF_URL") or f"http://{lan_ip()}:{st.get_option('server.port')}"
+    return f"{base.rstrip('/')}/?waybill={waybill_id}"
+
+
+def qr_image(url):
+    import io
+    import qrcode
+    buf = io.BytesIO()
+    qrcode.make(url, box_size=8, border=2).save(buf, format="PNG")
+    return buf.getvalue()
+
+
+def plot_map(plots, results, focus):
+    features = [{"name": p["name"], "verdict": results[p["id"]]["verdict"],
+                 "polygon": p["geometry"]["coordinates"][0], "color": RGB[results[p["id"]]["verdict"]]}
+                for p in plots]
+    ring = focus["geometry"]["coordinates"][0]
+    lon = sum(c[0] for c in ring) / len(ring)
+    lat = sum(c[1] for c in ring) / len(ring)
+    st.pydeck_chart(pdk.Deck(
+        map_style="light",  # Carto basemap when online; polygons still draw offline
+        initial_view_state=pdk.ViewState(longitude=lon, latitude=lat, zoom=14.5),
+        layers=[pdk.Layer("PolygonLayer", features, get_polygon="polygon", get_fill_color="color",
+                          get_line_color=[0, 0, 0], line_width_min_pixels=2, pickable=True)],
+        tooltip={"text": "{name}: {verdict}"}), height=320)
+    if is_synthetic(focus):
+        st.caption("Synthetic plot: outline and position are illustrative only.")
+
+
 def dashboard():
     plots, wb, results = get_data()
-    st.title("🌲 LoadProof")
-    st.caption("Banks audit money. We audit wood. Satellite ledger (Copernicus Sentinel-2) vs paperwork ledger (waybills).")
+    names = {p["name"]: p for p in plots}
+    demo = next((p for p in plots if not is_synthetic(p) and results[p["id"]]["verdict"] == "RED"), plots[0])
+
+    if "plot" not in st.session_state:
+        st.session_state.plot = demo["name"] if st.query_params.get("demo") else list(names)[0]
+
+    top_l, top_r = st.columns([3, 1])
+    top_l.title("🌲 LoadProof")
+    top_l.caption("Banks audit money. We audit wood. Satellite ledger (Copernicus Sentinel-2 + Sentinel-1) "
+                  "vs paperwork ledger (waybills).")
+    top_r.write("")
+    if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", use_container_width=True):
+        st.session_state.plot = demo["name"]
 
     table = pd.DataFrame([{
         "Plot": p["name"],
@@ -144,28 +195,25 @@ def dashboard():
                                  if v in COLORS else "", subset=["Verdict"]),
                  hide_index=True, use_container_width=True)
 
-    features = [{"name": p["name"], "verdict": results[p["id"]]["verdict"],
-                 "polygon": p["geometry"]["coordinates"][0], "color": RGB[results[p["id"]]["verdict"]]}
-                for p in plots]
-    lons = [c[0] for f in features for c in f["polygon"]]
-    lats = [c[1] for f in features for c in f["polygon"]]
-    st.pydeck_chart(pdk.Deck(
-        map_style="light",  # Carto basemap when online; polygons still draw offline
-        initial_view_state=pdk.ViewState(longitude=sum(lons) / len(lons), latitude=sum(lats) / len(lats), zoom=9),
-        layers=[pdk.Layer("PolygonLayer", features, get_polygon="polygon", get_fill_color="color",
-                          get_line_color=[0, 0, 0], line_width_min_pixels=2, pickable=True)],
-        tooltip={"text": "{name}: {verdict}"}))
-    st.caption("Synthetic plot outlines are illustrative positions only.")
-
-    names = {p["name"]: p for p in plots}
-    plot = names[st.selectbox("Plot", list(names))]
+    plot = names[st.selectbox("Plot", list(names), key="plot")]
     r = results[plot["id"]]
-    st.markdown(source_badge(plot), unsafe_allow_html=True)
-    verdict_banner(r["verdict"], plot["name"], big=False)
-    for reason in r["reasons"]:
-        st.markdown(f"- {reason}")
-    capacity_bar(r)
-    satellite_lines(plot)
+    left, right = st.columns([3, 2])
+    with left:
+        st.markdown(source_badge(plot), unsafe_allow_html=True)
+        verdict_banner(r["verdict"], plot["name"], big=False)
+        for reason in r["reasons"]:
+            st.markdown(f"<div style='font-size:19px;margin-top:8px'>• {reason}</div>", unsafe_allow_html=True)
+        capacity_bar(r)
+        satellite_lines(plot)
+    with right:
+        plot_map(plots, results, plot)
+        pw = wb[wb["plot_id"] == plot["id"]].sort_values("date")
+        if len(pw):
+            flagged = [w for w in pw["waybill_id"] if r["waybill_flags"].get(w)]
+            wid = (flagged or list(pw["waybill_id"]))[0]
+            url = phone_url(wid)
+            st.image(qr_image(url), width=180)
+            st.caption(f"Scan to check waybill {wid} on your phone · {url}")
     before_after(plot)
 
     st.subheader("Paperwork ledger")
@@ -177,8 +225,8 @@ def dashboard():
     st.dataframe(pw, hide_index=True, use_container_width=True)
 
 
-waybill = st.query_params.get("waybill")
 if waybill:
+    st.markdown(PHONE_CSS, unsafe_allow_html=True)
     phone_page(waybill)
 else:
     dashboard()
