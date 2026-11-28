@@ -297,9 +297,15 @@ def dashboard():
     if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", width="stretch"):
         st.session_state.plot = demo["name"]
 
-    tab_plots, tab_country, tab_flows, tab_real, tab_kineis = st.tabs(
-        ["🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)", "✅ Verified real cases",
+    tab_harvest, tab_plots, tab_country, tab_flows, tab_real, tab_kineis = st.tabs(
+        ["🌲 Harvest window", "🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)", "✅ Verified real cases",
          "📡 Kinéis load events"])
+    with tab_harvest:
+        try:
+            import harvest_tab
+            harvest_tab.render()
+        except Exception as e:  # keep the other tabs alive for the demo
+            st.error(f"Harvest window unavailable: {type(e).__name__}: {e}")
     with tab_country:
         country_tab()
     with tab_flows:
