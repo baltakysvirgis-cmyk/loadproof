@@ -40,7 +40,9 @@ CLEAR_SCL = (4, 5)          # vegetation, not-vegetated (bare soil)
 MIN_CLEAR = 0.6             # min share of plot pixels clear for a scene to count
 MAX_SCENE_CLOUD = 80        # STAC pre-filter on whole-tile cloud cover (%)
 HIGH, LOW = 0.6, 0.4        # NDVI: forest vs cut
-GROWING_MONTHS = range(4, 11)  # Apr-Oct: avoids snow / leaf-off false alarms
+DROP = 0.25                 # ...or NDVI fell this much below the pixel's recent forest level
+GROWING_MONTHS = range(3, 12)  # Mar-Nov: Dec-Feb has snow and very low sun
+SUMMER_MONTHS = range(5, 10)   # May-Sep: a cut must still be visible here (rules out leaf-off birch)
 MIN_CUT_HA = 0.3
 PIXEL_HA = 0.01             # one 10 m x 10 m pixel
 
@@ -134,6 +136,10 @@ def search(geom_ll, start, end, max_cloud=MAX_SCENE_CLOUD):
 def band_scale(item, key):
     """Reflectance = DN * scale + offset (handles the -0.1 offset of processing baseline >= 04.00)."""
     rb = item.assets[key].extra_fields.get("raster:bands", [{}])[0]
+    # Earth Search already removed the offset when earthsearch:boa_offset_applied is True,
+    # but still lists offset=-0.1 in raster:bands. Applying it twice gives negative red.
+    if item.properties.get("earthsearch:boa_offset_applied"):
+        return rb.get("scale", 0.0001), 0.0
     return rb.get("scale", 0.0001), rb.get("offset", 0.0)
 
 
@@ -203,18 +209,28 @@ def detect_cut(dates, stack, inside):
     px = stack[:, inside]  # (T, N)
     N = px.shape[1]
     cut_idx = np.full(N, -1)
+    summer = np.array([d.month in SUMMER_MONTHS for d in dates])
     for j in range(N):
         v = px[:, j]
         obs = [t for t in range(T) if season[t] and not np.isnan(v[t])]
-        seen_forest = False
+        forest = []  # recent forest-level NDVI values
         for k, t in enumerate(obs):
             if v[t] >= HIGH:
-                seen_forest = True
-            elif seen_forest and v[t] < LOW:
-                nxt = obs[k + 1] if k + 1 < len(obs) else None
-                if nxt is None or v[nxt] < LOW:
-                    cut_idx[j] = t
-                    break
+                forest = (forest + [v[t]])[-3:]
+                continue
+            if not forest:
+                continue
+            level = float(np.median(forest))
+            is_cut = lambda x: x < LOW or level - x >= DROP
+            if not is_cut(v[t]):
+                continue
+            later = obs[k + 1:]
+            nxt_ok = not later or is_cut(v[later[0]])
+            summer_after = [u for u in later if summer[u]]
+            summer_ok = not summer_after or is_cut(v[summer_after[0]])
+            if nxt_ok and summer_ok:
+                cut_idx[j] = t
+                break
     cut = cut_idx >= 0
     cut_ha = round(float(cut.sum() * PIXEL_HA), 2)
     out = {"cut_detected": cut_ha >= MIN_CUT_HA, "cut_ha": cut_ha if cut_ha >= MIN_CUT_HA else 0.0,
@@ -244,8 +260,8 @@ def export_before_after(pid, grid, dates, stack, items, res):
     if res["cut_detected"]:
         b_lim = date.fromisoformat(res["last_intact_date"] or res["cut_date"])
         a_lim = date.fromisoformat(res["cut_complete_date"])
-        pre = [(c + (dates[t].month in GROWING_MONTHS), t) for c, t in clear if dates[t] <= b_lim]
-        post = [(c + (dates[t].month in GROWING_MONTHS), t) for c, t in clear if dates[t] >= a_lim]
+        pre = [(c + (dates[t].month in SUMMER_MONTHS), t) for c, t in clear if dates[t] <= b_lim]
+        post = [(c + (dates[t].month in SUMMER_MONTHS), t) for c, t in clear if dates[t] >= a_lim]
     else:
         pre, post = clear[: len(clear) // 2], clear[len(clear) // 2:]
     if not pre or not post:
@@ -282,6 +298,18 @@ def export_before_after(pid, grid, dates, stack, items, res):
     return out
 
 
+class fetch_items(dict):
+    """date -> STAC item, fetched lazily by id (only the two image dates get downloaded)."""
+
+    def __getitem__(self, d):
+        v = super().__getitem__(d)
+        if isinstance(v, str):
+            from pystac_client import Client
+            v = Client.open(EARTH_SEARCH).get_collection(COLLECTION).get_item(v)
+            self[d] = v
+        return v
+
+
 # ------------------------------------------------------------------ main
 def run(pid, geojson, start, end, from_cache=False):
     CACHE.mkdir(exist_ok=True)
@@ -292,12 +320,12 @@ def run(pid, geojson, start, end, from_cache=False):
         grid = Grid(geom, int(z["epsg"]))
         dates = [date.fromisoformat(d) for d in z["dates"]]
         stack = z["stack"]
-        items = None
+        items = fetch_items(dict(zip(dates, z["item_ids"]))) if "item_ids" in z else None
     else:
         grid, summary, dates, stack, items = build_stack(geom, start, end)
         summary.to_csv(CACHE / f"{pid}_ndvi.csv", index=False)
         np.savez_compressed(npz, stack=stack, dates=np.array([d.isoformat() for d in dates]),
-                            epsg=grid.epsg)
+                            epsg=grid.epsg, item_ids=np.array([items[d].id for d in dates]))
 
     res = detect_cut(dates, stack, grid.inside)
     res.pop("cut_map")

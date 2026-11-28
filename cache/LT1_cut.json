@@ -1,0 +1,26 @@
+{
+  "cut_detected": true,
+  "cut_ha": 2.83,
+  "cut_pixels": 283,
+  "plot_pixels": 310,
+  "cut_date": "2026-03-11",
+  "last_intact_date": "2025-11-04",
+  "cut_complete_date": "2026-03-14",
+  "source": "Copernicus Sentinel-2 L2A (Earth Search), NDVI drop",
+  "plot_id": "LT1",
+  "polygon_area_ha": 3.1,
+  "date_range": [
+    "2025-04-01",
+    "2026-11-28"
+  ],
+  "n_clear_scenes": 75,
+  "method": {
+    "HIGH": 0.6,
+    "LOW": 0.4,
+    "MIN_CLEAR": 0.6,
+    "clear_scl": [
+      4,
+      5
+    ]
+  }
+}
