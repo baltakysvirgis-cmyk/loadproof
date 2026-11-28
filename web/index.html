@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Woodpecker: timber origin checks for EU importers</title>
-<meta name="description" content="Woodpecker measures each forest cut from Copernicus satellites and checks every timber waybill against what the plot could really give.">
+<title>Forest OS: timber origin checks for EU importers</title>
+<meta name="description" content="Forest OS measures each forest cut from Copernicus satellites and checks every timber waybill against what the plot could really give.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Woodpecker: timber origin checks for EU importers">
+<meta property="og:title" content="Forest OS: timber origin checks for EU importers">
 <meta property="og:description" content="Satellite checks for timber paperwork, plot by plot.">
-<meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22%3E%3Cpath fill=%22%2334d399%22 d=%22M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z%22/%3E%3C/svg%3E">
 <meta name="theme-color" content="#f3eee2">
 <!-- <link rel="canonical" href="https://[the client's domain]/"> -->
 <meta name="site-kind" content="software">
@@ -50,9 +49,13 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/liquid-type/moment.js">
 <style>
-  /* the nav logo: the client's own mark (a square tile) */
-  .nav__logo img { width: 32px; height: 32px; border-radius: 8px; display: block; }
-  .nav__logo { display: inline-flex; align-items: center; gap: 10px; }
+
+  .nav__logo { display:inline-flex; align-items:center; gap:10px; }
+  .nav__logo .mark { width:26px; height:26px; border-radius:8px; display:grid; place-items:center; background:linear-gradient(135deg,#34d399,#0d9488); color:#02130c; flex:none; }
+  .nav__logo .mark svg { width:15px; height:15px; display:block; }
+  .nav__logo .brand-txt { display:flex; flex-direction:column; gap:1px; line-height:1.05; }
+  .nav__logo .brand-txt b { font-weight:600; font-size:15px; letter-spacing:-.01em; }
+  .nav__logo .brand-txt small { font-weight:500; font-size:10.5px; color:var(--p-muted); letter-spacing:.01em; }
   /* hero art: the lit sand ground with one soft light (from the collage hero) */
   .hero__art { background:
       radial-gradient(70% 60% at 18% 12%, color-mix(in oklab, var(--ground-surface) 80%, white), transparent 70%),
@@ -153,7 +156,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top"><img src="img/logo.png" alt="" width="32" height="32">Woodpecker</a>
+    <a class="nav__logo" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></span><span class="brand-txt"><b>Forest OS</b><small>BimBamBum</small></span></a>
     <nav class="nav__links" aria-label="Main">
       <div class="nav__item"><a class="nav__link" href="#check">Check</a></div>
       <div class="nav__item">
@@ -167,7 +170,7 @@
             </div>
             <div class="menu-col span-3">
               <p class="t-label">From the forest</p>
-              <a href="#how">Genys sensor<span>Reports loads over Kinéis</span></a>
+              <a href="#how">Our sensor<span>Reports loads over Kinéis</span></a>
               <a href="#how">Ledger<span>Hash-chained waybills</span></a>
             </div>
           </div>
@@ -177,7 +180,7 @@
       <div class="nav__item"><a class="nav__link" href="#faq">Questions</a></div>
     </nav>
     <div class="nav__actions">
-      <a class="btn btn--primary" href="mailto:hello@woodpecker.example?subject=Pilot">Book a pilot</a>
+      <a class="btn btn--primary" href="/app.html">Book a pilot</a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
       <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -190,13 +193,13 @@
     <div class="wrap"><div class="hero-text grid hero__grid">
       <div class="hero__text span-5">
         <h1 id="hero-h">Timber origin checks for EU importers</h1>
-        <p class="hero__lead">Woodpecker measures each forest cut from Copernicus satellites and checks every waybill against it. A load that claims more wood than the plot gave turns red.</p>
-        <div class="btn-row"><a class="btn btn--primary" href="mailto:hello@woodpecker.example?subject=Pilot">Book a pilot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#check">See a real check</a></div>
+        <p class="hero__lead">Forest OS measures each forest cut from Copernicus satellites and checks every waybill against it. A load that claims more wood than the plot gave turns red.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="/app.html">Book a pilot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a><a class="btn btn--secondary" href="#check">See a real check</a></div>
         <p class="hero__proof">EUDR applies to large and medium importers from 30 December 2026.</p>
       </div>
-      <div class="hero__art span-6 start-7" role="img" aria-label="Woodpecker's list of timber loads with three flagged red, and plot LT1 overdrawn by 1,153 cubic metres">
+      <div class="hero__art span-6 start-7" role="img" aria-label="Forest OS list of timber loads with three flagged red, and plot LT1 overdrawn by 1,153 cubic metres">
         <div class="ly-piece ly-piece--main d-win" aria-hidden="true">
-          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Woodpecker · Loads, Kazlų Rūda district</span></div>
+          <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Forest OS · Loads, Kazlų Rūda district</span></div>
           <div class="d-win__body">
             <div class="d-side">
               <span class="is-on"><i></i>Loads</span><span><i></i>Plots</span><span><i></i>Alerts</span><span><i></i>Harvest</span><span><i></i>Reports</span>
@@ -229,13 +232,13 @@
   <section class="section" id="check" aria-labelledby="check-h">
     <div class="wrap">
       <div class="grid">
-        <h2 class="span-5" id="check-h">The Woodpecker check on plot LT1</h2>
+        <h2 class="span-5" id="check-h">The Forest OS check on plot LT1</h2>
         <div class="span-6 start-7 stack-4">
           <p>Plot LT1 in Kazlų Rūda forest was cut in December 2025. Sentinel-2 measured 2.83 ha, so the most it can give is 990 m³. Every waybill is counted against that.</p>
           <a class="link" href="#how">See where the numbers come from</a>
         </div>
       </div>
-      <div class="ui app fill" role="img" aria-label="Woodpecker's waybill list beside plot LT1: Sentinel-2 images before and after the cut, 2.83 hectares cut, dated 18 to 21 December 2025, balance minus 1,153 cubic metres" data-ui-pause-host>
+      <div class="ui app fill" role="img" aria-label="Forest OS waybill list beside plot LT1: Sentinel-2 images before and after the cut, 2.83 hectares cut, dated 18 to 21 December 2025, balance minus 1,153 cubic metres" data-ui-pause-host>
         <div class="app__pane app__pane--list">
           <div class="ui ui-panel ui-win" data-ui="window" data-open="Checking" data-work="Checking" data-done="Clear">
             <div class="ui-win__bar">
@@ -290,7 +293,7 @@
     <div class="wrap">
       <div class="group">
         <div class="section-head">
-          <h2 id="how-h">Four sources behind every Woodpecker check. <span class="muted">A load has to fit all of them.</span></h2>
+          <h2 id="how-h">Four sources behind every Forest OS check. <span class="muted">A load has to fit all of them.</span></h2>
         </div>
         <div class="grid">
           <article class="card card--row card--open span-6">
@@ -318,8 +321,8 @@
       <div class="group">
         <div class="grid">
           <article class="card card--row card--open span-6">
-            <h3>The Woodpecker sensor reports each load</h3>
-            <p>Our Genys sensor sends each load straight to Kinéis satellites, with no mobile signal needed.</p>
+            <h3>The Forest OS sensor reports each load</h3>
+            <p>Our sensor sends each load straight to Kinéis satellites, with no mobile signal needed.</p>
             <div class="panel"><div class="stage stage--fade-b"><div class="at-rise fit">
               <div class="d-card"><div class="d-card__row"><p class="d-title">Load event via Kinéis</p><span class="d-chip">Signed</span></div>
                 <div class="d-note__line"><i>✓</i><span>Plot <b>LT1</b>, 31.2 m³</span></div>
@@ -357,15 +360,15 @@
       <div class="grid">
         <div class="span-5 stack-6">
           <h2 id="harvest-h">A harvest window for every plot</h2>
-          <p class="t-lead">A 20-tonne harvester on soft soil leaves ruts that last for decades. Woodpecker marks each plot go or wait, day by day.</p>
-          <p>Ten days ahead, from radar, the forecast and the Genys sensor</p>
+          <p class="t-lead">A 20-tonne harvester on soft soil leaves ruts that last for decades. Forest OS marks each plot go or wait, day by day.</p>
+          <p>Ten days ahead, from radar, the forecast and our sensor</p>
           <a class="link" href="#faq">Read the questions</a>
         </div>
         <div class="frame frame--split span-6 start-7" data-visual data-fx="silk-folds" data-fx-seed="31">
           <div class="stage stage--fade-br">
             <div class="at-corner to-edge" style="--ax: 56px; --ay: 56px">
               <div class="d-win">
-                <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Woodpecker · Harvest window, plot LT1</span></div>
+                <div class="d-win__bar"><span class="d-win__dots"><i></i><i></i><i></i></span><span>Forest OS · Harvest window, plot LT1</span></div>
                 <div class="d-main">
                   <div class="d-main__head"><p class="d-title d-title--lg">Next seven days</p><span class="d-btn">Plan crew</span></div>
                   <div class="days" aria-hidden="true">
@@ -391,8 +394,8 @@
         <div class="span-5 stack-4">
           <h2 id="faq-h">Questions</h2>
           <p class="muted">What importers and forest owners ask first.</p>
-          <a class="link" href="mailto:hello@woodpecker.example">Email us</a>
-          <div class="faq__visual" role="img" aria-label="Woodpecker export for an EUDR due diligence statement: plot, satellite dates and ledger check">
+          <a class="link" href="/app.html">Open the console</a>
+          <div class="faq__visual" role="img" aria-label="Forest OS export for an EUDR due diligence statement: plot, satellite dates and ledger check">
             <div class="d-card" aria-hidden="true"><div class="d-card__row"><p class="d-title">EUDR export, plot LT1</p><span class="d-chip">Ready</span></div>
               <div class="d-note__line"><i>✓</i><span>Plot outline and <b>2.83 ha</b> cut</span></div>
               <div class="d-note__line"><i>✓</i><span>Sentinel dates, <b>Dec 2025</b></span></div>
@@ -404,7 +407,7 @@
           <div class="faq__item"><h3>How do you know what a plot can give?</h3><p>We take the cut area from the images and multiply it by 200 to 350 m³ per hectare. The top of that range is the most a plot may claim.</p></div>
           <div class="faq__item"><h3>Does a red load prove it is illegal?</h3><p>No. It shows paperwork that does not fit the forest. Inspectors and buyers decide what happens next.</p></div>
           <div class="faq__item"><h3>Which countries does it cover?</h3><p>The satellites cover all of Europe. Our first pilots are in Lithuania.</p></div>
-          <div class="faq__item"><h3>Do we need the sensor?</h3><p>No. The satellite checks work alone. The Genys sensor adds proof from inside the forest, where there is no mobile signal.</p></div>
+          <div class="faq__item"><h3>Do we need the sensor?</h3><p>No. The satellite checks work alone. Our sensor adds proof from inside the forest, where there is no mobile signal.</p></div>
         </div>
       </div>
     </div>
@@ -415,22 +418,22 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Book a Woodpecker pilot</h2><p class="t-lead">Pilots start with one forest district or one importer.</p></div>
-        <a class="btn btn--primary" href="mailto:hello@woodpecker.example?subject=Pilot">Book a pilot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+        <div><h2 id="close-h">Book a Forest OS pilot</h2><p class="t-lead">Pilots start with one forest district or one importer.</p></div>
+        <a class="btn btn--primary" href="/app.html">Book a pilot<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
-      <p class="close__word" aria-hidden="true">woodpecker</p>
+      <p class="close__word" aria-hidden="true">Forest OS</p>
     </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-6 stack-4">
-          <a class="nav__logo" href="#top"><img src="img/logo.png" alt="" width="32" height="32">Woodpecker</a>
+          <a class="nav__logo" href="#top"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 6.5 9.5h3L5 15.5h4.5L6 21h12l-3.5-5.5H19l-4.5-6h3z"/></svg></span><span class="brand-txt"><b>Forest OS</b><small>BimBamBum</small></span></a>
           <p class="footer__lede">Satellite checks for timber paperwork, plot by plot.</p>
         </div>
-        <div class="span-3 footer__col"><h3>Product</h3><ul><li><a href="#check">Check</a></li><li><a href="#how">Sources</a></li></ul></div>
+        <div class="span-3 footer__col"><h3>Product</h3><ul><li><a href="#check">Check</a></li><li><a href="#how">Sources</a></li><li><a href="/app.html">Console</a></li><li><a href="/">Home</a></li></ul></div>
         <div class="span-3 footer__col"><h3>Harvest</h3><ul><li><a href="#harvest">Window</a></li><li><a href="#faq">Questions</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 Woodpecker</span>
+        <span>&copy; 2026 Forest OS · BimBamBum</span>
         <div class="socials"></div>
         <span class="credits">Contains modified Copernicus Sentinel data, 2025 to 2026</span>
       </div>
