@@ -23,7 +23,7 @@ def _sha(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def build_geojson(plot, waybills, entries):
+def build_geojson(plot, waybills, entries, ok=None):
     sat = plot["satellite"]
     pw = waybills[waybills["plot_id"] == plot["id"]].sort_values("date")
     loads = [{"waybill": str(w["waybill_id"]), "date": str(w["date"]), "volume_m3": float(w["volume_m3"]),
@@ -40,8 +40,9 @@ def build_geojson(plot, waybills, entries):
         "satellite_evidence_sha256": wallet.evidence_hash(plot),
         "wallet": {"deposit_m3": entries[0]["m3"], "withdrawn_m3": round(sum(e["m3"] for e in entries[1:]), 1),
                    "balance_m3": entries[-1]["balance"], "chain_head_sha256": entries[-1]["hash"]},
-        "loadproof_verdict": verdict, "loads": loads,
-        "data_labels": "satellite REAL" if not plot.get("synthetic", True) in (True, "True", "true") else "SYNTHETIC",
+        "loadproof_verdict": "RED" if ok is False else verdict, "ledger_anchor_ok": ok, "loads": loads,
+        "data_labels": ("REAL Sentinel-2 + SYNTHETIC waybills" if str(plot.get("synthetic", True)).lower() != "true"
+                        else "SYNTHETIC plot + SYNTHETIC waybills"),
         "generated_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "document_type": "LoadProof DEMO bundle in EUDR shape",
         "disclaimer": "DEMO only: NOT an official EUDR due-diligence statement or TRACES filing. Leads, not proof of illegality.",
@@ -50,11 +51,11 @@ def build_geojson(plot, waybills, entries):
             "features": [{"type": "Feature", "geometry": plot["geometry"], "properties": props}]}
 
 
-def bundle_for(plot, waybills):
-    """Return (filename, zip bytes)."""
-    entries = wallet.build_wallet(plot, waybills)
+def bundle_for(plot, waybills, entries=None):
+    """Return (filename, zip bytes). Pass the entries shown on screen so a forged view exports as forged."""
+    entries = wallet.build_wallet(plot, waybills) if entries is None else entries
     ok, idx, msg = wallet.verify_anchor(plot["id"], entries)
-    gj = json.dumps(build_geojson(plot, waybills, entries), indent=1, ensure_ascii=False, default=str).encode("utf-8")
+    gj = json.dumps(build_geojson(plot, waybills, entries, ok), indent=1, ensure_ascii=False, default=str).encode("utf-8")
     chain = json.dumps({"plot": plot["id"], "anchor_check": {"ok": ok, "first_bad_entry": idx, "message": msg},
                         "entries": entries}, indent=1, ensure_ascii=False, default=str).encode("utf-8")
     files = {f"{plot['id']}_eudr.geojson": gj, f"{plot['id']}_chain.json": chain}

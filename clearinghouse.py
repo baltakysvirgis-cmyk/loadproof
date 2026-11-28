@@ -17,17 +17,23 @@ def portfolio(plots, waybills, anchor=None):
         e = wallet.build_wallet(p, waybills)
         ok, _, msg = wallet.verify_anchor(p["id"], e, anchor)
         rows.append({"plot": p["id"], "name": p["name"],
-                     "data": "SYNTHETIC" if str(p.get("synthetic", True)).lower() == "true" else "REAL satellite",
+                     "data": ("SYNTHETIC plot + waybills" if str(p.get("synthetic", True)).lower() == "true"
+                              else "REAL Sentinel-2 + SYNTHETIC waybills"),
+                     "real": str(p.get("synthetic", True)).lower() != "true",
                      "deposit m³": e[0]["m3"], "withdrawn m³": round(sum(x["m3"] for x in e[1:]), 1),
                      "balance m³": e[-1]["balance"], "waybills": len(e) - 1,
                      "RED entries": sum(x["status"] == "RED" for x in e),
-                     "verdict": ledger.judge_plot(p, waybills)["verdict"],
+                     "verdict": "RED" if ok is False else (lambda v: "YELLOW" if ok is None and v == "GREEN" else v)(
+                         ledger.judge_plot(p, waybills)["verdict"]),
                      "anchor": "✅ " + msg if ok else ("⛔ " + msg if ok is False else "– " + msg)})
     return pd.DataFrame(rows)
 
 
 def double_spends(waybills):
-    """Every physical load presented on more than one waybill, across all plots and buyers."""
+    """Every physical load presented on more than one waybill, across all plots and buyers.
+
+    DEMO HEURISTIC: a "load" is keyed by truck + date + volume. Real matching would use the signed Kineis
+    load-tag ID / StanForD harvester records; this key can miss re-typed volumes and flag coincidences."""
     wb = waybills.copy()
     wb["load"] = wb["truck"].astype(str) + " · " + wb["date"].astype(str) + " · " + wb["volume_m3"].astype(str) + " m³"
     out = []
@@ -44,7 +50,10 @@ def double_spends(waybills):
 
 def resell_to_second_buyer(waybills, waybill_id, buyer="Sawmill Delta (synthetic)"):
     """Demo: the same load is shown to a second buyer under a new waybill number."""
-    row = waybills[waybills["waybill_id"] == waybill_id].iloc[[0]].copy()
+    match = waybills[waybills["waybill_id"] == waybill_id]
+    if match.empty:  # nothing to resell: leave the market unchanged
+        return waybills
+    row = match.iloc[[0]].copy()
     row["waybill_id"] = waybill_id + "-B"
     row["buyer"] = buyer
     return pd.concat([waybills, row], ignore_index=True)

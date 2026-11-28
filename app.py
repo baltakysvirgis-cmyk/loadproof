@@ -35,7 +35,27 @@ def _judge(_stamp):
 def get_data():
     """Cached verdicts; recomputed whenever a data/ or cache/ file changes."""
     files = list((ROOT / "data").glob("*")) + list((ROOT / "cache").glob("*.json"))
-    return _judge(tuple(sorted((f.name, f.stat().st_mtime) for f in files)))
+    plots, wb, results = _judge(tuple(sorted((f.name, f.stat().st_mtime) for f in files)))
+    return plots, wb, _fail_closed(plots, wb, results)
+
+
+def _fail_closed(plots, wb, results):
+    """Ledger integrity overrides the verdict: a broken anchor is RED, a missing anchor is never GREEN."""
+    import copy
+    import wallet
+    results = copy.deepcopy(results)
+    anchor = wallet.load_anchor()
+    for p in plots:
+        r = results[p["id"]]
+        ok, _, msg = wallet.verify_anchor(p["id"], wallet.build_wallet(p, wb), anchor)
+        r["anchor_ok"], r["anchor_msg"] = ok, msg
+        if ok is False:
+            r["verdict"] = "RED"
+            r["reasons"] = [f"⛔ Ledger tampered: {msg} (data/ledger_anchor.json)"] + list(r["reasons"])
+        elif ok is None and r["verdict"] == "GREEN":
+            r["verdict"] = "YELLOW"
+            r["reasons"] = ["Ledger not anchored yet: integrity unverified"] + list(r["reasons"])
+    return results
 
 
 def is_synthetic(plot):
@@ -45,7 +65,8 @@ def is_synthetic(plot):
 def source_badge(plot):
     if is_synthetic(plot):
         return "<span style='background:#666;color:#fff;padding:2px 8px;border-radius:6px'>SYNTHETIC DEMO DATA</span>"
-    return "<span style='background:#1d4e89;color:#fff;padding:2px 8px;border-radius:6px'>REAL SENTINEL-2 DATA</span>"
+    return ("<span style='background:#1d4e89;color:#fff;padding:2px 8px;border-radius:6px'>REAL SENTINEL-2</span>"
+            " <span style='background:#666;color:#fff;padding:2px 8px;border-radius:6px'>+ SYNTHETIC WAYBILLS</span>")
 
 
 def verdict_banner(verdict, title, big=True):
@@ -126,6 +147,10 @@ def wallet_card(plot, wb, waybill_id=None):
 <div style='font-size:12px;color:#777;margin-top:6px'>{'🔗 Ledger chain intact' if intact else '⛔ Ledger chain BROKEN'} ({anchor_msg}) ·
 head {entries[-1]['hash'][:12]}… · deposit = {entries[0]['basis']}</div></div>""",
         unsafe_allow_html=True)
+    if not intact:
+        st.error(f"⛔ LEDGER CHAIN BROKEN for plot {plot['id']}: {anchor_msg}. Do not accept this paperwork.")
+    elif anchored is None:
+        st.warning(f"Ledger for plot {plot['id']} is not anchored: integrity unverified.")
     if waybill_id:
         idx = next((i for i, e in enumerate(entries) if e.get("waybill") == waybill_id), None)
         if idx:
@@ -167,7 +192,7 @@ def wallet_statement(plot, wb):
                    + (", and the ledger matches the anchored copy." if anchored else "."))
     try:
         import eudr_export
-        name, blob = eudr_export.bundle_for(plot, wb)
+        name, blob = eudr_export.bundle_for(plot, wb, entries=entries)  # forged view -> forged (ok:false) bundle
         st.download_button("⬇️ Demo bundle in EUDR shape (GeoJSON + SHA-256 chain)", blob, file_name=name,
                            mime="application/zip", key=f"eudr_{plot['id']}")
         st.caption("DEMO bundle shaped after EUDR (Reg. (EU) 2023/1115 Art. 9: geolocation polygon, production dates, "

@@ -81,7 +81,8 @@ def build_wallet(plot, waybills):
             status = "YELLOW" if status == "OK" else status
             notes.append(flag)
         payload = {"type": "WITHDRAWAL", "plot": plot["id"], "waybill": w["waybill_id"], "m3": vol,
-                   "date": str(w["date"]), "truck": w["truck"]}
+                   "date": str(w["date"]), "truck": w["truck"],
+                   "buyer": str(w.get("buyer", "")), "species": str(w.get("species", ""))}
         if isinstance(flag, str) and flag:
             payload["flag"] = flag  # inside the hash: a warning cannot be quietly removed afterwards
         source = w.get("source")  # optional column: who witnessed the load, e.g. "sensor-verified (Kineis)"
@@ -136,8 +137,8 @@ def write_anchor(plots, waybills, path=ANCHOR):
 def verify_anchor(plot_id, entries, anchor=None):
     """Compare a freshly built statement with the anchored one.
 
-    Returns (ok, index, message). ok is None when the plot was never anchored. Entries appended AFTER the
-    anchored ones (e.g. new Kineis load events) are allowed as long as the internal chain is intact.
+    Returns (ok, index, message). ok is None when the plot was never anchored (a warning, never green).
+    Fails closed: entries appended after anchoring also fail until someone re-anchors on purpose.
     """
     anchor = load_anchor() if anchor is None else anchor
     a = anchor.get(plot_id)
@@ -152,8 +153,11 @@ def verify_anchor(plot_id, entries, anchor=None):
             return False, i, f"entry #{i} was deleted (anchored {len(hashes)} entries, now {len(entries)})"
         if entries[i]["hash"] != h:
             return False, i, f"entry #{i} ({entries[i].get('waybill', 'deposit')}) differs from the anchored ledger"
-    extra = len(entries) - len(hashes)
-    return True, None, "matches the anchored ledger" + (f" (+{extra} newer entries)" if extra else "")
+    if len(entries) > len(hashes):
+        i = len(hashes)
+        return False, i, (f"entry #{i} ({entries[i].get('waybill', '?')}) was added after anchoring "
+                          f"(anchored {len(hashes)} entries, now {len(entries)})")
+    return True, None, "matches the anchored ledger"
 
 
 if __name__ == "__main__":

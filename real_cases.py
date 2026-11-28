@@ -91,7 +91,7 @@ def _volume_table(moved: dict):
             for k, v in moved.items() if k != "total"]
     if "total" in moved:
         rows.append({"Species": "Total", "Moved without authorisation, m³": moved["total"]})
-    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 
 
 def _scene(label, scene):
@@ -161,7 +161,7 @@ def image_row(images):
     for col, (key, cap) in zip(cols, captions):
         path = DATA / images[key]
         if path.exists():
-            col.image(str(path), caption=cap, use_container_width=True)
+            col.image(str(path), caption=cap, width="stretch")
 
 
 def card_vq(c):
@@ -289,7 +289,7 @@ def compact_para(c):
     fig = DATA / img.get("eia_figure", "")
     if fig.exists():
         st.image(str(fig), caption="EIA imagery. " + img.get("eia_figure_caption", ""),
-                 use_container_width=True)
+                 width="stretch")
     st.caption(
         "Report: " + c["source"] + " · Follow-up: " + c["source_followup"]
     )
