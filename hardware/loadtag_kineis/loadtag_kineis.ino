@@ -7,14 +7,18 @@
 // up to TX_REPEATS times, TX_INTERVAL_MS apart, to catch a pass. Press again to cancel.
 // Hard cap: MAX_TX_PER_BOOT transmissions per power-up. Nothing is sent without a button press.
 //
-// Payload, 19 bytes (38 hex chars), big-endian:
-//   [0]     type   0x81 = load event with DEMO position (no GNSS on this kit), 0x01 = GNSS position
-//   [1..2]  seq    counter kept in EEPROM (replays are visible on the server side)
-//   [3..4]  plot   1 = LT1 (Kazlu Ruda, real Sentinel-2 cut)
-//   [5..6]  volume in 0.1 m3 (312 = 31.2 m3)
-//   [7..10] lat    x 1e5, signed
-//   [11..14]lon    x 1e5, signed
-//   [15..18]tag    first 4 bytes of HMAC-SHA256(DEVICE_KEY, bytes 0..14)
+// Kinéis / Verhaert Connect requires a payload of EXACTLY 23 bytes. Version 0x82 (current):
+//   [0]      type   0x82 = load event with DEMO position + unix time (no GNSS on this kit)
+//   [1..2]   seq    counter kept in EEPROM (replays are visible on the server side)
+//   [3..4]   plot   1 = LT1 (Kazlu Ruda, real Sentinel-2 cut)
+//   [5..6]   volume in 0.1 m3 (312 = 31.2 m3)
+//   [7..10]  lat    x 1e5, signed
+//   [11..14] lon    x 1e5, signed
+//   [15..18] time   unix seconds, unsigned (set with T<unix> over USB serial, else compile time)
+//   [19..22] tag    first 4 bytes of HMAC-SHA256(DEVICE_KEY, bytes 0..18)
+// The older 19-byte layout (version 0x81, HMAC over bytes 0..14, no time) is still decoded by kineis.py
+// but must not be transmitted: the platform will reject a length other than 23.
+// ABCL decoder for AllThingsTalk / Verhaert Connect: abcl_decoder_v82.json (same folder).
 #include <SoftwareSerial.h>
 #include <EEPROM.h>
 #include <Wire.h>
@@ -35,12 +39,45 @@ const char DEVICE_KEY[] = "loadproof-demo-key-LT-TAG-01";  // demo key; real tag
 SoftwareSerial kim(KIM_RX, KIM_TX);
 U8X8_SSD1306_128X64_NONAME_HW_I2C oled(U8X8_PIN_NONE);
 
-uint8_t payload[19];
-char hexmsg[39];
+uint8_t payload[23];
+char hexmsg[47];
 uint16_t seq = 0;
 uint8_t txLeft = 0, txTotal = 0;
 unsigned long nextTx = 0;
 bool lastBtn = false;
+uint32_t clockBase = 0, clockAtMs = 0;   // unix time = clockBase + (millis()-clockAtMs)/1000
+#define BUILD_UTC_OFFSET_H 2             // Vilnius winter; send T<unix> to set exactly
+
+uint32_t nowUnix() { return clockBase + (millis() - clockAtMs) / 1000; }
+void setClock(uint32_t t) { clockBase = t; clockAtMs = millis(); }
+
+// Compile-time UTC, assuming BUILD_UTC_OFFSET_H. Send T<unix> over serial (115200) to correct it.
+uint32_t buildUnix() {
+  static const char mon[] PROGMEM = "JanFebMarAprMayJunJulAugSepOctNovDec";
+  const char *d = __DATE__, *t = __TIME__;
+  int m = 1;
+  while (m < 12 && strncmp_P(d, mon + 3 * (m - 1), 3) != 0) m++;
+  int day = (d[4] == ' ' ? 0 : d[4] - '0') * 10 + (d[5] - '0');
+  int y = atoi(d + 7);
+  int hh = atoi(t), mi = atoi(t + 3), ss = atoi(t + 6);
+  y -= m <= 2;
+  long era = y / 400, yoe = y - era * 400;
+  long doy = (153L * (m + (m > 2 ? -3 : 9)) + 2) / 5 + day - 1;
+  long doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+  long days = era * 146097L + doe - 719468L;
+  return (uint32_t)(days * 86400L + hh * 3600L + mi * 60L + ss - BUILD_UTC_OFFSET_H * 3600L);
+}
+
+void checkClock() {                      // "T1764342000\n" sets the clock
+  if (Serial.available() && Serial.peek() == 'T') {
+    Serial.read();
+    unsigned long t = Serial.parseInt();
+    if (t > 1700000000UL) {
+      setClock(t);
+      Serial.print(F("{\"clock\":")); Serial.print(t); Serial.println('}');
+    }
+  }
+}
 
 void show(uint8_t row, const char *s) {
   char line[17];
@@ -52,18 +89,19 @@ void put16(uint8_t *p, uint16_t v) { p[0] = v >> 8; p[1] = v; }
 void put32(uint8_t *p, long v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
 
 void buildPayload() {
-  payload[0] = 0x81;
+  payload[0] = 0x82;
   put16(payload + 1, seq);
   put16(payload + 3, PLOT_ID);
   put16(payload + 5, VOLUME_DM3x100);
   put32(payload + 7, DEMO_LAT);
   put32(payload + 11, DEMO_LON);
+  put32(payload + 15, (long)nowUnix());
   SHA256 sha;
   uint8_t mac[32];
   sha.resetHMAC(DEVICE_KEY, sizeof(DEVICE_KEY) - 1);
-  sha.update(payload, 15);
+  sha.update(payload, 19);              // HMAC covers type..time (bytes 0..18)
   sha.finalizeHMAC(DEVICE_KEY, sizeof(DEVICE_KEY) - 1, mac, sizeof mac);
-  memcpy(payload + 15, mac, 4);
+  memcpy(payload + 19, mac, 4);
   for (uint8_t i = 0; i < sizeof payload; i++) sprintf(hexmsg + 2 * i, "%02X", payload[i]);
 }
 
@@ -135,10 +173,13 @@ void setup() {
   show(1, "Plot LT1 31.2m3");
   show(3, "Press button to");
   show(4, "send to sat");
-  Serial.println(F("{\"hello\":\"LoadTag Kineis, press button to transmit\"}"));
+  setClock(buildUnix());
+  Serial.println(F("{\"hello\":\"LoadTag Kineis v82, 23 bytes. Send T<unix> to set the clock, then press the button\"}"));
+  Serial.print(F("{\"clock\":")); Serial.print(nowUnix()); Serial.println('}');
 }
 
 void loop() {
+  checkClock();
   bool btn = digitalRead(BUTTON) == HIGH;
   if (btn && !lastBtn) {
     if (txLeft) {                    // cancel a running series

@@ -148,9 +148,31 @@ sources or sinks, and circles show the annual harvest. A seasonal chart and the 
 Limits: trade statistics are per country, not per truck, so the paths are **modelled** (one hub per country).
 Volumes, prices and months are official. Intra-EU trade has no transport mode, so it is shown as road.
 
+## Kinéis load events
+
+`kineis.py` decodes three signed layouts and writes a `sensor-verified (Kinéis)` withdrawal into the wood wallet,
+ignoring 3–5 repeats and checking the Doppler fix against the plot polygon:
+
+- **v82** (23 bytes, what the kit should send): version 0x82, teammate field layout plus a unix time, 4-byte HMAC. This
+  is the format Kinéis / Verhaert Connect will accept (payload must be exactly 23 bytes).
+- **v1** (19 bytes, first flash of `hardware/loadtag_kineis`): same fields without a time (event time = portal receive
+  time, or now if pasted). Kept as a decoder only; do not transmit 19-byte frames.
+- **v23** (our first codec): 23 bytes with a 7-byte HMAC.
+
+The **Kinéis load events** tab has samples for all three and accepts a paste of the kit serial JSON. AllThingsTalk /
+Verhaert Connect ABCL decoder: `hardware/loadtag_kineis/abcl_decoder_v82.json`. Optional state fetch: `att.py`
+(`ATT_TOKEN`, `ATT_DEVICE`).
+
+```powershell
+.\.venv\Scripts\python.exe kineis.py   # self-test
+```
+
+Assumptions, not Kinéis facts: device id and Doppler fix come from the portal; the portal export column names in
+`kineis.PORTAL_FIELD_MAP` are placeholders; the device key in `DEVICE_KEYS` is a public demo key.
+
 ## Data honesty
 
 - Plots A–D and all waybills are **synthetic** and are labelled that way on screen and in print.
 - Only plots processed by `satellite.py` are shown as real Sentinel-2 data.
-- Yield is always a range (200–350 m³/ha), never a single number.
+- Yield is always a range (200–350 m³/ha), never a single number. The range is an unsourced engine setting (source TBD; 358 m³/ha Lithuanian mature-stand average to confirm); override it in `data/config.json` (`yield_min`, `yield_max`, `yield_warn`).
 - Satellite data: Copernicus Sentinel-2 via Earth Search (Element84), free and needs no key.

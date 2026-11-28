@@ -1,0 +1,4 @@
+test_codec_bin
+test_avr.elf
+test_avr.out
+test_avr_host
