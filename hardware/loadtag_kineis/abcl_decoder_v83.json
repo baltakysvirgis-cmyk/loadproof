@@ -1,0 +1,30 @@
+{
+  "comment": "PROPOSAL, not flashed anywhere. LoadProof ground-node payload v0x83 (exactly 23 bytes) for Verhaert Connect / AllThingsTalk. Create sensor assets: version, node, seq, soil_temp_10cm, soil_temp_20cm, soil_moisture, air_temp, humidity, battery_mv, time, tag. Fields not measured by a node are sent as sentinels (soil/air temp -32768 -> reads -327.68, moisture 65535 -> 655.35, humidity 255 -> 127.5): ignore those values downstream (the LoadProof decoder in sensornet.py maps them to None). The current Grove kit has air temperature and humidity only; soil probes are roadmap. HMAC (bytes 19-22) covers bytes 0..18 and is exposed as hex only. Syntax: AllThingsTalk Binary Conversion Language, https://docs.allthingstalk.com/developers/custom-payload-conversion/ and https://docs.allthingstalk.com/dl/AllThingsTalk_Binary_Conversion_Language_1_3_0.pdf. Selectors are zero-indexed, default byteorder is big, default signed is true, so unsigned fields set signed false. type datetime is seconds since Unix epoch, type hexstring is hex-to-JSON only, calculation uses val as the placeholder. case 131 is 0x83. Golden test vector: 8300010007ff4cffd80ce4fddab4b56a18a50049f8d837 = node 1, seq 7, soil 10 cm -1.80 C, soil 20 cm -0.40 C, moisture 33.00 %, air -5.50 C, humidity 90.0 %, battery 3.62 V, unix 1780000000. Not yet loaded into Verhaert Connect: check it in the platform's decoder tester first.",
+  "sense": [
+    {
+      "asset": "version",
+      "value": {"byte": 0, "bytelength": 1, "type": "integer", "signed": false, "byteorder": "big"}
+    },
+    {
+      "switch": {"byte": 0},
+      "on": [
+        {
+          "case": 131,
+          "comment": "0x83: ground node with soil temperature, soil moisture, air, battery, unix time, 4-byte HMAC",
+          "do": [
+            {"asset": "node", "value": {"byte": 1, "bytelength": 2, "type": "integer", "signed": false, "byteorder": "big"}},
+            {"asset": "seq", "value": {"byte": 3, "bytelength": 2, "type": "integer", "signed": false, "byteorder": "big"}},
+            {"asset": "soil_temp_10cm", "value": {"byte": 5, "bytelength": 2, "type": "integer", "signed": true, "byteorder": "big", "calculation": "val/100"}},
+            {"asset": "soil_temp_20cm", "value": {"byte": 7, "bytelength": 2, "type": "integer", "signed": true, "byteorder": "big", "calculation": "val/100"}},
+            {"asset": "soil_moisture", "value": {"byte": 9, "bytelength": 2, "type": "integer", "signed": false, "byteorder": "big", "calculation": "val/100"}},
+            {"asset": "air_temp", "value": {"byte": 11, "bytelength": 2, "type": "integer", "signed": true, "byteorder": "big", "calculation": "val/100"}},
+            {"asset": "humidity", "value": {"byte": 13, "bytelength": 1, "type": "integer", "signed": false, "byteorder": "big", "calculation": "val/2"}},
+            {"asset": "battery_mv", "value": {"byte": 14, "bytelength": 1, "type": "integer", "signed": false, "byteorder": "big", "calculation": "val*20"}},
+            {"asset": "time", "value": {"byte": 15, "bytelength": 4, "type": "datetime", "byteorder": "big"}},
+            {"asset": "tag", "value": {"byte": 19, "bytelength": 4, "type": "hexstring", "byteorder": "big", "signed": false}}
+          ]
+        }
+      ]
+    }
+  ]
+}

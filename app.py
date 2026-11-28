@@ -297,8 +297,8 @@ def dashboard():
     if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", width="stretch"):
         st.session_state.plot = demo["name"]
 
-    tab_harvest, tab_plots, tab_country, tab_flows, tab_real, tab_kineis = st.tabs(
-        ["🌲 Harvest window", "🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)", "✅ Verified real cases",
+    tab_harvest, tab_beetle, tab_sensors, tab_plots, tab_country, tab_flows, tab_real, tab_kineis = st.tabs(
+        ["🌲 Harvest window", "🪲 Beetle watch", "📡 Sensor network", "🛰️ Plots (satellite)", "🌍 Country origin (trade data)", "🚛 Timber flows (Europe)", "✅ Verified real cases",
          "📡 Kinéis load events"])
     with tab_harvest:
         try:
@@ -306,6 +306,18 @@ def dashboard():
             harvest_tab.render()
         except Exception as e:  # keep the other tabs alive for the demo
             st.error(f"Harvest window unavailable: {type(e).__name__}: {e}")
+    with tab_beetle:
+        try:
+            import beetle_tab
+            beetle_tab.render()
+        except Exception as e:  # keep the other tabs alive for the demo
+            st.error(f"Beetle watch unavailable: {type(e).__name__}: {e}")
+    with tab_sensors:
+        try:
+            import sensornet_tab
+            sensornet_tab.render()
+        except Exception as e:  # keep the other tabs alive for the demo
+            st.error(f"Sensor network unavailable: {type(e).__name__}: {e}")
     with tab_country:
         country_tab()
     with tab_flows:

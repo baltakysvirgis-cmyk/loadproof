@@ -84,9 +84,16 @@ def render():
 
     # ---- ground sensor
     with st.expander("Ground sensor (Grove kit via Kinéis, or soil probe)", expanded=False):
-        mode = st.radio("Sensor reading", ["None", "SAMPLE values (not a measurement)", "Manual entry"], horizontal=True, key="hw_smode")
+        opts = ["None", "SAMPLE values (not a measurement)", "Manual entry"]
+        gn = st.session_state.get("gn_sensor")
+        if gn:
+            opts.append("Ground node reading (v83, from the 📡 Sensor network tab)")
+        mode = st.radio("Sensor reading", opts, horizontal=True, key="hw_smode")
         sensor = None
-        if mode.startswith("SAMPLE"):
+        if mode.startswith("Ground node"):
+            sensor = dict(gn)
+            st.warning(f"{sensor['label']}. {gn.get('note', '')}")
+        elif mode.startswith("SAMPLE"):
             sensor = dict(harvest.SAMPLE_SENSOR)
             st.warning(f"SAMPLE: air {sensor['air_c']} °C, humidity {sensor['humidity']:.0f} %. Illustrative numbers, not from a real tag.")
         elif mode == "Manual entry":
@@ -108,7 +115,8 @@ def render():
         if model_air_now is None or abs((near["time"].iloc[0] - datetime.now()).total_seconds()) > 86400 * 2:
             model_air_now = float(today_row["air_min"].iloc[0] + today_row["air_max"].iloc[0]) / 2
     override = (today, float(sensor["soil_c"])) if sensor and sensor.get("soil_c") is not None else None
-    classified = harvest.classify(daily, rules, today, soil_override=override)
+    mo_ov = (today, float(sensor["moisture_vwc"])) if sensor and sensor.get("moisture_vwc") is not None else None
+    classified = harvest.classify(daily, rules, today, soil_override=override, moisture_override=mo_ov)
 
     # ---- window shown: 3 past days + today + 9 days
     ti = classified.index[classified["date"] == today]
@@ -168,11 +176,14 @@ def render():
         if not sensor:
             st.caption("No sensor reading selected.")
         else:
-            st.write(f"{sensor['label']}: air {sensor['air_c']:.1f} °C, humidity {sensor['humidity']:.0f} %"
+            st.write(f"{sensor['label']}: air {sensor['air_c']:.1f} °C"
+                     + (f", humidity {sensor['humidity']:.0f} %" if sensor.get("humidity") is not None else "")
                      + (f", soil {sensor['soil_c']:.1f} °C" if sensor.get("soil_c") is not None else ""))
             if chk:
                 st.write(f"Weather model air now ≈ {model_air_now:.1f} °C → difference {chk['delta']:+.1f} °C: "
                          + ("✅ sensor and model agree" if chk["agrees"] else "⚠️ more than 3 °C apart, trust the local sensor and re-check the plan"))
             if override:
                 st.write("Soil probe value replaced today's modelled soil temperature.")
+            if mo_ov:
+                st.write(f"Soil probe moisture {mo_ov[1]:.2f} m³/m³ replaced today's modelled moisture.")
         st.caption("Roadmap: Kinéis tags on machines and piles become a sensor network that corrects forecasts per plot (data moat).")

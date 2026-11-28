@@ -1,0 +1,17 @@
+{
+ "plot": "LT1",
+ "ring_m": [
+  40,
+  200
+ ],
+ "forest_px": 2299,
+ "ring_px": 2319,
+ "fetched_at": "2026-11-28T16:16:45",
+ "source": "Copernicus Sentinel-2 L2A via Earth Search (earth-search.aws.element84.com)",
+ "cloud_mask": "SCL 4/5 only",
+ "indices": {
+  "ndmi": "(B08-B11)/(B08+B11)",
+  "ndre": "(B8A-B05)/(B8A+B05)",
+  "ndvi": "(B08-B04)/(B08+B04)"
+ }
+}

@@ -112,12 +112,14 @@ def daily_table(data):
 
 
 # ---------------------------------------------------------------- rules
-def classify(d, rules, today, soil_override=None):
-    """Add status/reason columns to the daily table. soil_override = (date, °C) from a real soil probe."""
+def classify(d, rules, today, soil_override=None, moisture_override=None):
+    """Add status/reason columns to the daily table. soil_override = (date, °C) and moisture_override = (date, m3/m3) from a real soil probe."""
     r = {**default_rules(), **(rules or {})}
     d = d.copy()
     if soil_override:
         d.loc[d["date"] == soil_override[0], "soil_t"] = soil_override[1]
+    if moisture_override:
+        d.loc[d["date"] == moisture_override[0], "moisture"] = moisture_override[1]
     n = int(r["frost_days"])
     frozen_run = (d["soil_t"] <= r["frost_temp_c"]).astype(int).rolling(n, min_periods=n).sum() >= n
     look = int(r["thaw_lookback_days"])
@@ -254,6 +256,8 @@ def selftest():
     assert list(classify(snow, None, days[0])["status"]) == [GREEN] * 3
     ov = classify(dry, None, days[0], soil_override=(days[0], -4.0))  # a real soil probe overrides the model
     assert ov["soil_t"].iloc[0] == -4.0
+    mo = classify(dry, None, days[0], moisture_override=(days[0], 0.45))
+    assert mo["status"].iloc[0] == RED and mo["moisture"].iloc[0] == 0.45   # a wet probe reading turns a dry day red
     print("harvest selftest OK: frost, thaw, dry, snow, probe override, best window")
 
 
