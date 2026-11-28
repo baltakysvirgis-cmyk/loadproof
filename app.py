@@ -312,8 +312,9 @@ def dashboard():
     if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", width="stretch"):
         st.session_state.plot = demo["name"]
 
-    tab_plots, tab_real, tab_country, tab_flows, tab_kineis, tab_harvest, tab_beetle, tab_sensors = st.tabs(
-        ["💳 Wood Wallet (satellite plots)", "✅ Verified real cases (Peru)", "🌍 Country origin (trade data)",
+    tab_plots, tab_real, tab_clear, tab_country, tab_flows, tab_kineis, tab_harvest, tab_beetle, tab_sensors = st.tabs(
+        ["💳 Wood Wallet (satellite plots)", "✅ Verified real cases (Peru)", "🏦 Clearinghouse (all plots)",
+         "🌍 Country origin (trade data)",
          "🚛 Timber flows (Europe)", "📡 Kinéis load events", "🌲 Harvest window · Module 2 (Beta)",
          "🪲 Beetle watch · Module 2 (Beta)", "📡 Sensor network · Module 2 (Beta)"])
     with tab_plots:
@@ -321,6 +322,12 @@ def dashboard():
     with tab_real:
         import real_cases
         real_cases.render()
+    with tab_clear:
+        try:
+            import clearinghouse_tab
+            clearinghouse_tab.render()
+        except Exception as e:  # keep the other tabs alive for the demo
+            st.error(f"Clearinghouse unavailable: {type(e).__name__}: {e}")
     with tab_country:
         country_tab()
     with tab_flows:
