@@ -83,6 +83,27 @@ Sentinel-1 radar (Copernicus, free via Microsoft Planetary Computer, no key) fil
 VH backscatter on the plot, compared with the surrounding forest, drops by about 2.3 dB between **2025-12-18 and
 2025-12-21**. This is shown as supporting evidence. The RED rules still use the more cautious optical dates.
 
+## Country origin check (free trade databases)
+
+`trade.py` applies the same capacity logic at country level, using two free official sources with no keys:
+
+- **FAOSTAT Forestry** (bulk file): production, imports and exports of logs, sawnwood and plywood, in m³
+- **Eurostat Comext** DS-045409: EU27 imports by origin country and HS code (4407 sawnwood, 4412 plywood), in tonnes
+
+The wood balance asks whether the logs a country had (production + imports) are enough to make the sawnwood and plywood it
+reports, using a yield range. The re-export check flags exports that exceed production.
+Example: in 2023 **Kazakhstan** reports production that needs at least 633,000 m³ of logs but had 524,000 m³,
+while its plywood exports to the EU went from about 0 to 101,555 t after the 2022 ban on Russian and Belarusian wood.
+**Georgia** exports plywood but produces none. These are leads to investigate, not proof.
+
+```powershell
+.\.venv\Scripts\python.exe trade.py --refresh    # online, once: writes cache/faostat_wood.csv, cache/trade_eu_imports.csv
+.\.venv\Scripts\python.exe trade.py KZ           # offline
+```
+
+Not connected: the Lithuanian forest cadastre (State Forest Service) refused automated access, and the official EU
+sanctions list needs a registered account.
+
 ## Data honesty
 
 - Plots A–D and all waybills are **synthetic** and are labelled that way on screen and in print.

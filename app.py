@@ -166,6 +166,45 @@ def plot_map(plots, results, focus):
         st.caption("Synthetic plot: outline and position are illustrative only.")
 
 
+def country_tab():
+    import trade
+    try:
+        fao, eu = trade.load()
+    except FileNotFoundError:
+        st.info("No trade data cached yet. Run once while online: `python trade.py --refresh`")
+        return
+    st.markdown("**Can the claimed origin country have produced this wood?** Same capacity logic as the plots, "
+                "one level up. Sources: FAOSTAT Forestry (production, trade in m³) and Eurostat Comext "
+                "(EU imports in tonnes). Both are free, official, real data.")
+    iso = st.selectbox("Claimed origin country", [c for c in trade.COUNTRIES if c not in trade.SANCTIONED],
+                       format_func=lambda c: trade.COUNTRIES[c][0])
+    chk = trade.country_check(iso, fao)
+    last = chk.iloc[-1]
+    verdict_banner(last["verdict"], f"{trade.COUNTRIES[iso][0]}, {last['year']} (latest FAOSTAT year)", big=False)
+    for reason in last["reasons"]:
+        st.markdown(f"<div style='font-size:19px;margin-top:8px'>• {reason}</div>", unsafe_allow_html=True)
+
+    st.markdown("**EU plywood imports (tonnes): sanctioned origins vs the claimed one**")
+    imp = trade.eu_imports("plywood", eu)
+    cols = [c for c in ["RU", "BY", iso] if c in imp.columns]
+    chart = imp[cols].rename(columns={c: trade.COUNTRIES[c][0] for c in cols})
+    chart.index = chart.index.astype(str)
+    st.line_chart(chart)
+    st.caption("EU import ban on Russian and Belarusian wood products: from July 2022.")
+
+    show = chk[["year", "verdict", "log_supply_m3", "logs_needed_min_m3", "logs_needed_max_m3",
+                "plywood_production_m3", "plywood_exports_m3", "plywood_imports_m3"]].copy()
+    show.columns = ["Year", "Verdict", "Log supply m³", "Logs needed min", "Logs needed max",
+                    "Plywood made m³", "Plywood exported m³", "Plywood imported m³"]
+    st.dataframe(show.style.format({c: "{:,.0f}" for c in show.columns[2:]}).map(
+        lambda v: f"background-color:{COLORS[v]};color:white" if v in COLORS else "", subset=["Verdict"]),
+        hide_index=True, use_container_width=True)
+    st.caption(f"Yield ranges: plywood {trade.PRODUCTS['plywood'][2][0]}–{trade.PRODUCTS['plywood'][2][1]}, "
+               f"sawnwood {trade.PRODUCTS['sawnwood'][2][0]}–{trade.PRODUCTS['sawnwood'][2][1]} m³ per m³ of logs. "
+               "Country statistics can contain estimates (FAOSTAT flags); treat a RED here as a lead to "
+               "investigate, not as proof.")
+
+
 def dashboard():
     plots, wb, results = get_data()
     names = {p["name"]: p for p in plots}
@@ -182,6 +221,14 @@ def dashboard():
     if top_r.button(f"▶ Demo: {demo['id']} laundering", type="primary", use_container_width=True):
         st.session_state.plot = demo["name"]
 
+    tab_plots, tab_country = st.tabs(["🛰️ Plots (satellite)", "🌍 Country origin (trade data)"])
+    with tab_country:
+        country_tab()
+    with tab_plots:
+        plots_tab(plots, wb, results, names)
+
+
+def plots_tab(plots, wb, results, names):
     table = pd.DataFrame([{
         "Plot": p["name"],
         "Data": "all synthetic" if is_synthetic(p) else "REAL Sentinel-2 · synthetic waybills",
