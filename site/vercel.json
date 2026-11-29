@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/dashboard", "destination": "/", "permanent": true },
+    { "source": "/dashboard/", "destination": "/", "permanent": true },
+    { "source": "/dashboard/:path*", "destination": "/", "permanent": true }
+  ]
+}
