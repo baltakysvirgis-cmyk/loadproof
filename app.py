@@ -1,4 +1,4 @@
-"""LoadProof dashboard. "Banks audit money. We audit wood."
+"""Woodpecker dashboard (formerly LoadProof). "Banks audit money. We audit wood."
 
   streamlit run app.py                      -> dashboard
   http://<host>:8501/?waybill=W-0026        -> phone page for one waybill (QR target)
@@ -14,11 +14,15 @@ import ledger
 from make_waybills_pdf import lan_ip
 
 ROOT = Path(__file__).parent
-COLORS = {"RED": "#d62828", "YELLOW": "#f2b705", "GREEN": "#2a9d4b"}
+COLORS = {"RED": "#C8352A", "YELLOW": "#E9A23B", "GREEN": "#5E9150"}
+TEXT_ON = {"RED": "#F3EEE2", "YELLOW": "#10241A", "GREEN": "#F3EEE2"}
 RGB = {"RED": [214, 40, 40, 150], "YELLOW": [242, 183, 5, 150], "GREEN": [42, 157, 75, 150]}
 
 waybill = st.query_params.get("waybill")
-st.set_page_config(page_title="LoadProof", page_icon="🌲", layout="centered" if waybill else "wide")
+st.set_page_config(page_title="Woodpecker", page_icon="static/logo.png", layout="centered" if waybill else "wide")
+st.markdown("<style>@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400..700&display=swap');"
+            "html, body, [class*='css'], .stMarkdown, .stApp, button, input, textarea { font-family: Manrope, sans-serif !important; }</style>",
+            unsafe_allow_html=True)
 
 # Phone page: no Streamlit chrome, tight margins, so the verdict fills the first screen.
 PHONE_CSS = """<style>
@@ -44,14 +48,14 @@ def is_synthetic(plot):
 
 def source_badge(plot):
     if is_synthetic(plot):
-        return "<span style='background:#666;color:#fff;padding:2px 8px;border-radius:6px'>SYNTHETIC DEMO DATA</span>"
-    return "<span style='background:#1d4e89;color:#fff;padding:2px 8px;border-radius:6px'>REAL SENTINEL-2 DATA</span>"
+        return "<span style='background:#3D6650;color:#F3EEE2;padding:2px 8px;border-radius:6px'>SYNTHETIC DEMO DATA</span>"
+    return "<span style='background:#E9A23B;color:#10241A;padding:2px 8px;border-radius:6px;font-weight:600'>REAL SENTINEL-2 DATA</span>"
 
 
 def verdict_banner(verdict, title, big=True):
     size = "64px" if big else "32px"
     st.markdown(
-        f"<div style='background:{COLORS[verdict]};color:white;border-radius:14px;padding:18px;"
+        f"<div style='background:{COLORS[verdict]};color:{TEXT_ON[verdict]};border-radius:14px;padding:18px;"
         f"text-align:center'><div style='font-size:{size};font-weight:800;line-height:1'>{verdict}</div>"
         f"<div style='font-size:18px;margin-top:6px'>{title}</div></div>",
         unsafe_allow_html=True)
@@ -68,13 +72,13 @@ def capacity_bar(r):
         f"""
 <div style='font-size:15px;margin:8px 0 4px'>Claimed <b>{claimed:,.0f} m³</b> vs possible
 <b>{cmin:,.0f}–{cmax:,.0f} m³</b> ({r['cut_ha']:.2f} ha × {ledger.YIELD_MIN}–{ledger.YIELD_MAX} m³/ha)</div>
-<div style='position:relative;height:34px;background:#eee;border-radius:8px;overflow:hidden'>
-  <div style='position:absolute;left:{pct(cmin)}%;width:{pct(warn) - pct(cmin)}%;height:100%;background:#b7e4c7'></div>
-  <div style='position:absolute;left:{pct(warn)}%;width:{pct(cmax) - pct(warn)}%;height:100%;background:#ffe8a3'></div>
+<div style='position:relative;height:34px;background:rgba(243,238,226,.10);border-radius:8px;overflow:hidden'>
+  <div style='position:absolute;left:{pct(cmin)}%;width:{pct(warn) - pct(cmin)}%;height:100%;background:rgba(127,176,105,.45)'></div>
+  <div style='position:absolute;left:{pct(warn)}%;width:{pct(cmax) - pct(warn)}%;height:100%;background:rgba(233,162,59,.45)'></div>
   <div style='position:absolute;left:0;top:11px;width:{pct(claimed)}%;height:12px;background:{claim_color};border-radius:6px'></div>
-  <div style='position:absolute;left:{pct(cmax)}%;top:0;width:3px;height:100%;background:#333'></div>
+  <div style='position:absolute;left:{pct(cmax)}%;top:0;width:3px;height:100%;background:#F3EEE2'></div>
 </div>
-<div style='font-size:12px;color:#666'>green = plausible range · yellow = near the top · black line = maximum · bar = claimed</div>
+<div style='font-size:12px;color:#A8B3A4'>green = plausible range · amber = near the top · cream line = maximum · bar = claimed</div>
 """, unsafe_allow_html=True)
 
 
@@ -115,14 +119,14 @@ def wallet_card(plot, wb, waybill_id=None):
     bal_col = COLORS["RED"] if bal < 0 else COLORS["GREEN"]
     intact = wallet.verify(entries) is None
     st.markdown(
-        f"""<div style='border:2px solid #ddd;border-radius:14px;padding:14px;margin:10px 0'>
+        f"""<div style='border:1px solid rgba(243,238,226,.16);background:#183326;border-radius:14px;padding:14px;margin:10px 0'>
 <div style='font-size:15px;font-weight:700'>💳 Wood wallet: plot {plot['id']}</div>
 <div style='display:flex;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap'>
- <div><div style='font-size:12px;color:#777'>Deposited by satellite</div><div style='font-size:22px;font-weight:700'>{dep:,.0f} m³</div></div>
- <div><div style='font-size:12px;color:#777'>Withdrawn by waybills</div><div style='font-size:22px;font-weight:700'>{withdrawn:,.0f} m³</div></div>
- <div><div style='font-size:12px;color:#777'>Balance</div><div style='font-size:22px;font-weight:800;color:{bal_col}'>{bal:,.0f} m³</div></div>
+ <div><div style='font-size:12px;color:#A8B3A4'>Deposited by satellite</div><div style='font-size:22px;font-weight:700'>{dep:,.0f} m³</div></div>
+ <div><div style='font-size:12px;color:#A8B3A4'>Withdrawn by waybills</div><div style='font-size:22px;font-weight:700'>{withdrawn:,.0f} m³</div></div>
+ <div><div style='font-size:12px;color:#A8B3A4'>Balance</div><div style='font-size:22px;font-weight:800;color:{bal_col}'>{bal:,.0f} m³</div></div>
 </div>
-<div style='font-size:12px;color:#777;margin-top:6px'>{'🔗 Ledger chain intact' if intact else '⛔ Ledger chain BROKEN'} ·
+<div style='font-size:12px;color:#A8B3A4;margin-top:6px'>{'🔗 Ledger chain intact' if intact else '⛔ Ledger chain BROKEN'} ·
 head {entries[-1]['hash'][:12]}… · deposit = {entries[0]['basis']}</div></div>""",
         unsafe_allow_html=True)
     if waybill_id:
@@ -134,7 +138,7 @@ head {entries[-1]['hash'][:12]}… · deposit = {entries[0]['basis']}</div></div
                 f"<div style='font-size:17px;border-left:6px solid {col};padding:6px 10px'>"
                 f"This load is withdrawal #{idx}: −{e['m3']} m³ → balance after <b>{e['balance']:,.0f} m³</b>"
                 f"{'<br><b>' + e['note'] + '</b>' if e['note'] else ''}"
-                f"<div style='font-size:11px;color:#777'>entry hash {e['hash'][:16]}…</div></div>",
+                f"<div style='font-size:11px;color:#A8B3A4'>entry hash {e['hash'][:16]}…</div></div>",
                 unsafe_allow_html=True)
     return entries
 
@@ -147,7 +151,7 @@ def wallet_statement(plot, wb):
     entries = wallet_card(plot, wb)
     bal = pd.DataFrame({"entry": range(len(entries)), "balance m³": [e["balance"] for e in entries],
                         "zero": 0.0}).set_index("entry")
-    st.line_chart(bal, color=["#1d4e89", "#d62828"], height=220)
+    st.line_chart(bal, color=["#7FB069", "#C8352A"], height=220)
 
     forged = st.toggle("🧪 Simulate a forgery: quietly lower one old waybill by 10 m³", key=f"forge_{plot['id']}")
     if forged and len(entries) > 3:
@@ -165,7 +169,7 @@ def wallet_statement(plot, wb):
                            "status": e["status"] if e["status"] != "OK" else "", "why": e["note"],
                            "hash": e["hash"][:10] + "…"} for i, e in enumerate(entries)])
     st.dataframe(table.style.format({"m³": "{:+,.1f}", "balance": "{:,.1f}"}).map(
-        lambda v: f"background-color:{COLORS[v]};color:white" if v in COLORS else "", subset=["status"]),
+        lambda v: f"background-color:{COLORS[v]};color:{TEXT_ON[v]}" if v in COLORS else "", subset=["status"]),
         hide_index=True, width="stretch", height=280)
 
 
@@ -183,7 +187,7 @@ def phone_page(waybill_id):
 
     st.markdown(f"### Waybill {waybill_id}")
     verdict_banner(r["verdict"], f"Origin plot {plot['name']}")
-    st.markdown(source_badge(plot) + ("&nbsp;" + "<span style='background:#666;color:#fff;padding:2px 8px;"
+    st.markdown(source_badge(plot) + ("&nbsp;" + "<span style='background:#3D6650;color:#F3EEE2;padding:2px 8px;"
                 "border-radius:6px'>SYNTHETIC WAYBILL</span>" if row.get("synthetic", True) else ""),
                 unsafe_allow_html=True)
     for reason in r["reasons"]:
@@ -222,7 +226,7 @@ def plot_map(plots, results, focus):
     lon = sum(c[0] for c in ring) / len(ring)
     lat = sum(c[1] for c in ring) / len(ring)
     st.pydeck_chart(pdk.Deck(
-        map_style="light",  # Carto basemap when online; polygons still draw offline
+        map_style="dark",  # Carto dark basemap when online; polygons still draw offline
         initial_view_state=pdk.ViewState(longitude=lon, latitude=lat, zoom=14.5),
         layers=[pdk.Layer("PolygonLayer", features, get_polygon="polygon", get_fill_color="color",
                           get_line_color=[0, 0, 0], line_width_min_pixels=2, pickable=True)],
@@ -262,7 +266,7 @@ def country_tab():
     show.columns = ["Year", "Verdict", "Log supply m³", "Logs needed min", "Logs needed max",
                     "Plywood made m³", "Plywood exported m³", "Plywood imported m³"]
     st.dataframe(show.style.format({c: "{:,.0f}" for c in show.columns[2:]}).map(
-        lambda v: f"background-color:{COLORS[v]};color:white" if v in COLORS else "", subset=["Verdict"]),
+        lambda v: f"background-color:{COLORS[v]};color:{TEXT_ON[v]}" if v in COLORS else "", subset=["Verdict"]),
         hide_index=True, width="stretch")
     st.caption(f"Yield ranges: plywood {trade.PRODUCTS['plywood'][2][0]}–{trade.PRODUCTS['plywood'][2][1]}, "
                f"sawnwood {trade.PRODUCTS['sawnwood'][2][0]}–{trade.PRODUCTS['sawnwood'][2][1]} m³ per m³ of logs. "
@@ -290,7 +294,10 @@ def dashboard():
         st.session_state.plot = demo["name"] if st.query_params.get("demo") else list(names)[0]
 
     top_l, top_r = st.columns([3, 1])
-    top_l.title("🌲 LoadProof")
+    top_l.markdown("<div style='display:flex;align-items:center;gap:16px;margin:8px 0 4px'>"
+                   "<img src='app/static/logo.png' width='64' height='64' style='border-radius:14px'>"
+                   "<span style='font-size:48px;font-weight:700;letter-spacing:-1.5px'>Woodpecker</span></div>",
+                   unsafe_allow_html=True)
     top_l.caption("Banks audit money. We audit wood. Satellite ledger (Copernicus Sentinel-2 + Sentinel-1) "
                   "vs paperwork ledger (waybills).")
     top_r.write("")

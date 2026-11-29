@@ -11,4 +11,8 @@ gatherUsageStats = false   # no outbound calls during the pitch
 toolbarMode = "minimal"    # hides the Deploy button
 
 [theme]
-base = "light"
+base = "dark"
+primaryColor = "#7FB069"
+backgroundColor = "#10241A"
+secondaryBackgroundColor = "#183326"
+textColor = "#F3EEE2"
