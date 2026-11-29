@@ -15,6 +15,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '
 // ------------------------------------------------------------------ modules
 const MODULES = [
   { id: 'overview', name: 'Overview', icon: 'M3 12l9-8 9 8M5 10v10h14V10' },
+  { id: 'plots', name: 'Plots', sub: 'Satellite ledger', icon: 'M4 15l4-8 4 8-4 2zM4 15h16' },
   { label: 'Our sensors' },
   { id: 'sensors', name: 'Sensors', sub: 'Kinéis IoT', icon: 'M4 20 20 4M14 4h6v6M4 12a8 8 0 018 8M4 6a14 14 0 0114 14' },
   { label: 'Forest lifecycle' },
@@ -87,7 +88,7 @@ let arrived = A.filter(a => !QUEUED.has(a.id)).map(a => a.id);
 const queue = A.filter(a => QUEUED.has(a.id)).map(a => a.id).reverse();
 let fresh = new Set();
 let filter = { sev: 'all', q: '' };
-let current = { view: 'overview', alert: null };
+let current = { view: 'overview', alert: null, plot: 'LT1', origin: null, waybill: null };
 
 // ------------------------------------------------------------------ nav
 function navHTML() {
@@ -321,13 +322,21 @@ const VIEWS = {
       `<div class="mt-8">${secTitle('Alerts')}${feedHTML('transport')}</div>
       ${moreToggle(`<div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>Plot</th><th>Verdict</th><th class="text-right">Deposit m³</th><th class="text-right">Claimed m³</th><th class="text-right">Balance m³</th></tr></thead><tbody>${rows}</tbody></table></div><div class="text-[12px] text-slate-500 mt-2">LT1 from Sentinel-2.</div>`, 'Show all plots')}`);
   },
+  plots() { return plotsView(); },
+  waybill() { return waybillView(current.waybill); },
   market() {
     return wrap(header('<span class="text-slate-500">4 ·</span> Market & compliance', 'Buyers get proof of origin per load and an EUDR-shaped evidence bundle. EUDR applies from 30 Dec 2026.') +
       `<div class="card p-6 max-w-xl"><div class="section-title">Evidence for LT1</div>
         <div class="mt-4 space-y-3">${[['Geolocation polygon', 1], ['Harvest dates from optical + radar', 1], ['Volume vs what the forest could yield', 1], ['Tamper-evident evidence chain', 1], ['Official TRACES submission', 0]].map(([t, ok]) => `<div class="flex items-center gap-3 text-[15px]"><span class="w-6 h-6 rounded-full grid place-items-center text-[12px] ${ok ? 'bg-emerald-500/15 text-emerald-300' : 'bg-white/5 text-slate-500'}">${ok ? '✓' : '–'}</span><span class="${ok ? 'text-slate-100' : 'text-slate-500'}">${t}</span></div>`).join('')}</div>
         <button class="btn btn-primary w-full mt-6" data-export="LT1">⬇ Export EUDR evidence bundle</button></div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML('market')}</div>
-      ${moreToggle(`<div class="card p-4 overflow-x-auto"><table class="tbl"><thead><tr><th>Waybill</th><th>Plot</th><th>Date</th><th class="text-right">m³</th><th>Why</th></tr></thead><tbody>${D.waybills.filter(w => w.flags.length).slice(0, 6).map(w => `<tr><td class="font-mono text-[12px] text-white">${w.waybill}</td><td>${w.plot}</td><td>${w.date}</td><td class="text-right">${w.m3}</td><td class="text-slate-400">${esc(w.flags.join(', '))}</td></tr>`).join('')}</tbody></table></div>`, 'Show flagged loads')}`);
+      ${moreToggle(`<div class="card p-4 overflow-x-auto"><table class="tbl"><thead><tr><th>Waybill</th><th>Plot</th><th>Date</th><th class="text-right">m³</th><th>Why</th></tr></thead><tbody>${D.waybills.filter(w => w.flags.length).slice(0, 6).map(w => `<tr><td class="font-mono text-[12px] text-white">${w.waybill}</td><td>${w.plot}</td><td>${w.date}</td><td class="text-right">${w.m3}</td><td class="text-slate-400">${esc(w.flags.join(', '))}</td></tr>`).join('')}</tbody></table></div>`, 'Show flagged loads')}
+      <div class="mt-12">${secTitle('Country origin')}</div>
+      <p class="text-[14.5px] text-slate-400 mb-4 max-w-2xl">Can the claimed origin country have produced this wood? Same capacity idea as the plots, one level up.</p>
+      ${originView(current.origin || (window.LP_ORIGIN && window.LP_ORIGIN.countries[0].iso))}
+      <div class="mt-12">${secTitle('Timber flows')}</div>
+      <p class="text-[14.5px] text-slate-400 mb-4 max-w-2xl">How wood moves between European countries. Volumes and €/t from Eurostat Comext.</p>
+      <div class="card overflow-hidden"><iframe class="flows-frame" title="European timber flows" src="flows/flows.html"></iframe></div>`);
   },
   replant() {
     const im = D.lt1.images;
@@ -358,6 +367,116 @@ const VIEWS = {
   },
 };
 function verdictPill(v) { const s = { RED: 'critical', YELLOW: 'warning', GREEN: 'ok' }[v]; return `<span class="sev ${s}"><span class="dot"></span>${v}</span>`; }
+function plotLabel(p) { return String(p.name || p.id).replace(/\s*\(synthetic\)\s*/gi, '').trim(); }
+function cleanTxt(s) { return String(s || '').replace(/\s*\(synthetic\)\s*/gi, '').trim(); }
+function capacityBar(p) {
+  const cmin = +p.cap_min_m3 || 0, cmax = +p.cap_max_m3 || 0, claimed = +p.claimed_m3 || 0, ha = +p.cut_ha || 0;
+  const warn = ha * 300;
+  const scale = Math.max(claimed, cmax, 1) * 1.15;
+  const pct = v => Math.max(0, Math.min(100, 100 * v / scale));
+  const col = { RED: '#ef4444', YELLOW: '#f59e0b', GREEN: '#22c55e' }[p.verdict] || '#94a3b8';
+  const rngL = pct(cmin), rngW = Math.max(0, pct(Math.min(warn || cmax, cmax)) - rngL);
+  const warnL = pct(Math.min(warn || cmax, cmax)), warnW = Math.max(0, pct(cmax) - warnL);
+  return `<div class="text-[13.5px] text-slate-300 mb-2">Claimed <b class="text-white">${fmt(claimed)} m³</b> vs ${fmt(cmin)}–${fmt(cmax)} m³${ha ? ` · ${ha} ha × 200–350 m³/ha` : ''}</div>
+    <div class="cap-bar" aria-hidden="true"><i class="rng" style="left:${rngL}%;width:${rngW}%"></i><i class="warnz" style="left:${warnL}%;width:${warnW}%"></i>
+      <i class="claim" style="width:${pct(claimed)}%;background:${col}"></i><i class="maxl" style="left:${pct(cmax)}%"></i></div>`;
+}
+function walletCard(p) {
+  const bal = p.balance_m3, ok = p.anchor_ok;
+  return `<div class="card p-4">
+    <div class="flex items-end justify-between gap-3 flex-wrap"><div class="section-title">Wood wallet</div>
+      <div class="text-[32px] leading-none font-extrabold tracking-tight tabular-nums ${bal < 0 ? 'text-red-400' : 'text-emerald-300'}">${sgn(bal)} m³</div></div>
+    <div class="grid grid-cols-3 gap-3 mt-4 text-[13px]">
+      <div><div class="text-slate-500">Deposited</div><div class="text-[18px] font-semibold text-white tabular-nums">${fmt(p.deposit_m3)} m³</div></div>
+      <div><div class="text-slate-500">Withdrawn</div><div class="text-[18px] font-semibold text-white tabular-nums">${fmt(p.withdrawn_m3)} m³</div></div>
+      <div><div class="text-slate-500">Balance</div><div class="text-[18px] font-semibold tabular-nums ${bal < 0 ? 'text-red-400' : 'text-emerald-300'}">${sgn(bal)} m³</div></div>
+    </div>
+    <div class="text-[12px] text-slate-500 mt-3">${ok ? 'Chain intact' : 'Chain broken'}${p.chain_head ? ` · ${p.chain_head.slice(0, 12)}…` : ''}</div>
+  </div>`;
+}
+function satLines(p) {
+  if (!p.cut_detected) return `<div class="text-[14px] text-slate-300">No cutting detected on this plot.</div>`;
+  const bits = [];
+  bits.push(`Cut ${p.cut_ha} ha.`);
+  if (p.last_intact) bits.push(`Intact ${dshort(p.last_intact)}.`);
+  if (p.cut_seen) bits.push(`Cut seen ${dshort(p.cut_seen)}.`);
+  const src = p.sat_source ? `<div class="text-[12px] text-slate-500 mt-1">${esc(p.sat_source)}</div>` : '';
+  return `<div class="text-[14px] text-slate-300">${bits.map(esc).join(' ')}</div>${src}`;
+}
+function waybillTable(plotId, limit) {
+  let rows = D.waybills.filter(w => w.plot === plotId);
+  if (limit) rows = rows.slice(0, limit);
+  return `<div class="card overflow-x-auto ledger"><table class="tbl"><thead><tr><th>Waybill</th><th>Date</th><th class="text-right">m³</th><th>Flag</th></tr></thead><tbody>
+    ${rows.map(w => `<tr class="cursor-pointer" data-waybill="${esc(w.waybill)}"><td class="font-mono text-[12px] text-white">${esc(w.waybill)}</td><td>${esc(w.date)}</td><td class="text-right tabular-nums">${w.m3}</td><td class="text-slate-400">${esc((w.flags || []).join(', '))}</td></tr>`).join('') || '<tr><td colspan="4" class="text-slate-500">No waybills.</td></tr>'}
+  </tbody></table></div>`;
+}
+function walletStatement(p) {
+  const ents = p.entries || [];
+  const body = ents.map((e, i) => `<tr><td class="tabular-nums text-slate-500">${i}</td><td>${esc(e.date)}</td><td class="font-mono text-[12px] text-white">${esc(e.waybill)}</td>
+    <td class="text-right tabular-nums">${i === 0 ? fmt(e.m3, 1) : '−' + fmt(e.m3, 1)}</td>
+    <td class="text-right tabular-nums font-medium ${e.balance < 0 ? 'text-red-300' : 'text-emerald-300'}">${sgn(e.balance)}</td>
+    <td>${e.status && e.status !== 'OK' ? verdictPill(e.status) : ''}</td>
+    <td class="text-slate-400">${esc(e.note || '')}</td></tr>`).join('');
+  return `<div class="card overflow-x-auto ledger mt-3"><table class="tbl"><thead><tr><th>#</th><th>Date</th><th>Entry</th><th class="text-right">m³</th><th class="text-right">Balance</th><th></th><th></th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function originView(iso) {
+  const O = window.LP_ORIGIN;
+  if (!O || !O.countries.length) return `<div class="text-slate-500">Trade figures are not loaded.</div>`;
+  const c = O.countries.find(x => x.iso === iso) || O.countries[0];
+  const last = c.latest;
+  const opts = O.countries.map(x => `<option value="${x.iso}" ${x.iso === c.iso ? 'selected' : ''}>${esc(x.name)}</option>`).join('');
+  const rows = c.years.slice().reverse().map(r => `<tr><td>${r.year}</td><td>${verdictPill(r.verdict)}</td>
+    <td class="text-right tabular-nums">${fmt(r.log_supply)}</td><td class="text-right tabular-nums">${fmt(r.need_min)}–${fmt(r.need_max)}</td>
+    <td class="text-right tabular-nums">${fmt(r.ply_made)}</td><td class="text-right tabular-nums">${fmt(r.ply_exp)}</td>
+    <td class="text-right tabular-nums">${fmt(r.ply_imp)}</td></tr>`).join('');
+  return `<div class="flex flex-wrap items-center gap-3 mb-5"><label class="text-[13px] text-slate-500" for="originIso">Claimed origin</label>
+      <select id="originIso" class="origin-sel" data-origin>${opts}</select></div>
+    <div class="card p-5 mb-4"><div class="flex items-center gap-3 flex-wrap">${verdictPill(last.verdict)}<div class="text-white font-semibold text-[18px]">${esc(c.name)}, ${last.year}</div></div>
+      <ul class="mt-3 space-y-1.5 text-[14.5px] text-slate-300">${(last.reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul></div>
+    <div class="card overflow-x-auto"><table class="tbl"><thead><tr><th>Year</th><th>Verdict</th><th class="text-right">Log supply m³</th><th class="text-right">Logs needed</th><th class="text-right">Plywood made</th><th class="text-right">Exported</th><th class="text-right">Imported</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="text-[11.5px] text-slate-600 mt-2">${esc(O.source)}</div>`;
+}
+function plotsView() {
+  current.plot = P[current.plot] ? current.plot : 'LT1';
+  const p = P[current.plot];
+  const btns = D.plots.map(x => `<button type="button" data-plot="${x.id}" class="${x.id === p.id ? 'on' : ''}">${esc(plotLabel(x))}</button>`).join('');
+  const im = p.id === 'LT1' ? D.lt1.images : null;
+  const reasons = (p.reasons || []).map(r => `<li>${esc(r)}</li>`).join('');
+  return wrap(header('Plots', 'Each plot is a wood wallet: the satellite deposits what the cut can yield, and every waybill withdraws from it.') +
+    `<div class="plot-btns mb-5">${btns}</div>
+    <div class="grid lg:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)] gap-5 items-start">
+      <div class="space-y-4">
+        <div class="card p-5"><div class="flex items-center gap-3 flex-wrap">${verdictPill(p.verdict)}<div class="text-white font-semibold text-[18px]">${esc(plotLabel(p))}</div></div>
+          <ul class="mt-3 space-y-1.5 text-[14.5px] text-slate-300">${reasons}</ul>
+          <div class="mt-4">${capacityBar(p)}</div>
+          <div class="mt-4">${satLines(p)}</div></div>
+        ${walletCard(p)}
+      </div>
+      <div class="space-y-4"><div id="plotMap" class="card"></div>
+        ${im ? `<div class="card p-4">${slider(im.before, im.after, 'Before', 'After')}<div class="text-[12.5px] text-slate-500 mt-2.5">Sentinel-2 · Copernicus</div></div>` : ''}
+      </div>
+    </div>
+    <div class="mt-8">${secTitle('Wallet statement')}</div>
+    ${walletStatement(p)}
+    <div class="mt-8">${secTitle('Waybills')}</div>
+    ${waybillTable(p.id)}
+    <div class="text-[11.5px] text-slate-600 mt-2">Tiles © Esri, HERE, Garmin, © OpenStreetMap contributors</div>`);
+}
+function waybillView(id) {
+  const w = D.waybills.find(x => x.waybill === id);
+  if (!w) return wrap(header('Waybill', '') + `<div class="card p-5 text-slate-300">Waybill ${esc(id)} was not found.</div>`);
+  const p = P[w.plot];
+  const flags = (w.flags || []).join(', ');
+  return wrap(header(`Waybill ${esc(w.waybill)}`, plotLabel(p)) +
+    `<div class="card p-5 mb-4"><div class="flex items-center gap-3 flex-wrap">${verdictPill(p.verdict)}<div class="text-white font-semibold text-[18px]">${esc(plotLabel(p))}</div></div>
+      <ul class="mt-3 space-y-1.5 text-[14.5px] text-slate-300">${(p.reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      ${flags ? `<div class="mt-3 text-[14.5px] text-amber-200">${esc(flags)}</div>` : ''}
+      <div class="mt-3 text-[14px] text-slate-300">${w.m3} m³ ${esc(w.species)}, ${esc(w.date)}${w.truck ? `, truck ${esc(cleanTxt(w.truck))}` : ''}${w.buyer ? `, to ${esc(cleanTxt(w.buyer))}` : ''}.</div></div>
+    ${walletCard(p)}
+    <div class="mt-4">${capacityBar(p)}</div>
+    <div class="mt-4">${satLines(p)}</div>`);
+}
+
 
 // ------------------------------------------------------------------ module visuals
 function harvestStrip(compact) {
@@ -535,20 +654,31 @@ function render() {
   renderNav();
   $('#view').innerHTML = (VIEWS[current.view] || VIEWS.overview)();
   if (current.view === 'overview') mountMap('miniMap', ['LT1', 'A', 'B', 'C', 'D'], { mini: true, maxZoom: 13, pad: 28 });
+  if (current.view === 'plots') mountMap('plotMap', [current.plot || 'LT1'], { maxZoom: 15, pad: 24 });
   fresh = new Set();
 }
 function route() {
+  const params = new URLSearchParams(location.search);
   const h = location.hash.slice(1);
+  const parts = h.split('/');
+  if (params.get('waybill') && !h) { location.replace('#waybill/' + params.get('waybill')); return; }
+  if (parts[0] === 'waybill') {
+    closeDrawer(false);
+    current.view = 'waybill'; current.waybill = decodeURIComponent(parts.slice(1).join('/'));
+    render(); $('#view').scrollTop = 0; $('#mnav').classList.add('hidden'); return;
+  }
   if (h.startsWith('alert/')) {
     const id = decodeURIComponent(h.slice(6)); const a = A.find(x => x.id === id);
     if (a && !$('#view').innerHTML) { current.view = 'overview'; render(); }
     openAlert(id, false); return;
   }
   closeDrawer(false);
+  if (parts[0] === 'plots') { current.view = 'plots'; if (parts[1] && P[parts[1]]) current.plot = parts[1]; render(); $('#view').scrollTop = 0; $('#mnav').classList.add('hidden'); return; }
   current.view = MOD[h] ? h : 'overview'; render(); $('#view').scrollTop = 0; $('#mnav').classList.add('hidden');
 }
 window.addEventListener('hashchange', route);
 document.addEventListener('input', e => { if (e.target.matches('.ba input')) e.target.parentElement.style.setProperty('--x', e.target.value + '%'); });
+document.addEventListener('change', e => { if (e.target.matches('[data-origin]')) { current.origin = e.target.value; const st = $('#view').scrollTop; render(); $('#view').scrollTop = st; } });
 document.addEventListener('click', e => {
   const mb = e.target.closest('[data-more]'); if (mb) { const box = mb.nextElementSibling; box.classList.toggle('hidden'); mb.firstElementChild.textContent = box.classList.contains('hidden') ? '▾' : '▴';
     const dm = box.querySelector('#detailMap'); if (dm && !box.classList.contains('hidden')) { const pl = $('#drawer').dataset.plot; if (pl) mountMap('detailMap', [pl], { maxZoom: 16, pad: 20 }); } return; }
@@ -558,6 +688,8 @@ document.addEventListener('click', e => {
   const sv = e.target.closest('[data-sev]'); if (sv) { filter.sev = sv.dataset.sev; render(); return; }
   const ex = e.target.closest('[data-export]'); if (ex) { exportBundle(ex.dataset.export); return; }
   const ac = e.target.closest('[data-act]'); if (ac) { toast(`${ac.dataset.act}: done`); return; }
+  const pl = e.target.closest('[data-plot]'); if (pl) { current.plot = pl.dataset.plot; location.hash = 'plots/' + current.plot; return; }
+  const wb = e.target.closest('[data-waybill]'); if (wb) { location.hash = 'waybill/' + wb.dataset.waybill; return; }
   const cs = e.target.closest('[data-case]'); if (cs && !e.target.closest('.ba')) { const a = A.find(x => x.caseId === cs.dataset.case); if (a) openAlert(a.id); return; }
   if (e.target.closest('#closeDrawer') || e.target.id === 'overlay') { closeDrawer(); return; }
   if (e.target.closest('#menuBtn')) { $('#mnav').classList.remove('hidden'); return; }
