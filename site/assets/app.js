@@ -1,4 +1,4 @@
-/* Forest OS — static front-end prototype. All numbers come from data.js (exported by site/build_data.py). */
+/* Woodpecker — static front-end prototype. All numbers come from data.js (exported by site/build_data.py). */
 (() => {
 const D = window.LP_DATA;
 const P = Object.fromEntries(D.plots.map(p => [p.id, p]));
@@ -89,7 +89,7 @@ function navHTML() {
     return `<a class="nav-item ${current.view === m.id ? 'active' : ''}" href="#${m.id}">${lead}<span>${m.name}${m.sub ? ` <span class="text-[11px] text-slate-500 font-normal">· ${m.sub}</span>` : ''}</span>${n ? `<span class="count">${n}</span>` : ''}</a>`;
   }).join('');
 }
-function renderNav() { $('#nav').innerHTML = navHTML(); $('#mnavInner').innerHTML = `<div class="flex items-center gap-2 px-3 h-12 font-bold text-white">Forest OS</div>` + navHTML(); }
+function renderNav() { $('#nav').innerHTML = navHTML(); $('#mnavInner').innerHTML = `<div class="flex items-center gap-2 px-3 h-12 font-bold text-white"><img src="assets/logo.png" alt="" class="logo-img sm">Woodpecker</div>` + navHTML(); }
 
 // ------------------------------------------------------------------ pieces
 const sevChip = s => `<span class="sev ${s}"><span class="dot"></span>${SEV_LABEL[s]}</span>`;
@@ -175,11 +175,11 @@ const header = (title, sub, right = '') => `<div class="flex items-end justify-b
 const wrap = inner => `<div class="max-w-[1280px] mx-auto px-5 lg:px-10 py-7 lg:py-9">${inner}
   <div class="text-center text-[11px] text-slate-600 mt-12 pb-4">Real Sentinel data · synthetic waybills · demo</div></div>`;
 const secTitle = t => `<h2 class="text-[17px] font-semibold text-white mb-3.5">${t}</h2>`;
-const greet = () => { const h = new Date().getHours(); return `Good ${h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'}, Pijus`; };
+const greet = () => 'Kazlų Rūda forest district';
 
 const VIEWS = {
   overview() {
-    return wrap(header(greet(), 'One platform for the whole forest lifecycle. LoadProof checks every load against what satellites saw.') + kpis() +
+    return wrap(header(greet(), 'Every load checked against what the satellites saw, from the cut to the regrowth.') + kpis() +
       `<div class="mt-6">${ecosystem()}</div>
       <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_400px] gap-6 mt-8">
         <section class="min-w-0">${secTitle('Alerts')}${feedHTML()}</section>
@@ -236,7 +236,7 @@ const VIEWS = {
       `<div class="grid md:grid-cols-[1fr_1fr] gap-5 items-start">
         <div class="card p-4">${slider(im.ndvi_before, im.ndvi_after, 'GREENNESS · SEP 2025', 'SEP 2026')}<div class="text-[12.5px] text-slate-500 mt-2.5">LT1 vegetation index (NDVI), Sentinel-2. Drag to compare.</div></div>
         <div class="space-y-4">${fact(ndviLast.ndvi.toFixed(2), 'greenness now (NDVI)')}${fact(ndviPre ? ndviPre.toFixed(2) : '–', 'before the cut')}
-          <div class="card p-4"><div class="text-[14px] text-slate-300">Canopy is not back yet. Forest OS raises <b class="text-white">“replanting overdue”</b> if it stays low long after a cut.</div><div class="mt-2"><span class="tag demo">overdue rule: demo</span></div></div></div></div>
+          <div class="card p-4"><div class="text-[14px] text-slate-300">Canopy is not back yet. Woodpecker raises <b class="text-white">“replanting overdue”</b> if it stays low long after a cut.</div><div class="mt-2"><span class="tag demo">overdue rule: demo</span></div></div></div></div>
       <div class="mt-8">${secTitle('Alerts')}${feedHTML('replant')}</div>
       ${moreToggle(`<div class="card p-4"><div class="text-[12px] text-slate-500 mb-2">NDVI of LT1 since ${dshort(D.lt1.ndvi[0].date)}; dashed line = cut seen ${dshort(LT1.cut_seen)}</div>${sparkline(D.lt1.ndvi, 320, 110, LT1.cut_seen)}</div>
         <div class="card p-4 mt-3"><div class="section-title">Roadmap</div><div class="text-[13px] text-slate-400 mt-2 leading-relaxed">Now: LT1 prototype · Q1 2027: winter pilot with a Baltic forest enterprise · 2027: Nordics, thermal and fire sensors · later: tropical regions (Peru and Brazil cases already mapped), EU-wide.</div></div>`)}`);
@@ -391,7 +391,7 @@ async function onTamper(sw) {
 // ------------------------------------------------------------------ export (demo bundle)
 function exportBundle(id) {
   const p = P[id];
-  const bundle = { type: 'FeatureCollection', document_type: 'Forest OS DEMO evidence bundle in EUDR shape',
+  const bundle = { type: 'FeatureCollection', document_type: 'Woodpecker DEMO evidence bundle in EUDR shape',
     disclaimer: 'DEMO only: NOT an official EUDR due-diligence statement or TRACES filing. Leads, not proof.',
     features: [{ type: 'Feature', geometry: p.geometry, properties: { commodity: 'wood', hs_heading: '4403', production_place: p.name,
       data_labels: p.real_satellite ? 'REAL Sentinel-2 + SYNTHETIC waybills' : 'SYNTHETIC', cut_ha: p.cut_ha, last_intact: p.last_intact, first_cut_seen: p.cut_seen,
